@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>People360 · Plataforma de Reclutamiento & Compensaciones (v1.8)</title>
+  <title>People360 · Plataforma de Reclutamiento & Compensaciones (v1.9)</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
   <style>
@@ -173,6 +173,7 @@
       cursor: pointer;
     }
     .chip-btn:hover { background: var(--copper-soft); border-color: var(--copper); color: var(--copper); }
+    .chip-btn.active { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
 
     /* Hero Metodología */
     .hero-banner {
@@ -327,6 +328,12 @@
       padding: 16px;
       margin-top: 14px;
     }
+    .alert-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
 
     /* Controls */
     input[type="text"], input[type="number"], input[type="password"], select, textarea {
@@ -338,6 +345,8 @@
       background: #fff;
     }
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .option-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .field-label { font-size: 12px; font-weight: 700; color: var(--charcoal); margin-top: 4px; }
 
     /* Modal */
     .modal-bg {
@@ -376,7 +385,7 @@
     <button class="nav-btn" data-tab="equipo">👥 Equipo Digital</button>
 
     <div class="sidebar-foot">
-      <strong>v1.8 · Demo local</strong><br>
+      <strong>v1.9 · Demo local</strong><br>
       Panel industria: <code>Ctrl+Shift+I</code><br>
       Creado en 2026 · CL · CO · US
     </div>
@@ -734,18 +743,33 @@
     </section>
   </main>
 
-  <!-- Modal Crear Cargo -->
+  <!-- Modal Crear Cargo con Opciones / Chips -->
   <div id="roleModal" class="modal-bg">
-    <div class="modal" style="max-width:520px;">
+    <div class="modal" style="max-width:600px;">
       <div class="modal-head">
-        <h3 style="margin:0; color:var(--charcoal);">Crear nuevo cargo</h3>
+        <h3 style="margin:0; color:var(--charcoal);">Crear nuevo cargo (selección rápida)</h3>
         <button class="btn btn-outline" onclick="closeModal('roleModal')">Cerrar</button>
       </div>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <input type="text" id="newRoleTitle" placeholder="Título del cargo (ej: Superintendente de Mantenimiento G15)" />
-        <input type="text" id="newRoleCompany" placeholder="Empresa / Faena (ej: Andes Copper · Faena Norte)" />
-        <input type="text" id="newRoleMust" placeholder="Requisitos excluyentes separados por coma (ej: hse, sap, inglés, presupuesto)" />
-        <input type="text" id="newRoleDiff" placeholder="Diferenciador Gerencia separado por coma (ej: cercanía con terreno, autonomía en crisis)" />
+        <div class="field-label">Plantillas de cargo (1 clic)</div>
+        <div class="option-group">
+          <button type="button" class="chip-btn" onclick="applyRolePreset('rrhh')">Generalista RR.HH. G14</button>
+          <button type="button" class="chip-btn" onclick="applyRolePreset('mant')">Superintendente Mantenimiento G15</button>
+          <button type="button" class="chip-btn" onclick="applyRolePreset('hse')">HSE Senior Faena</button>
+          <button type="button" class="chip-btn" onclick="applyRolePreset('plan')">Planificación & Confiabilidad</button>
+        </div>
+
+        <input type="text" id="newRoleTitle" placeholder="Título del cargo" />
+        <input type="text" id="newRoleCompany" placeholder="Empresa / Faena" />
+
+        <div class="field-label">Requisitos excluyentes (aprieta para agregar/quitar)</div>
+        <div class="option-group" id="mustChips"></div>
+        <input type="text" id="newRoleMust" placeholder="O escribe extra separado por coma..." />
+
+        <div class="field-label">Diferenciador de Gerencia (aprieta para agregar/quitar)</div>
+        <div class="option-group" id="diffChips"></div>
+        <input type="text" id="newRoleDiff" placeholder="O escribe extra separado por coma..." />
+
         <button class="btn btn-copper" onclick="saveNewRole()">Guardar y activar cargo</button>
       </div>
     </div>
@@ -826,21 +850,39 @@
       diseno: { code: 'FL', sub: 'Diseño & Producto', pill: '🎨 Diseño & Producto' }
     };
 
-    const DEFAULT_ROLES = [
-      {
-        id: 'rrhh-g14',
+    const MUST_OPTIONS = ['recursos humanos', 'gestión', 'inglés', 'excel', 'power bi', 'hse', 'ingeniero civil', 'relaciones laborales', 'faena', 'presupuesto', 'sap', 'mantenimiento', 'turno'];
+    const DIFF_OPTIONS = ['cercanía con terreno', 'comunicación ejecutiva', 'autonomía en crisis', 'liderazgo sindical'];
+
+    const ROLE_PRESETS = {
+      rrhh: {
         title: 'Generalista de Recursos Humanos (G14)',
         company: 'Andes Copper · Evaluación en 2 barridos con criterio humano',
         must: ['recursos humanos', 'gestión', 'inglés', 'excel', 'power bi', 'hse', 'ingeniero civil', 'relaciones laborales', 'faena', 'presupuesto'],
         diff: ['cercanía con terreno', 'comunicación ejecutiva', 'autonomía en crisis']
       },
-      {
-        id: 'mant-g15',
+      mant: {
         title: 'Superintendente de Mantenimiento (G15)',
         company: 'Andes Copper · Faena & Confiabilidad',
-        must: ['mantenimiento', 'sap', 'inglés', 'hse', 'presupuesto', 'turno'],
+        must: ['mantenimiento', 'sap', 'inglés', 'hse', 'presupuesto', 'turno', 'faena'],
         diff: ['cercanía con terreno', 'autonomía en crisis']
+      },
+      hse: {
+        title: 'Prevencionista de Riesgos / HSE Senior',
+        company: 'Andes Copper · Seguridad Operacional',
+        must: ['hse', 'faena', 'turno', 'gestión', 'inglés'],
+        diff: ['cercanía con terreno', 'comunicación ejecutiva']
+      },
+      plan: {
+        title: 'Ingeniero Senior de Planificación / Confiabilidad',
+        company: 'Andes Copper · Ingeniería de Activos',
+        must: ['mantenimiento', 'sap', 'excel', 'power bi', 'presupuesto', 'inglés'],
+        diff: ['autonomía en crisis', 'comunicación ejecutiva']
       }
+    };
+
+    const DEFAULT_ROLES = [
+      { id: 'rrhh-g14', ...ROLE_PRESETS.rrhh },
+      { id: 'mant-g15', ...ROLE_PRESETS.mant }
     ];
 
     const SYNONYMS = {
@@ -862,24 +904,24 @@
     ];
 
     const COMP_DATA = [
-      { role: 'Superintendente de Mantenimiento / Operaciones', lundin: 8650000, codelco: 9000000, bhp: 9500000, alert: true },
-      { role: 'Ingeniero Senior de Planificación / Confiabilidad', lundin: 5400000, codelco: 5600000, bhp: 5950000, alert: true },
-      { role: 'Generalista Senior RR.HH. / Relaciones Laborales', lundin: 4100000, codelco: 4350000, bhp: 4600000, alert: false },
-      { role: 'Prevencionista de Riesgos / HSE Senior', lundin: 3700000, codelco: 3900000, bhp: 4050000, alert: true },
-      { role: 'Supervisor de Mantención / Planta', lundin: 3300000, codelco: 3500000, bhp: 3700000, alert: true },
-      { role: 'Operador Camión CAEX / Pala / Maquinaria', lundin: 2250000, codelco: 2350000, bhp: 2500000, alert: true },
-      { role: 'Mantenedor Mecánico / Electromecánico', lundin: 2050000, codelco: 2150000, bhp: 2250000, alert: true }
+      { role: 'Superintendente de Mantenimiento / Operaciones', lundin: 8650000, codelco: 9000000, bhp: 9500000, alert: true, demand: 'BHP, AMSA y contratistas EPC buscan activamente', gapPct: '+10% a +15%', action: 'Ajustar a P55–P60 + bono de permanencia en faena' },
+      { role: 'Ingeniero Senior de Planificación / Confiabilidad', lundin: 5400000, codelco: 5600000, bhp: 5950000, alert: true, demand: 'Alta caza de perfiles en minería norte y litio', gapPct: '+8% a +12%', action: 'Revisión semestral de banda + plan de carrera técnica' },
+      { role: 'Generalista Senior RR.HH. / Relaciones Laborales', lundin: 4100000, codelco: 4350000, bhp: 4600000, alert: false, demand: 'Rotación contenida en la industria', gapPct: '+4% a +6%', action: 'Mantener en banda P50 y reforzar fit con gerencia' },
+      { role: 'Prevencionista de Riesgos / HSE Senior', lundin: 3700000, codelco: 3900000, bhp: 4050000, alert: true, demand: 'Competencia directa por cierre de brechas HSE', gapPct: '+8% a +11%', action: 'Compensación variable por metas de seguridad' },
+      { role: 'Supervisor de Mantención / Planta', lundin: 3300000, codelco: 3500000, bhp: 3700000, alert: true, demand: 'Déficit de supervisores con turno 7x7', gapPct: '+9% a +13%', action: 'Bono de turno + fast-track a Superintendencia' },
+      { role: 'Operador Camión CAEX / Pala / Maquinaria', lundin: 2250000, codelco: 2350000, bhp: 2500000, alert: true, demand: 'Fuga hacia faenas con mayor bono de producción', gapPct: '+8% a +14%', action: 'Equiparar renta base + incentivo de continuidad' },
+      { role: 'Mantenedor Mecánico / Electromecánico', lundin: 2050000, codelco: 2150000, bhp: 2250000, alert: true, demand: 'Alta rotación hacia servicios y proyectos', gapPct: '+7% a +12%', action: 'Certificación técnica escalonada + retención anual' }
     ];
 
-    let roles = JSON.parse(localStorage.getItem('p360_v18_roles') || 'null') || DEFAULT_ROLES;
+    let roles = JSON.parse(localStorage.getItem('p360_v19_roles') || 'null') || DEFAULT_ROLES;
     let activeRoleId = roles[0].id;
     let currentTab = 'metodologia';
-    let candidates = JSON.parse(localStorage.getItem('p360_v18_cands') || '[]');
+    let candidates = JSON.parse(localStorage.getItem('p360_v19_cands') || '[]');
     let activeCandIdx = -1;
+    let selectedMust = new Set(ROLE_PRESETS.rrhh.must);
+    let selectedDiff = new Set(ROLE_PRESETS.rrhh.diff);
 
-    function getActiveRole() {
-      return roles.find(r => r.id === activeRoleId) || roles[0];
-    }
+    function getActiveRole() { return roles.find(r => r.id === activeRoleId) || roles[0]; }
 
     function updateHeader() {
       const role = getActiveRole();
@@ -891,7 +933,7 @@
         document.getElementById('topSub').textContent = role.company;
       } else if (currentTab === 'compensaciones') {
         document.getElementById('topTitle').textContent = 'Compensaciones & Alerta Temprana';
-        document.getElementById('topSub').textContent = 'Benchmark minero Chile · Bandas P25–P75 y retención';
+        document.getElementById('topSub').textContent = 'Benchmark minero Chile · Demanda de industria, brecha salarial y retención';
       } else if (currentTab === 'equipo') {
         document.getElementById('topTitle').textContent = 'Equipo Digital · 100 → 3';
         document.getElementById('topSub').textContent = '5 especialistas digitales bajo validación humana de Omar Andrews';
@@ -906,9 +948,7 @@
       document.querySelector(`[data-tab="${id}"]`).classList.add('active');
       updateHeader();
     }
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
     function renderRoles() {
       const sel = document.getElementById('roleSelect');
@@ -928,17 +968,50 @@
       }
     });
 
-    function openRoleModal() { document.getElementById('roleModal').classList.add('open'); }
+    function renderRoleChips() {
+      document.getElementById('mustChips').innerHTML = MUST_OPTIONS.map(opt => `
+        <button type="button" class="chip-btn ${selectedMust.has(opt) ? 'active' : ''}" onclick="toggleChip('must','${opt}')">${opt}</button>
+      `).join('');
+      document.getElementById('diffChips').innerHTML = DIFF_OPTIONS.map(opt => `
+        <button type="button" class="chip-btn ${selectedDiff.has(opt) ? 'active' : ''}" onclick="toggleChip('diff','${opt}')">${opt}</button>
+      `).join('');
+    }
+
+    function toggleChip(type, opt) {
+      const set = type === 'must' ? selectedMust : selectedDiff;
+      if (set.has(opt)) set.delete(opt); else set.add(opt);
+      renderRoleChips();
+    }
+
+    function applyRolePreset(key) {
+      const p = ROLE_PRESETS[key];
+      if (!p) return;
+      document.getElementById('newRoleTitle').value = p.title;
+      document.getElementById('newRoleCompany').value = p.company;
+      selectedMust = new Set(p.must);
+      selectedDiff = new Set(p.diff);
+      renderRoleChips();
+    }
+
+    function openRoleModal() {
+      applyRolePreset('rrhh');
+      document.getElementById('newRoleMust').value = '';
+      document.getElementById('newRoleDiff').value = '';
+      document.getElementById('roleModal').classList.add('open');
+    }
+
     function saveNewRole() {
       const title = document.getElementById('newRoleTitle').value.trim();
       if (!title) return;
       const company = document.getElementById('newRoleCompany').value.trim() || 'People360 · Cargo personalizado';
-      const must = (document.getElementById('newRoleMust').value || 'experiencia, gestión, inglés').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-      const diff = (document.getElementById('newRoleDiff').value || 'cercanía con terreno').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-      const newRole = { id: 'role-' + Date.now(), title, company, must, diff };
+      const extraMust = document.getElementById('newRoleMust').value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+      const extraDiff = document.getElementById('newRoleDiff').value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+      const must = Array.from(new Set([...selectedMust, ...extraMust]));
+      const diff = Array.from(new Set([...selectedDiff, ...extraDiff]));
+      const newRole = { id: 'role-' + Date.now(), title, company, must: must.length ? must : ['gestión'], diff: diff.length ? diff : ['cercanía con terreno'] };
       roles.push(newRole);
       activeRoleId = newRole.id;
-      localStorage.setItem('p360_v18_roles', JSON.stringify(roles));
+      localStorage.setItem('p360_v19_roles', JSON.stringify(roles));
       closeModal('roleModal');
       renderRoles();
       switchTab('reclutamiento');
@@ -1054,7 +1127,7 @@
     });
 
     function saveAndRender() {
-      localStorage.setItem('p360_v18_cands', JSON.stringify(candidates));
+      localStorage.setItem('p360_v19_cands', JSON.stringify(candidates));
       renderTable();
     }
 
@@ -1090,7 +1163,7 @@
             <td>${c.eng}</td>
             <td>${label}</td>
             <td>
-              <select onchange="candidates[${realIdx}].decision=this.value; localStorage.setItem('p360_v18_cands', JSON.stringify(candidates));">
+              <select onchange="candidates[${realIdx}].decision=this.value; localStorage.setItem('p360_v19_cands', JSON.stringify(candidates));">
                 ${['Sin decidir','Preseleccionado','Entrevista','Descartado'].map(o => `<option ${c.decision===o?'selected':''}>${o}</option>`).join('')}
               </select>
             </td>
@@ -1217,10 +1290,19 @@
 
       document.getElementById('hotAlertBox').innerHTML = d.alert ? `
         <div class="hot-alert">
-          <strong>⚠️ Alerta Temprana · Alta rotación en mercado</strong>
-          <p style="margin:6px 0 0; font-size:12px;">Competidores ofrecen entre +8% y +15% sobre mediana. Sugerencia: acercar talento interno clave a <strong>P50–P60</strong> y activar ruta de crecimiento o bono de permanencia.</p>
+          <strong>⚠️ Alerta Temprana · Industria capturando talento</strong>
+          <ul class="alert-list">
+            <li><strong>Búsqueda activa:</strong> ${d.demand}.</li>
+            <li><strong>Mejores sueldos en el mercado:</strong> referencia <strong>${d.gapPct}</strong> sobre mediana (techo visible en <strong>${fmtMoney(d.bhp)}</strong>).</li>
+            <li><strong>Contrapropuesta sugerida:</strong> ${d.action}.</li>
+          </ul>
         </div>
-      ` : '<p style="font-size:12px; color:var(--ok); margin-top:12px;">✅ Sin alerta temprana; banda estable para retención y contratación.</p>';
+      ` : `
+        <div class="card" style="margin-top:14px; margin-bottom:0; background:#f0fdf4; border-color:#bbf7d0;">
+          <strong style="color:var(--ok);">✅ Sin alerta temprana · Banda equilibrada</strong>
+          <p style="margin:6px 0 0; font-size:12px; color:var(--muted);">${d.demand}. Referencia de mercado: ${d.gapPct}. Acción: ${d.action}.</p>
+        </div>
+      `;
 
       document.getElementById('compTableBody').innerHTML = COMP_DATA.map(r => `
         <tr>
