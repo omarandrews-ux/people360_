@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>People360 · Plataforma de Reclutamiento & Compensaciones (v1.7.1)</title>
+  <title>People360 · Plataforma de Reclutamiento & Compensaciones (v1.8)</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
   <style>
@@ -153,6 +153,7 @@
       cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
       transition: 0.15s;
+      text-decoration: none;
     }
     .btn-primary { background: var(--charcoal); color: #fff; }
     .btn-primary:hover { filter: brightness(1.1); }
@@ -239,19 +240,19 @@
       margin-bottom: 18px;
     }
     .avatar-lg {
-      width: 82px; height: 82px; border-radius: 50%;
+      width: 86px; height: 86px; border-radius: 50%;
       background: var(--charcoal); color: #fff;
       display: flex; align-items: center; justify-content: center;
       font-size: 26px; font-weight: 800; flex-shrink: 0;
       overflow: hidden; border: 3px solid var(--copper);
     }
-    .avatar-lg img, .avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-lg img, .avatar-sm img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
     .avatar-sm {
-      width: 52px; height: 52px; border-radius: 50%;
+      width: 58px; height: 58px; border-radius: 50%;
       background: var(--charcoal); color: #fff;
       display: flex; align-items: center; justify-content: center;
       font-size: 18px; font-weight: 700; flex-shrink: 0;
-      overflow: hidden;
+      overflow: hidden; border: 2px solid var(--border);
     }
     .team-card {
       background: #fff;
@@ -269,6 +270,21 @@
       padding: 3px 8px; border-radius: 6px;
       margin-bottom: 6px;
     }
+
+    /* Cargo bar */
+    .role-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .role-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
     /* Tables */
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -347,7 +363,7 @@
 
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-logo" id="brandLogo">AC</div>
+      <div class="brand-logo" id="brandLogo">P3</div>
       <div>
         <div class="brand-title">People360</div>
         <div class="brand-sub" id="brandSub">Minería & Operaciones</div>
@@ -360,7 +376,7 @@
     <button class="nav-btn" data-tab="equipo">👥 Equipo Digital</button>
 
     <div class="sidebar-foot">
-      <strong>v1.7.1 · Demo local</strong><br>
+      <strong>v1.8 · Demo local</strong><br>
       Panel industria: <code>Ctrl+Shift+I</code><br>
       Creado en 2026 · CL · CO · US
     </div>
@@ -369,8 +385,8 @@
   <main class="main">
     <div class="topbar">
       <div>
-        <h1 class="page-title" id="topTitle">Generalista de Recursos Humanos (G14)</h1>
-        <p class="page-sub" id="topSub">Andes Copper · Evaluación en 2 barridos con criterio humano</p>
+        <h1 class="page-title" id="topTitle">Metodología · RRHH sin la R son solo procesos</h1>
+        <p class="page-sub" id="topSub">People360 · De 100 CVs a un shortlist en días con validación humana</p>
       </div>
       <div class="pill" id="industryPill">⛏️ Minería & Operaciones</div>
     </div>
@@ -385,7 +401,7 @@
           <p style="font-size:13px; opacity:0.86; margin-bottom:18px;">Creado en 2026, ya presentes en Chile, Colombia y EE. UU. Confiamos tanto en lo que creamos que lo puedes probar gratis.</p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button class="btn btn-copper" onclick="loadDemoCVs(true)">⚡ Probar con 5 CVs demo →</button>
-            <button class="btn btn-outline" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.4);" onclick="switchTab('reclutamiento')">Subir mis CVs</button>
+            <button class="btn btn-outline" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.4);" onclick="openRoleModal()">+ Crear cargo</button>
           </div>
         </div>
         <div class="hero-metrics">
@@ -496,6 +512,25 @@
     <!-- TAB: RECLUTAMIENTO -->
     <section id="tab-reclutamiento" class="tab-panel">
       <div class="card">
+        <div class="role-box">
+          <div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <strong style="font-size:14px; color:var(--charcoal);">Cargo activo:</strong>
+              <select id="roleSelect" style="min-width:260px;"></select>
+              <button class="btn btn-outline" onclick="openRoleModal()">+ Crear cargo</button>
+            </div>
+            <div class="role-meta" id="roleMetaText"></div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <label style="font-size:12px; display:flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="chkBlind" /> Blind Screening
+            </label>
+            <label style="font-size:12px; display:flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="chkUni" checked /> Considerar universidad (5%)
+            </label>
+          </div>
+        </div>
+
         <div class="toolbar" style="justify-content: space-between;">
           <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
             <label class="btn btn-primary" style="cursor:pointer;">
@@ -506,15 +541,7 @@
             <button class="btn btn-copper" id="btnSweep2">Ejecutar 2do Barrido: Fit & Gerencia →</button>
             <button class="btn btn-outline" id="btnShareShortlist">Compartir Short List</button>
           </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-            <label style="font-size:12px; display:flex; align-items:center; gap:5px; cursor:pointer;">
-              <input type="checkbox" id="chkBlind" /> Blind Screening
-            </label>
-            <label style="font-size:12px; display:flex; align-items:center; gap:5px; cursor:pointer;">
-              <input type="checkbox" id="chkUni" checked /> Considerar universidad (5%)
-            </label>
-            <button class="btn btn-outline" id="btnClearSession" title="Limpia la tabla para probar otro lote">Limpiar sesión</button>
-          </div>
+          <button class="btn btn-outline" id="btnClearSession" title="Limpia la tabla para probar otro lote">Limpiar sesión</button>
         </div>
 
         <div class="toolbar">
@@ -525,7 +552,7 @@
             <option value="B">Grupo B · Alto potencial (suple brecha)</option>
             <option value="C">Grupo C · No cumple</option>
           </select>
-          <span id="sweepStatus" style="font-size:12px; color:var(--muted);">Sube PDFs/DOCX o usa <strong>Cargar 5 CVs demo</strong> para iniciar el 1er Barrido.</span>
+          <span id="sweepStatus" style="font-size:12px; color:var(--muted);">Selecciona o crea un cargo y sube PDFs/DOCX o carga los 5 CVs demo.</span>
         </div>
 
         <div style="overflow-x:auto;">
@@ -579,7 +606,7 @@
             <div id="compBars"></div>
           </div>
           <div>
-            <h3 style="margin:0 0 10px; font-size:15px; color:var(--charcoal);">Posicionamiento de Banda & Riesgo de Fuga</h3>
+            <h3 style="margin:0 0 10px; font-size:15px; color:var(--charcoal);">Posicionamiento de Banda & Alerta Temprana</h3>
             <div class="band-strip">
               <div class="band-low">&lt; P25 Riesgo</div>
               <div class="band-mid">P25 – P75 Competitiva</div>
@@ -601,7 +628,7 @@
                 <th>Lundin (Caserones)</th>
                 <th>Codelco Ref.</th>
                 <th>BHP / AMSA Ref.</th>
-                <th>Demanda LinkedIn</th>
+                <th>Alerta Temprana</th>
               </tr>
             </thead>
             <tbody id="compTableBody"></tbody>
@@ -631,7 +658,9 @@
       <div class="grid-3">
         <div class="team-card">
           <div class="team-head">
-            <div class="avatar-sm">A</div>
+            <div class="avatar-sm">
+              <img src="assets/alfonsa.jpg" alt="Alfonsa" onerror="this.style.display='none'; this.parentElement.textContent='A';" />
+            </div>
             <div>
               <strong>Alfonsa</strong><br>
               <span style="font-size:12px; color:var(--muted);">52 años · Senior</span>
@@ -644,7 +673,9 @@
 
         <div class="team-card">
           <div class="team-head">
-            <div class="avatar-sm" style="background:var(--mineral);">Y</div>
+            <div class="avatar-sm" style="background:var(--mineral);">
+              <img src="assets/yerko.jpg" alt="Yerko" onerror="this.style.display='none'; this.parentElement.textContent='Y';" />
+            </div>
             <div>
               <strong>Yerko</strong><br>
               <span style="font-size:12px; color:var(--muted);">40 años · Mid-Senior</span>
@@ -657,7 +688,9 @@
 
         <div class="team-card">
           <div class="team-head">
-            <div class="avatar-sm" style="background:#5b21b6;">C</div>
+            <div class="avatar-sm" style="background:#5b21b6;">
+              <img src="assets/claudia.jpg" alt="Claudia" onerror="this.style.display='none'; this.parentElement.textContent='C';" />
+            </div>
             <div>
               <strong>Claudia</strong><br>
               <span style="font-size:12px; color:var(--muted);">41 años · Senior</span>
@@ -670,7 +703,9 @@
 
         <div class="team-card">
           <div class="team-head">
-            <div class="avatar-sm" style="background:var(--ok);">R</div>
+            <div class="avatar-sm" style="background:var(--ok);">
+              <img src="assets/ricardo.jpg" alt="Ricardo" onerror="this.style.display='none'; this.parentElement.textContent='R';" />
+            </div>
             <div>
               <strong>Ricardo</strong><br>
               <span style="font-size:12px; color:var(--muted);">48 años · Senior</span>
@@ -683,7 +718,9 @@
 
         <div class="team-card">
           <div class="team-head">
-            <div class="avatar-sm" style="background:var(--copper);">F</div>
+            <div class="avatar-sm" style="background:var(--copper);">
+              <img src="assets/francisca.jpg" alt="Francisca" onerror="this.style.display='none'; this.parentElement.textContent='F';" />
+            </div>
             <div>
               <strong>Francisca</strong><br>
               <span style="font-size:12px; color:var(--muted);">32 años · Especialista</span>
@@ -696,6 +733,23 @@
       </div>
     </section>
   </main>
+
+  <!-- Modal Crear Cargo -->
+  <div id="roleModal" class="modal-bg">
+    <div class="modal" style="max-width:520px;">
+      <div class="modal-head">
+        <h3 style="margin:0; color:var(--charcoal);">Crear nuevo cargo</h3>
+        <button class="btn btn-outline" onclick="closeModal('roleModal')">Cerrar</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <input type="text" id="newRoleTitle" placeholder="Título del cargo (ej: Superintendente de Mantenimiento G15)" />
+        <input type="text" id="newRoleCompany" placeholder="Empresa / Faena (ej: Andes Copper · Faena Norte)" />
+        <input type="text" id="newRoleMust" placeholder="Requisitos excluyentes separados por coma (ej: hse, sap, inglés, presupuesto)" />
+        <input type="text" id="newRoleDiff" placeholder="Diferenciador Gerencia separado por coma (ej: cercanía con terreno, autonomía en crisis)" />
+        <button class="btn btn-copper" onclick="saveNewRole()">Guardar y activar cargo</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal Detalle + Pregúntale al CV -->
   <div id="detailModal" class="modal-bg">
@@ -767,25 +821,28 @@
     }
 
     const INDUSTRIES = {
-      mineria: {
-        code: 'AC', sub: 'Minería & Operaciones', pill: '⛏️ Minería & Operaciones',
-        title: 'Generalista de Recursos Humanos (G14)',
-        company: 'Andes Copper · Evaluación en 2 barridos con criterio humano'
-      },
-      marketing: {
-        code: 'NS', sub: 'Marketing & Creatividad', pill: '📣 Marketing & Creatividad',
-        title: 'Brand & Content Manager (G13)',
-        company: 'Norte Studio · Evaluación en 2 barridos con criterio humano'
-      },
-      diseno: {
-        code: 'FL', sub: 'Diseño & Producto', pill: '🎨 Diseño & Producto',
-        title: 'Brand & Visual Designer (G13)',
-        company: 'Forma Lab · Evaluación en 2 barridos con criterio humano'
-      }
+      mineria: { code: 'P3', sub: 'Minería & Operaciones', pill: '⛏️ Minería & Operaciones' },
+      marketing: { code: 'NS', sub: 'Marketing & Creatividad', pill: '📣 Marketing & Creatividad' },
+      diseno: { code: 'FL', sub: 'Diseño & Producto', pill: '🎨 Diseño & Producto' }
     };
 
-    const MUST_HAVE = ['recursos humanos', 'gestión', 'inglés', 'excel', 'power bi', 'hse', 'ingeniero civil', 'relaciones laborales', 'faena', 'presupuesto'];
-    const DIFF = ['cercanía con terreno', 'comunicación ejecutiva', 'autonomía en crisis'];
+    const DEFAULT_ROLES = [
+      {
+        id: 'rrhh-g14',
+        title: 'Generalista de Recursos Humanos (G14)',
+        company: 'Andes Copper · Evaluación en 2 barridos con criterio humano',
+        must: ['recursos humanos', 'gestión', 'inglés', 'excel', 'power bi', 'hse', 'ingeniero civil', 'relaciones laborales', 'faena', 'presupuesto'],
+        diff: ['cercanía con terreno', 'comunicación ejecutiva', 'autonomía en crisis']
+      },
+      {
+        id: 'mant-g15',
+        title: 'Superintendente de Mantenimiento (G15)',
+        company: 'Andes Copper · Faena & Confiabilidad',
+        must: ['mantenimiento', 'sap', 'inglés', 'hse', 'presupuesto', 'turno'],
+        diff: ['cercanía con terreno', 'autonomía en crisis']
+      }
+    ];
+
     const SYNONYMS = {
       'hse': ['hse', 'seguridad', 'prevención', 'prevencion'],
       'power bi': ['power bi', 'powerbi', 'tableros', 'bi'],
@@ -797,50 +854,95 @@
     const TOP_UNIS = ['universidad de chile', 'pontificia universidad católica', 'puc', 'federico santa maría', 'utfsm', 'universidad diego portales'];
 
     const DEMO_CVS = [
-      {
-        file: 'Camila_Rojas_RRHH_Mineria.pdf',
-        text: 'Camila Rojas. Ingeniero Civil Industrial, Pontificia Universidad Católica (PUC). 9 años de experiencia en recursos humanos, relaciones laborales, faena minera y gestión de presupuesto. Excel avanzado, Power BI, HSE y seguridad operacional. Inglés C1 (IELTS). Destaca por cercanía con terreno, comunicación ejecutiva y autonomía en crisis.'
-      },
-      {
-        file: 'Matias_Vera_Generalista_RRHH.pdf',
-        text: 'Matías Vera. Ingeniero Civil, Universidad de Chile. 7 años en recursos humanos, gestión de personas, relaciones laborales y faena. Inglés B2, Excel avanzado, HSE y presupuesto. No declara Power BI, pero sobresale por cercanía con terreno y comunicación ejecutiva con sindicatos y gerencia.'
-      },
-      {
-        file: 'Valentina_Soto_People_Ops.docx',
-        text: 'Valentina Soto. Psicóloga, Universidad Diego Portales. 6 años en recursos humanos, gestión de talento y relaciones laborales. Inglés C1, Excel avanzado y Power BI. Experiencia en presupuesto y apoyo HSE en terreno. Destaca por comunicación ejecutiva.'
-      },
-      {
-        file: 'Diego_Mendoza_RRHH_Faena.pdf',
-        text: 'Diego Mendoza. Ingeniero en Administración. 8 años en faena, relaciones laborales y gestión de turnos. Excel avanzado y seguridad HSE. Inglés B1.'
-      },
-      {
-        file: 'Sofia_Araya_Analista_HR.pdf',
-        text: 'Sofía Araya. Licenciada en Administración. 3 años en recursos humanos, gestión administrativa y Excel. Inglés A2.'
-      }
+      { file: 'Camila_Rojas_RRHH_Mineria.pdf', text: 'Camila Rojas. Ingeniero Civil Industrial, Pontificia Universidad Católica (PUC). 9 años de experiencia en recursos humanos, relaciones laborales, faena minera y gestión de presupuesto. Excel avanzado, Power BI, HSE y seguridad operacional. Inglés C1 (IELTS). Destaca por cercanía con terreno, comunicación ejecutiva y autonomía en crisis.' },
+      { file: 'Matias_Vera_Generalista_RRHH.pdf', text: 'Matías Vera. Ingeniero Civil, Universidad de Chile. 7 años en recursos humanos, gestión de personas, relaciones laborales y faena. Inglés B2, Excel avanzado, HSE y presupuesto. Sobresale por cercanía con terreno y comunicación ejecutiva con sindicatos y gerencia.' },
+      { file: 'Valentina_Soto_People_Ops.docx', text: 'Valentina Soto. Psicóloga, Universidad Diego Portales. 6 años en recursos humanos, gestión de talento y relaciones laborales. Inglés C1, Excel avanzado y Power BI. Experiencia en presupuesto y apoyo HSE en terreno. Destaca por comunicación ejecutiva.' },
+      { file: 'Diego_Mendoza_RRHH_Faena.pdf', text: 'Diego Mendoza. Ingeniero en Administración. 8 años en faena, relaciones laborales y gestión de turnos. Excel avanzado y seguridad HSE. Inglés B1.' },
+      { file: 'Sofia_Araya_Analista_HR.pdf', text: 'Sofía Araya. Licenciada en Administración. 3 años en recursos humanos, gestión administrativa y Excel. Inglés A2.' }
     ];
 
     const COMP_DATA = [
-      { role: 'Superintendente de Mantenimiento / Operaciones', lundin: 8650000, codelco: 9000000, bhp: 9500000, hot: true },
-      { role: 'Ingeniero Senior de Planificación / Confiabilidad', lundin: 5400000, codelco: 5600000, bhp: 5950000, hot: true },
-      { role: 'Generalista Senior RR.HH. / Relaciones Laborales', lundin: 4100000, codelco: 4350000, bhp: 4600000, hot: false },
-      { role: 'Prevencionista de Riesgos / HSE Senior', lundin: 3700000, codelco: 3900000, bhp: 4050000, hot: true },
-      { role: 'Supervisor de Mantención / Planta', lundin: 3300000, codelco: 3500000, bhp: 3700000, hot: true },
-      { role: 'Operador Camión CAEX / Pala / Maquinaria', lundin: 2250000, codelco: 2350000, bhp: 2500000, hot: true },
-      { role: 'Mantenedor Mecánico / Electromecánico', lundin: 2050000, codelco: 2150000, bhp: 2250000, hot: true }
+      { role: 'Superintendente de Mantenimiento / Operaciones', lundin: 8650000, codelco: 9000000, bhp: 9500000, alert: true },
+      { role: 'Ingeniero Senior de Planificación / Confiabilidad', lundin: 5400000, codelco: 5600000, bhp: 5950000, alert: true },
+      { role: 'Generalista Senior RR.HH. / Relaciones Laborales', lundin: 4100000, codelco: 4350000, bhp: 4600000, alert: false },
+      { role: 'Prevencionista de Riesgos / HSE Senior', lundin: 3700000, codelco: 3900000, bhp: 4050000, alert: true },
+      { role: 'Supervisor de Mantención / Planta', lundin: 3300000, codelco: 3500000, bhp: 3700000, alert: true },
+      { role: 'Operador Camión CAEX / Pala / Maquinaria', lundin: 2250000, codelco: 2350000, bhp: 2500000, alert: true },
+      { role: 'Mantenedor Mecánico / Electromecánico', lundin: 2050000, codelco: 2150000, bhp: 2250000, alert: true }
     ];
 
-    let candidates = JSON.parse(localStorage.getItem('p360_v17_cands') || '[]');
+    let roles = JSON.parse(localStorage.getItem('p360_v18_roles') || 'null') || DEFAULT_ROLES;
+    let activeRoleId = roles[0].id;
+    let currentTab = 'metodologia';
+    let candidates = JSON.parse(localStorage.getItem('p360_v18_cands') || '[]');
     let activeCandIdx = -1;
 
+    function getActiveRole() {
+      return roles.find(r => r.id === activeRoleId) || roles[0];
+    }
+
+    function updateHeader() {
+      const role = getActiveRole();
+      if (currentTab === 'metodologia') {
+        document.getElementById('topTitle').textContent = 'Metodología · RRHH sin la R son solo procesos';
+        document.getElementById('topSub').textContent = 'People360 · De 100 CVs a un shortlist en días con validación humana';
+      } else if (currentTab === 'reclutamiento') {
+        document.getElementById('topTitle').textContent = role.title;
+        document.getElementById('topSub').textContent = role.company;
+      } else if (currentTab === 'compensaciones') {
+        document.getElementById('topTitle').textContent = 'Compensaciones & Alerta Temprana';
+        document.getElementById('topSub').textContent = 'Benchmark minero Chile · Bandas P25–P75 y retención';
+      } else if (currentTab === 'equipo') {
+        document.getElementById('topTitle').textContent = 'Equipo Digital · 100 → 3';
+        document.getElementById('topSub').textContent = '5 especialistas digitales bajo validación humana de Omar Andrews';
+      }
+    }
+
     function switchTab(id) {
+      currentTab = id;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + id).classList.add('active');
       document.querySelector(`[data-tab="${id}"]`).classList.add('active');
+      updateHeader();
     }
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
+
+    function renderRoles() {
+      const sel = document.getElementById('roleSelect');
+      sel.innerHTML = roles.map(r => `<option value="${r.id}" ${r.id === activeRoleId ? 'selected' : ''}>${r.title}</option>`).join('');
+      const role = getActiveRole();
+      document.getElementById('roleMetaText').textContent = `Excluyentes: ${role.must.join(', ')} · Diferenciador: ${role.diff.join(', ')}`;
+      updateHeader();
+    }
+
+    document.getElementById('roleSelect').addEventListener('change', e => {
+      activeRoleId = e.target.value;
+      renderRoles();
+      if (candidates.length) {
+        candidates = candidates.map(c => ({ ...extractInfo(c.file, c.text), decision: c.decision }));
+        candidates.sort((a,b) => b.score - a.score);
+        saveAndRender();
+      }
+    });
+
+    function openRoleModal() { document.getElementById('roleModal').classList.add('open'); }
+    function saveNewRole() {
+      const title = document.getElementById('newRoleTitle').value.trim();
+      if (!title) return;
+      const company = document.getElementById('newRoleCompany').value.trim() || 'People360 · Cargo personalizado';
+      const must = (document.getElementById('newRoleMust').value || 'experiencia, gestión, inglés').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+      const diff = (document.getElementById('newRoleDiff').value || 'cercanía con terreno').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+      const newRole = { id: 'role-' + Date.now(), title, company, must, diff };
+      roles.push(newRole);
+      activeRoleId = newRole.id;
+      localStorage.setItem('p360_v18_roles', JSON.stringify(roles));
+      closeModal('roleModal');
+      renderRoles();
+      switchTab('reclutamiento');
+    }
 
     function setIndustry(ind) {
       const cfg = INDUSTRIES[ind] || INDUSTRIES.mineria;
@@ -848,15 +950,11 @@
       document.getElementById('brandLogo').textContent = cfg.code;
       document.getElementById('brandSub').textContent = cfg.sub;
       document.getElementById('industryPill').textContent = cfg.pill;
-      document.getElementById('topTitle').textContent = cfg.title;
-      document.getElementById('topSub').textContent = cfg.company;
       closeModal('adminModal');
     }
 
     const params = new URLSearchParams(window.location.search);
-    if (params.get('industria') && INDUSTRIES[params.get('industria')]) {
-      setIndustry(params.get('industria'));
-    }
+    if (params.get('industria') && INDUSTRIES[params.get('industria')]) setIndustry(params.get('industria'));
 
     document.addEventListener('keydown', e => {
       if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i')) {
@@ -871,7 +969,6 @@
         document.getElementById('adminControls').style.display = 'block';
       }
     }
-
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     function matchTerm(text, term) {
@@ -880,10 +977,11 @@
     }
 
     function extractInfo(name, text) {
+      const role = getActiveRole();
       const low = text.toLowerCase();
-      const matched = MUST_HAVE.filter(r => matchTerm(low, r));
-      const miss = MUST_HAVE.filter(r => !matchTerm(low, r));
-      const diffHit = DIFF.filter(d => low.includes(d));
+      const matched = role.must.filter(r => matchTerm(low, r));
+      const miss = role.must.filter(r => !matchTerm(low, r));
+      const diffHit = role.diff.filter(d => low.includes(d));
       const uniHit = TOP_UNIS.some(u => low.includes(u));
       const yearsMatch = text.match(/(\d{1,2})\s*(?:\+)?\s*a[ñn]os/i);
       const years = yearsMatch ? parseInt(yearsMatch[1], 10) : 0;
@@ -897,7 +995,7 @@
 
       const hasDegree = /ingenier|psic[oó]log|administraci[oó]n|t[ií]tulo profesional|licenciad/i.test(text);
       const useUni = document.getElementById('chkUni').checked;
-      let score = Math.round((matched.length / MUST_HAVE.length) * 75 + (diffHit.length / DIFF.length) * 20 + (useUni && uniHit ? 5 : 0));
+      let score = Math.round((matched.length / Math.max(1, role.must.length)) * 75 + (diffHit.length / Math.max(1, role.diff.length)) * 20 + (useUni && uniHit ? 5 : 0));
       score = Math.min(99, score);
 
       let group = 'C';
@@ -906,16 +1004,10 @@
 
       return {
         name: name.replace(/\.(pdf|docx|txt)$/i, '').replace(/_/g, ' '),
-        file: name,
-        text,
-        score,
+        file: name, text, score,
         years: years > 0 ? `${years} años` : 'Por verificar',
         degree: hasDegree ? (uniHit ? 'Top Univ. (decl.)' : 'Declarado en CV') : 'Sin título prof.',
-        eng,
-        group,
-        miss,
-        diffHit,
-        decision: 'Sin decidir'
+        eng, group, miss, diffHit, decision: 'Sin decidir'
       };
     }
 
@@ -949,14 +1041,11 @@
     document.getElementById('cvInput').addEventListener('change', async e => {
       const files = Array.from(e.target.files);
       if (!files.length) return;
-      document.getElementById('sweepStatus').textContent = `Procesando ${files.length} archivo(s)...`;
       for (const f of files) {
         try {
           const text = await readFileText(f);
           candidates.push(extractInfo(f.name, text));
-        } catch (err) {
-          console.error(err);
-        }
+        } catch (err) { console.error(err); }
       }
       candidates.sort((a, b) => b.score - a.score);
       saveAndRender();
@@ -965,7 +1054,7 @@
     });
 
     function saveAndRender() {
-      localStorage.setItem('p360_v17_cands', JSON.stringify(candidates));
+      localStorage.setItem('p360_v18_cands', JSON.stringify(candidates));
       renderTable();
     }
 
@@ -979,18 +1068,11 @@
         tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:26px;">Aún no hay CVs cargados. Pulsa <strong>⚡ Cargar 5 CVs demo</strong> o sube tus PDFs/DOCX arriba.</td></tr>';
         return;
       }
-
-      const filtered = candidates.filter(c => {
-        const matchG = gf === 'all' || c.group === gf;
-        const matchQ = !q || c.name.toLowerCase().includes(q) || c.text.toLowerCase().includes(q);
-        return matchG && matchQ;
-      });
-
+      const filtered = candidates.filter(c => (gf === 'all' || c.group === gf) && (!q || c.name.toLowerCase().includes(q) || c.text.toLowerCase().includes(q)));
       if (!filtered.length) {
         tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:24px;">No hay candidatos para mostrar con este filtro.</td></tr>';
         return;
       }
-
       tbody.innerHTML = filtered.map((c, idx) => {
         const realIdx = candidates.indexOf(c);
         const label = c.group === 'A'
@@ -998,19 +1080,17 @@
           : c.group === 'B'
           ? '<span class="badge badge-b" title="Le falta 1 requisito excluyente, pero lo compensa con el diferenciador de Gerencia.">Alto potencial</span>'
           : '<span class="badge badge-c" title="Presenta 2 o más brechas en requisitos excluyentes.">No cumple</span>';
-        const displayName = blind ? `Candidato #${idx + 1}` : c.name;
-        const subName = blind ? 'Datos ocultos' : c.file;
         return `
           <tr>
             <td><strong>#${idx + 1}</strong></td>
-            <td><strong>${displayName}</strong><br><span style="font-size:11px;color:var(--muted);">${subName}</span></td>
+            <td><strong>${blind ? 'Candidato #' + (idx + 1) : c.name}</strong><br><span style="font-size:11px;color:var(--muted);">${blind ? 'Datos ocultos' : c.file}</span></td>
             <td><strong>${c.score}%</strong></td>
             <td>${c.years}</td>
             <td>${c.degree}</td>
             <td>${c.eng}</td>
             <td>${label}</td>
             <td>
-              <select onchange="candidates[${realIdx}].decision=this.value; localStorage.setItem('p360_v17_cands', JSON.stringify(candidates));">
+              <select onchange="candidates[${realIdx}].decision=this.value; localStorage.setItem('p360_v18_cands', JSON.stringify(candidates));">
                 ${['Sin decidir','Preseleccionado','Entrevista','Descartado'].map(o => `<option ${c.decision===o?'selected':''}>${o}</option>`).join('')}
               </select>
             </td>
@@ -1025,9 +1105,7 @@
           candidates = candidates.map(c => ({ ...extractInfo(c.file, c.text), decision: c.decision }));
           candidates.sort((a,b) => b.score - a.score);
           saveAndRender();
-        } else {
-          renderTable();
-        }
+        } else renderTable();
       });
     });
 
@@ -1075,67 +1153,48 @@
       const c = candidates[activeCandIdx];
       const q = (rawQ || '').toLowerCase();
       const text = c.text;
-
       if (q.includes('estudi') || q.includes('universidad') || q.includes('titulo') || q.includes('título')) {
-        const uniMatch = text.match(/(pontificia universidad cat[oó]lica[^.,;]*|universidad de chile[^.,;]*|universidad diego portales[^.,;]*|federico santa mar[ií]a[^.,;]*|ingenier[oa][^.,;]*|psic[oó]log[oa][^.,;]*|licenciad[oa][^.,;]*)/i);
-        document.getElementById('qaAnswer').textContent = `Estudios detectados: ${c.degree}${uniMatch ? ' · ' + uniMatch[0].trim() : ''}.`;
+        const m = text.match(/(pontificia universidad cat[oó]lica[^.,;]*|universidad de chile[^.,;]*|universidad diego portales[^.,;]*|federico santa mar[ií]a[^.,;]*|ingenier[oa][^.,;]*|psic[oó]log[oa][^.,;]*|licenciad[oa][^.,;]*)/i);
+        document.getElementById('qaAnswer').textContent = `Estudios detectados: ${c.degree}${m ? ' · ' + m[0].trim() : ''}.`;
         return;
       }
       if (q.includes('experiencia') || q.includes('años') || q.includes('anos')) {
-        document.getElementById('qaAnswer').textContent = `Experiencia detectada: ${c.years}.`;
-        return;
+        document.getElementById('qaAnswer').textContent = `Experiencia detectada: ${c.years}.`; return;
       }
       if (q.includes('ingles') || q.includes('inglés') || q.includes('idioma')) {
-        document.getElementById('qaAnswer').textContent = `Idioma inglés declarado: ${c.eng}.`;
-        return;
+        document.getElementById('qaAnswer').textContent = `Idioma inglés declarado: ${c.eng}.`; return;
       }
       if (q.includes('falta') || q.includes('brecha')) {
-        document.getElementById('qaAnswer').textContent = c.miss.length ? `Brechas en excluyentes: ${c.miss.join(', ')}.` : 'Cumple todos los requisitos excluyentes.';
-        return;
+        document.getElementById('qaAnswer').textContent = c.miss.length ? `Brechas en excluyentes: ${c.miss.join(', ')}.` : 'Cumple todos los requisitos excluyentes.'; return;
       }
       if (q.includes('diferenciador') || q.includes('gerencia')) {
-        document.getElementById('qaAnswer').textContent = c.diffHit.length ? `Diferenciador detectado: ${c.diffHit.join(', ')}.` : 'Sin diferenciador explícito en el texto.';
-        return;
+        document.getElementById('qaAnswer').textContent = c.diffHit.length ? `Diferenciador detectado: ${c.diffHit.join(', ')}.` : 'Sin diferenciador explícito en el texto.'; return;
       }
-
-      const sentences = text.split(/(?<=[.!?])\s+|\n+/);
-      const hit = sentences.find(s => q.split(' ').some(w => w.length > 3 && s.toLowerCase().includes(w)));
+      const hit = text.split(/(?<=[.!?])\s+|\n+/).find(s => q.split(' ').some(w => w.length > 3 && s.toLowerCase().includes(w)));
       document.getElementById('qaAnswer').textContent = hit ? `Evidencia en CV: "${hit.trim().slice(0, 220)}"` : 'No se encontró una mención exacta en el texto extraído del CV.';
     }
-
-    function askPreset(question) {
-      document.getElementById('qaInput').value = question;
-      answerQuestion(question);
-    }
-
-    document.getElementById('btnAskCV').addEventListener('click', () => {
-      answerQuestion(document.getElementById('qaInput').value);
-    });
+    function askPreset(question) { document.getElementById('qaInput').value = question; answerQuestion(question); }
+    document.getElementById('btnAskCV').addEventListener('click', () => answerQuestion(document.getElementById('qaInput').value));
 
     document.getElementById('btnShareShortlist').addEventListener('click', () => {
+      const role = getActiveRole();
       const top = candidates.slice(0, 3).map((c,i) => `${i+1}. ${c.name} (${c.score}% · ${c.years} · Inglés ${c.eng})`).join('\n');
-      const msg = `Short List People360 · ${document.getElementById('topTitle').textContent}\n\n${top || 'Sin candidatos cargados'}\n\nValidado por Omar Andrews · Founder & Director.`;
+      const msg = `Short List People360 · ${role.title}\n\n${top || 'Sin candidatos cargados'}\n\nValidado por Omar Andrews · Founder & Director.`;
       document.getElementById('shareText').value = msg;
       document.getElementById('mailtoLink').href = `mailto:?subject=${encodeURIComponent('Short List People360')}&body=${encodeURIComponent(msg)}`;
       document.getElementById('shareModal').classList.add('open');
     });
-    function copyShareText() {
-      navigator.clipboard.writeText(document.getElementById('shareText').value);
-    }
+    function copyShareText() { navigator.clipboard.writeText(document.getElementById('shareText').value); }
 
-    // Compensaciones Minería
     function fmtMoney(clp) {
       const cur = document.getElementById('compCurrency').value;
       const fx = Math.max(1, Number(document.getElementById('fxRate').value) || 1022);
-      if (cur === 'USD') return '$' + Math.round(clp / fx).toLocaleString('en-US') + ' USD';
-      return '$' + (clp / 1e6).toFixed(2) + 'M CLP';
+      return cur === 'USD' ? '$' + Math.round(clp / fx).toLocaleString('en-US') + ' USD' : '$' + (clp / 1e6).toFixed(2) + 'M CLP';
     }
 
     function renderComp() {
       const sel = document.getElementById('compRoleSelect');
-      if (!sel.options.length) {
-        sel.innerHTML = COMP_DATA.map((d, i) => `<option value="${i}">${d.role}</option>`).join('');
-      }
+      if (!sel.options.length) sel.innerHTML = COMP_DATA.map((d, i) => `<option value="${i}">${d.role}</option>`).join('');
       const d = COMP_DATA[Number(sel.value) || 0];
       const maxV = d.bhp * 1.1;
 
@@ -1156,12 +1215,12 @@
         <span>P75: ${fmtMoney(d.bhp * 1.05)}</span>
       `;
 
-      document.getElementById('hotAlertBox').innerHTML = d.hot ? `
+      document.getElementById('hotAlertBox').innerHTML = d.alert ? `
         <div class="hot-alert">
-          <strong>🔥 Cargo HOT en LinkedIn & Portales Mineros</strong>
+          <strong>⚠️ Alerta Temprana · Alta rotación en mercado</strong>
           <p style="margin:6px 0 0; font-size:12px;">Competidores ofrecen entre +8% y +15% sobre mediana. Sugerencia: acercar talento interno clave a <strong>P50–P60</strong> y activar ruta de crecimiento o bono de permanencia.</p>
         </div>
-      ` : '<p style="font-size:12px; color:var(--ok); margin-top:12px;">✅ Demanda estable en el mercado; foco recomendado en desarrollo interno y fit cultural.</p>';
+      ` : '<p style="font-size:12px; color:var(--ok); margin-top:12px;">✅ Sin alerta temprana; banda estable para retención y contratación.</p>';
 
       document.getElementById('compTableBody').innerHTML = COMP_DATA.map(r => `
         <tr>
@@ -1169,7 +1228,7 @@
           <td>${fmtMoney(r.lundin)}</td>
           <td>${fmtMoney(r.codelco)}</td>
           <td>${fmtMoney(r.bhp)}</td>
-          <td>${r.hot ? '<span class="badge badge-warn">🔥 HOT</span>' : '<span class="badge badge-a">Estable</span>'}</td>
+          <td>${r.alert ? '<span class="badge badge-warn">⚠️ Alerta Temprana</span>' : '<span class="badge badge-a">Estable</span>'}</td>
         </tr>
       `).join('');
     }
@@ -1179,6 +1238,7 @@
       document.getElementById(id).addEventListener('input', renderComp);
     });
 
+    renderRoles();
     renderTable();
     renderComp();
   </script>
