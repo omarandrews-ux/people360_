@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>People360 · Plataforma de Reclutamiento & Compensaciones (v1.9)</title>
+  <title>People360 · Plataforma de Reclutamiento & Compensaciones (v2.1)</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
   <style>
@@ -208,27 +208,6 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
-    /* Embudo visual */
-    .funnel-row {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .funnel-step {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--charcoal);
-      border-radius: 10px;
-      padding: 12px 10px;
-      text-align: center;
-    }
-    .funnel-step.sweep2 { border-top-color: var(--copper); }
-    .funnel-step.human { border-top-color: var(--ok); background: var(--ok-bg); }
-    .funnel-num { font-size: 15px; font-weight: 800; color: var(--charcoal); }
-    .funnel-who { font-size: 12px; font-weight: 700; margin-top: 3px; }
-    .funnel-desc { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
-
     /* Equipo */
     .founder-card {
       background: linear-gradient(120deg, #fffaf5 0%, #ffffff 100%);
@@ -364,7 +343,7 @@
     @media (max-width: 900px) {
       body { flex-direction: column; }
       .sidebar { width: 100%; }
-      .hero-banner, .grid-2, .grid-3, .grid-4, .funnel-row { grid-template-columns: 1fr; }
+      .hero-banner, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -385,7 +364,7 @@
     <button class="nav-btn" data-tab="equipo">👥 Equipo Digital</button>
 
     <div class="sidebar-foot">
-      <strong>v1.9 · Demo local</strong><br>
+      <strong>v2.1 · Demo local</strong><br>
       Panel industria: <code>Ctrl+Shift+I</code><br>
       Creado en 2026 · CL · CO · US
     </div>
@@ -429,55 +408,53 @@
         </div>
       </div>
 
-      <div class="grid-3" style="margin-bottom:18px;">
+      <div class="grid-2" style="margin-bottom:18px;">
         <div class="card" style="margin-bottom:0;">
           <h4 style="margin:0 0 6px; color:var(--charcoal);">✅ Experiencia & rol</h4>
-          <p style="margin:0; font-size:13px; color:var(--muted);">Años efectivos, contexto real de operación (faena, turno, presupuesto) y criterio de terreno.</p>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Años efectivos, faena, turno, presupuesto y criterio de terreno. <span style="color:var(--copper); font-weight:600;">Validación auditable</span></p>
         </div>
         <div class="card" style="margin-bottom:0;">
           <h4 style="margin:0 0 6px; color:var(--charcoal);">🎓 Estudios & acreditación</h4>
-          <p style="margin:0; font-size:13px; color:var(--muted);">Títulos declarados, coherencia cronológica y alertas de “por verificar” antes de avanzar.</p>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Títulos declarados, coherencia cronológica y alertas “por verificar”. <span style="color:var(--copper); font-weight:600;">1er & 2do barrido</span></p>
         </div>
         <div class="card" style="margin-bottom:0;">
           <h4 style="margin:0 0 6px; color:var(--charcoal);">🌐 Idiomas & dominio</h4>
-          <p style="margin:0; font-size:13px; color:var(--muted);">Nivel declarado (CEFR / certificaciones) contrastado con evidencia real del perfil.</p>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Nivel declarado (CEFR / certificaciones) contrastado en <strong>videollamada con el shortlist</strong> (<strong>IA o persona humana</strong>). <span style="color:var(--copper); font-weight:600;">Trazabilidad</span></p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h4 style="margin:0 0 6px; color:var(--charcoal);">🛡️ Continuidad & habilitaciones</h4>
+          <p style="margin:0; font-size:13px; color:var(--muted);">Vigencia operativa, huecos laborales y fit con el diferenciador de Gerencia. <span style="color:var(--copper); font-weight:600;">Cierre humano</span></p>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="margin:0 0 4px; color:var(--charcoal);">Embudo de 2 Barridos · De 100 postulaciones a la Terna Final</h3>
-        <div class="funnel-row">
-          <div class="funnel-step">
-            <div class="funnel-num">100 → 40</div>
-            <div class="funnel-who">Alfonsa</div>
-            <div class="funnel-desc">1er Barrido · Knock-out</div>
-          </div>
-          <div class="funnel-step">
-            <div class="funnel-num">40 → 15</div>
-            <div class="funnel-who">Yerko</div>
-            <div class="funnel-desc">Acreditación & LinkedIn</div>
-          </div>
-          <div class="funnel-step sweep2">
-            <div class="funnel-num">15 → 8</div>
-            <div class="funnel-who">Claudia</div>
-            <div class="funnel-desc">Competencias & Scorecard</div>
-          </div>
-          <div class="funnel-step sweep2">
-            <div class="funnel-num">8 → 5</div>
-            <div class="funnel-who">Ricardo</div>
-            <div class="funnel-desc">Evaluación técnica</div>
-          </div>
-          <div class="funnel-step sweep2">
-            <div class="funnel-num">5 → 3</div>
-            <div class="funnel-who">Francisca</div>
-            <div class="funnel-desc">Terna ejecutiva</div>
-          </div>
-          <div class="funnel-step human">
-            <div class="funnel-num">Decisión</div>
-            <div class="funnel-who">Omar Andrews</div>
-            <div class="funnel-desc">Validación humana final</div>
-          </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0; color:var(--charcoal);">Embudo ilustrativo · 2 Barridos auditables</h3>
+          <span class="pill">1er Barrido · 2do Barrido · Videollamada inglés (IA / Humano) · Cierre</span>
         </div>
+        <svg viewBox="0 0 960 140" width="100%" role="img" aria-label="Embudo de 100 CVs a 3 finalistas">
+          <polygon points="10,16 175,32 175,108 10,124" fill="#0f2c4c" />
+          <text x="92" y="66" fill="#fff" font-size="18" font-weight="800" text-anchor="middle">100 → 40</text>
+          <text x="92" y="88" fill="#cbd5e1" font-size="12" text-anchor="middle">Alfonsa</text>
+
+          <polygon points="185,32 350,46 350,94 185,108" fill="#1b4965" />
+          <text x="267" y="66" fill="#fff" font-size="17" font-weight="800" text-anchor="middle">40 → 15</text>
+          <text x="267" y="86" fill="#e2e8f0" font-size="12" text-anchor="middle">Yerko</text>
+
+          <polygon points="365,44 525,52 525,88 365,96" fill="#b86b35" />
+          <text x="445" y="67" fill="#fff" font-size="16" font-weight="800" text-anchor="middle">15 → 8</text>
+          <text x="445" y="84" fill="#fff7ed" font-size="11" text-anchor="middle">Claudia</text>
+
+          <polygon points="535,52 675,56 675,84 535,88" fill="#9a5628" />
+          <text x="605" y="74" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">8 → 5 → 3</text>
+
+          <rect x="695" y="42" width="255" height="56" rx="10" fill="#e6f7f5" stroke="#0f766e" stroke-width="2" />
+          <text x="822" y="66" fill="#0f766e" font-size="14" font-weight="800" text-anchor="middle">Terna + Decisión Humana</text>
+          <text x="822" y="85" fill="#115e59" font-size="12" text-anchor="middle">Ricardo · Francisca · Omar Andrews</text>
+        </svg>
+        <p style="margin:10px 0 0; font-size:12px; color:var(--muted);">
+          <strong>Verificación de inglés en shortlist:</strong> se valida por videollamada sobre el shortlist preseleccionado, con evaluación asistida por <strong>IA</strong> o conducida por <strong>persona humana</strong>.
+        </p>
 
         <div class="grid-3" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
           <div style="font-size:12.5px;">
@@ -531,6 +508,13 @@
             <div class="role-meta" id="roleMetaText"></div>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <label style="font-size:12px; font-weight:600; display:flex; align-items:center; gap:5px;">
+              Inglés shortlist:
+              <select id="engModeSelect" style="padding:5px 8px; font-size:12px;">
+                <option value="IA">Videollamada · IA</option>
+                <option value="Humana">Videollamada · Persona humana</option>
+              </select>
+            </label>
             <label style="font-size:12px; display:flex; align-items:center; gap:5px; cursor:pointer;">
               <input type="checkbox" id="chkBlind" /> Blind Screening
             </label>
@@ -573,7 +557,7 @@
                 <th>Puntaje</th>
                 <th>Exp.</th>
                 <th>Título / Univ.</th>
-                <th>Inglés</th>
+                <th>Inglés (videollamada)</th>
                 <th>Grupo</th>
                 <th>Decisión</th>
                 <th>Acciones</th>
@@ -605,9 +589,14 @@
             </select>
             <label style="font-size:12px; font-weight:600;">TC 1 USD =</label>
             <input type="number" id="fxRate" value="1022" style="width:82px;" />
+            <label style="font-size:12px; display:flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="chkOnlyAlert" /> Solo ALERTA
+            </label>
           </div>
-          <span class="badge badge-warn">Referencia de mercado Chile</span>
+          <span class="badge badge-warn">Corte radar: 30 dic 2026</span>
         </div>
+
+        <div id="radarAlerts" class="grid-3" style="margin-bottom:14px;"></div>
 
         <div class="grid-2" style="margin-top:10px;">
           <div>
@@ -615,7 +604,7 @@
             <div id="compBars"></div>
           </div>
           <div>
-            <h3 style="margin:0 0 10px; font-size:15px; color:var(--charcoal);">Posicionamiento de Banda & Alerta Temprana</h3>
+            <h3 style="margin:0 0 10px; font-size:15px; color:var(--charcoal);">Posicionamiento de Banda & ALERTA</h3>
             <div class="band-strip">
               <div class="band-low">&lt; P25 Riesgo</div>
               <div class="band-mid">P25 – P75 Competitiva</div>
@@ -624,6 +613,54 @@
             <div id="bandLegend" style="font-size:12px; color:var(--muted); display:flex; justify-content:space-between;"></div>
             <div id="hotAlertBox"></div>
           </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h3 style="margin:0; font-size:15px; color:var(--charcoal);">Radar Diario · Concursos y Portales Mineros (Chile)</h3>
+            <span style="font-size:12px; color:var(--muted);">Corte 30 dic 2026 · Referencia pública (no reemplaza sesión privada en portales)</span>
+          </div>
+          <button class="btn btn-outline" onclick="toggleRadarCard()">Mostrar / Ocultar reporte</button>
+        </div>
+        <div id="radarCardBody" style="margin-top:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Fuente / Empresa</th>
+                <th>Señal detectada</th>
+                <th>Foco visible</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Codelco</strong></td>
+                <td>Publicaciones recientes y cierres de fin de año</td>
+                <td>Ingeniero/a Jefe (Chuquicamata, ID 90550); Jefaturas de Turno</td>
+                <td><span class="badge badge-warn">⚠️ ALERTA</span></td>
+              </tr>
+              <tr>
+                <td><strong>Trabajando.com (Chile)</strong></td>
+                <td>Bolsa agregada del sector</td>
+                <td>643 ofertas etiquetadas en minería</td>
+                <td><span class="badge badge-warn">⚠️ ALERTA</span></td>
+              </tr>
+              <tr>
+                <td><strong>BHP (Chile)</strong></td>
+                <td>Portales de carrera (Escondida, Spence, Santiago)</td>
+                <td>Trainee, operaciones y mantenimiento técnico</td>
+                <td><span class="badge badge-b">Monitoreo</span></td>
+              </tr>
+              <tr>
+                <td><strong>Antofagasta Minerals</strong></td>
+                <td>Portal corporativo de empleos</td>
+                <td>Vacantes operativas y técnicas en faena</td>
+                <td><span class="badge badge-b">Monitoreo</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -637,7 +674,7 @@
                 <th>Lundin (Caserones)</th>
                 <th>Codelco Ref.</th>
                 <th>BHP / AMSA Ref.</th>
-                <th>Alerta Temprana</th>
+                <th>ALERTA</th>
               </tr>
             </thead>
             <tbody id="compTableBody"></tbody>
@@ -904,24 +941,30 @@
     ];
 
     const COMP_DATA = [
-      { role: 'Superintendente de Mantenimiento / Operaciones', lundin: 8650000, codelco: 9000000, bhp: 9500000, alert: true, demand: 'BHP, AMSA y contratistas EPC buscan activamente', gapPct: '+10% a +15%', action: 'Ajustar a P55–P60 + bono de permanencia en faena' },
-      { role: 'Ingeniero Senior de Planificación / Confiabilidad', lundin: 5400000, codelco: 5600000, bhp: 5950000, alert: true, demand: 'Alta caza de perfiles en minería norte y litio', gapPct: '+8% a +12%', action: 'Revisión semestral de banda + plan de carrera técnica' },
-      { role: 'Generalista Senior RR.HH. / Relaciones Laborales', lundin: 4100000, codelco: 4350000, bhp: 4600000, alert: false, demand: 'Rotación contenida en la industria', gapPct: '+4% a +6%', action: 'Mantener en banda P50 y reforzar fit con gerencia' },
-      { role: 'Prevencionista de Riesgos / HSE Senior', lundin: 3700000, codelco: 3900000, bhp: 4050000, alert: true, demand: 'Competencia directa por cierre de brechas HSE', gapPct: '+8% a +11%', action: 'Compensación variable por metas de seguridad' },
-      { role: 'Supervisor de Mantención / Planta', lundin: 3300000, codelco: 3500000, bhp: 3700000, alert: true, demand: 'Déficit de supervisores con turno 7x7', gapPct: '+9% a +13%', action: 'Bono de turno + fast-track a Superintendencia' },
-      { role: 'Operador Camión CAEX / Pala / Maquinaria', lundin: 2250000, codelco: 2350000, bhp: 2500000, alert: true, demand: 'Fuga hacia faenas con mayor bono de producción', gapPct: '+8% a +14%', action: 'Equiparar renta base + incentivo de continuidad' },
-      { role: 'Mantenedor Mecánico / Electromecánico', lundin: 2050000, codelco: 2150000, bhp: 2250000, alert: true, demand: 'Alta rotación hacia servicios y proyectos', gapPct: '+7% a +12%', action: 'Certificación técnica escalonada + retención anual' }
+      { role: 'Superintendente de Mantenimiento / Operaciones', lundin: 8650000, codelco: 9000000, bhp: 9500000, alert: true, demand: 'Codelco, BHP y AMSA buscan activamente', gapPct: '+10% a +15%', action: 'bono de permanencia en faena' },
+      { role: 'Ingeniero Senior de Planificación / Confiabilidad', lundin: 5400000, codelco: 5600000, bhp: 5950000, alert: true, demand: 'Alta caza de perfiles en minería norte y litio', gapPct: '+8% a +12%', action: 'revisión semestral + plan de carrera técnica' },
+      { role: 'Generalista Senior RR.HH. / Relaciones Laborales', lundin: 4100000, codelco: 4350000, bhp: 4600000, alert: false, demand: 'Rotación contenida en la industria', gapPct: '+4% a +6%', action: 'reforzar fit con gerencia' },
+      { role: 'Prevencionista de Riesgos / HSE Senior', lundin: 3700000, codelco: 3900000, bhp: 4050000, alert: true, demand: 'Competencia directa por cierre de brechas HSE', gapPct: '+8% a +11%', action: 'compensación variable por metas de seguridad' },
+      { role: 'Supervisor de Mantención / Planta', lundin: 3300000, codelco: 3500000, bhp: 3700000, alert: true, demand: 'Déficit de supervisores con turno 7x7', gapPct: '+9% a +13%', action: 'bono de turno + fast-track a Superintendencia' },
+      { role: 'Operador Camión CAEX / Pala / Maquinaria', lundin: 2250000, codelco: 2350000, bhp: 2500000, alert: true, demand: 'Fuga hacia faenas con mayor bono de producción', gapPct: '+8% a +14%', action: 'incentivo de continuidad' },
+      { role: 'Mantenedor Mecánico / Electromecánico', lundin: 2050000, codelco: 2150000, bhp: 2250000, alert: true, demand: 'Alta rotación hacia servicios y proyectos', gapPct: '+7% a +12%', action: 'certificación técnica escalonada + retención anual' }
     ];
 
-    let roles = JSON.parse(localStorage.getItem('p360_v19_roles') || 'null') || DEFAULT_ROLES;
+    let roles = JSON.parse(localStorage.getItem('p360_v21_roles') || 'null') || DEFAULT_ROLES;
     let activeRoleId = roles[0].id;
     let currentTab = 'metodologia';
-    let candidates = JSON.parse(localStorage.getItem('p360_v19_cands') || '[]');
+    let candidates = JSON.parse(localStorage.getItem('p360_v21_cands') || '[]');
     let activeCandIdx = -1;
     let selectedMust = new Set(ROLE_PRESETS.rrhh.must);
     let selectedDiff = new Set(ROLE_PRESETS.rrhh.diff);
 
     function getActiveRole() { return roles.find(r => r.id === activeRoleId) || roles[0]; }
+    function getEngMode() { return document.getElementById('engModeSelect').value; }
+    function formatEngLabel(c) {
+      const mode = c.engVerifyMode || getEngMode();
+      const status = c.engVerified ? `Verificado (${mode})` : `Pendiente videollamada (${mode})`;
+      return `${c.eng} · <span style="font-size:11px;color:var(--muted);">${status}</span>`;
+    }
 
     function updateHeader() {
       const role = getActiveRole();
@@ -932,7 +975,7 @@
         document.getElementById('topTitle').textContent = role.title;
         document.getElementById('topSub').textContent = role.company;
       } else if (currentTab === 'compensaciones') {
-        document.getElementById('topTitle').textContent = 'Compensaciones & Alerta Temprana';
+        document.getElementById('topTitle').textContent = 'Compensaciones & ALERTA';
         document.getElementById('topSub').textContent = 'Benchmark minero Chile · Demanda de industria, brecha salarial y retención';
       } else if (currentTab === 'equipo') {
         document.getElementById('topTitle').textContent = 'Equipo Digital · 100 → 3';
@@ -962,10 +1005,15 @@
       activeRoleId = e.target.value;
       renderRoles();
       if (candidates.length) {
-        candidates = candidates.map(c => ({ ...extractInfo(c.file, c.text), decision: c.decision }));
+        candidates = candidates.map(c => ({ ...extractInfo(c.file, c.text), decision: c.decision, engVerified: c.engVerified, engVerifyMode: c.engVerifyMode }));
         candidates.sort((a,b) => b.score - a.score);
         saveAndRender();
       }
+    });
+
+    document.getElementById('engModeSelect').addEventListener('change', () => {
+      renderTable();
+      if (activeCandIdx >= 0 && document.getElementById('detailModal').classList.contains('open')) openDetail(activeCandIdx);
     });
 
     function renderRoleChips() {
@@ -1011,7 +1059,7 @@
       const newRole = { id: 'role-' + Date.now(), title, company, must: must.length ? must : ['gestión'], diff: diff.length ? diff : ['cercanía con terreno'] };
       roles.push(newRole);
       activeRoleId = newRole.id;
-      localStorage.setItem('p360_v19_roles', JSON.stringify(roles));
+      localStorage.setItem('p360_v21_roles', JSON.stringify(roles));
       closeModal('roleModal');
       renderRoles();
       switchTab('reclutamiento');
@@ -1080,7 +1128,8 @@
         file: name, text, score,
         years: years > 0 ? `${years} años` : 'Por verificar',
         degree: hasDegree ? (uniHit ? 'Top Univ. (decl.)' : 'Declarado en CV') : 'Sin título prof.',
-        eng, group, miss, diffHit, decision: 'Sin decidir'
+        eng, engVerified: false, engVerifyMode: getEngMode(),
+        group, miss, diffHit, decision: 'Sin decidir'
       };
     }
 
@@ -1127,8 +1176,16 @@
     });
 
     function saveAndRender() {
-      localStorage.setItem('p360_v19_cands', JSON.stringify(candidates));
+      localStorage.setItem('p360_v21_cands', JSON.stringify(candidates));
       renderTable();
+    }
+
+    function toggleEngVerified(realIdx) {
+      const c = candidates[realIdx];
+      c.engVerified = !c.engVerified;
+      c.engVerifyMode = getEngMode();
+      saveAndRender();
+      if (activeCandIdx === realIdx && document.getElementById('detailModal').classList.contains('open')) openDetail(realIdx);
     }
 
     function renderTable() {
@@ -1160,10 +1217,10 @@
             <td><strong>${c.score}%</strong></td>
             <td>${c.years}</td>
             <td>${c.degree}</td>
-            <td>${c.eng}</td>
+            <td>${formatEngLabel(c)}</td>
             <td>${label}</td>
             <td>
-              <select onchange="candidates[${realIdx}].decision=this.value; localStorage.setItem('p360_v19_cands', JSON.stringify(candidates));">
+              <select onchange="candidates[${realIdx}].decision=this.value; localStorage.setItem('p360_v21_cands', JSON.stringify(candidates));">
                 ${['Sin decidir','Preseleccionado','Entrevista','Descartado'].map(o => `<option ${c.decision===o?'selected':''}>${o}</option>`).join('')}
               </select>
             </td>
@@ -1175,7 +1232,7 @@
     ['searchInput','groupFilter','chkBlind','chkUni'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => {
         if (id === 'chkUni' && candidates.length) {
-          candidates = candidates.map(c => ({ ...extractInfo(c.file, c.text), decision: c.decision }));
+          candidates = candidates.map(c => ({ ...extractInfo(c.file, c.text), decision: c.decision, engVerified: c.engVerified, engVerifyMode: c.engVerifyMode }));
           candidates.sort((a,b) => b.score - a.score);
           saveAndRender();
         } else renderTable();
@@ -1190,14 +1247,16 @@
 
     document.getElementById('btnSweep2').addEventListener('click', () => {
       if (!candidates.length) return;
+      const mode = getEngMode();
       const top = candidates.slice(0, 3);
       document.getElementById('sweep2Panel').style.display = 'block';
-      document.getElementById('sweep2Summary').textContent = `Evaluando ${candidates.length} perfil(es) con diferenciadores de Gerencia. Terna sugerida lista para revisión de Omar Andrews:`;
+      document.getElementById('sweep2Summary').textContent = `Evaluando ${candidates.length} perfil(es) con diferenciadores de Gerencia · Verificación de inglés en shortlist por videollamada (${mode === 'IA' ? 'IA' : 'persona humana'}). Terna sugerida lista para revisión de Omar Andrews:`;
       document.getElementById('top3Grid').innerHTML = top.map((c, i) => `
         <div class="team-card">
           <div class="stage-badge">Top #${i+1} · ${c.score}%</div>
           <div style="font-weight:700; color:var(--charcoal);">${document.getElementById('chkBlind').checked ? 'Candidato #' + (i+1) : c.name}</div>
           <div style="font-size:12px; color:var(--muted); margin:4px 0;">${c.years} · Inglés ${c.eng} · ${c.degree}</div>
+          <div style="font-size:11px; margin-bottom:4px;"><strong>Inglés shortlist:</strong> videollamada (${c.engVerified ? 'validado · ' + (c.engVerifyMode || mode) : 'pendiente · ' + mode})</div>
           <div style="font-size:11px;"><strong>Diferenciador:</strong> ${c.diffHit.join(', ') || 'Ninguno detectado'}</div>
         </div>
       `).join('');
@@ -1206,12 +1265,17 @@
     function openDetail(idx) {
       activeCandIdx = idx;
       const c = candidates[idx];
+      const mode = c.engVerifyMode || getEngMode();
       document.getElementById('modalCandName').textContent = document.getElementById('chkBlind').checked ? `Candidato #${idx+1}` : c.name;
       const altoPotencialNote = c.group === 'B'
         ? `<p style="background:#ede9fe; color:#5b21b6; padding:8px 10px; border-radius:8px;"><strong>Clasificado como Alto potencial:</strong> compensa la brecha de <em>${c.miss.join(', ')}</em> con el diferenciador detectado (<em>${c.diffHit.join(', ')}</em>).</p>`
         : '';
       document.getElementById('modalCandBody').innerHTML = `
         <p><strong>Puntaje:</strong> ${c.score}% &nbsp;|&nbsp; <strong>Experiencia:</strong> ${c.years} &nbsp;|&nbsp; <strong>Inglés:</strong> ${c.eng}</p>
+        <p style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span><strong>Verificación de inglés (shortlist):</strong> videollamada con <strong>${mode === 'IA' ? 'IA' : 'persona humana'}</strong> · ${c.engVerified ? '<span class="badge badge-a">Verificado</span>' : '<span class="badge badge-warn">Pendiente</span>'}</span>
+          <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="toggleEngVerified(${idx})">${c.engVerified ? 'Marcar pendiente' : 'Marcar verificado'}</button>
+        </p>
         <p><strong>Brechas en excluyentes:</strong> ${c.miss.length ? c.miss.join(', ') : 'Ninguna'}</p>
         <p><strong>Diferenciador de Gerencia:</strong> ${c.diffHit.length ? c.diffHit.join(', ') : 'No detectado'}</p>
         ${altoPotencialNote}
@@ -1235,7 +1299,8 @@
         document.getElementById('qaAnswer').textContent = `Experiencia detectada: ${c.years}.`; return;
       }
       if (q.includes('ingles') || q.includes('inglés') || q.includes('idioma')) {
-        document.getElementById('qaAnswer').textContent = `Idioma inglés declarado: ${c.eng}.`; return;
+        const mode = c.engVerifyMode || getEngMode();
+        document.getElementById('qaAnswer').textContent = `Idioma inglés declarado: ${c.eng}. Se verifica por videollamada con el shortlist (${mode === 'IA' ? 'IA' : 'persona humana'}); estado: ${c.engVerified ? 'verificado' : 'pendiente'}.`; return;
       }
       if (q.includes('falta') || q.includes('brecha')) {
         document.getElementById('qaAnswer').textContent = c.miss.length ? `Brechas en excluyentes: ${c.miss.join(', ')}.` : 'Cumple todos los requisitos excluyentes.'; return;
@@ -1251,13 +1316,19 @@
 
     document.getElementById('btnShareShortlist').addEventListener('click', () => {
       const role = getActiveRole();
-      const top = candidates.slice(0, 3).map((c,i) => `${i+1}. ${c.name} (${c.score}% · ${c.years} · Inglés ${c.eng})`).join('\n');
-      const msg = `Short List People360 · ${role.title}\n\n${top || 'Sin candidatos cargados'}\n\nValidado por Omar Andrews · Founder & Director.`;
+      const mode = getEngMode();
+      const top = candidates.slice(0, 3).map((c,i) => `${i+1}. ${c.name} (${c.score}% · ${c.years} · Inglés ${c.eng} · videollamada ${c.engVerifyMode || mode})`).join('\n');
+      const msg = `Short List People360 · ${role.title}\nVerificación de inglés: videollamada con shortlist (${mode === 'IA' ? 'IA' : 'persona humana'})\n\n${top || 'Sin candidatos cargados'}\n\nValidado por Omar Andrews · Founder & Director.`;
       document.getElementById('shareText').value = msg;
       document.getElementById('mailtoLink').href = `mailto:?subject=${encodeURIComponent('Short List People360')}&body=${encodeURIComponent(msg)}`;
       document.getElementById('shareModal').classList.add('open');
     });
     function copyShareText() { navigator.clipboard.writeText(document.getElementById('shareText').value); }
+
+    function toggleRadarCard() {
+      const el = document.getElementById('radarCardBody');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
 
     function fmtMoney(clp) {
       const cur = document.getElementById('compCurrency').value;
@@ -1270,52 +1341,75 @@
       if (!sel.options.length) sel.innerHTML = COMP_DATA.map((d, i) => `<option value="${i}">${d.role}</option>`).join('');
       const d = COMP_DATA[Number(sel.value) || 0];
       const maxV = d.bhp * 1.1;
+      const onlyAlert = document.getElementById('chkOnlyAlert').checked;
 
-      document.getElementById('compBars').innerHTML = [
-        { name: 'Lundin Mining (Caserones)', val: d.lundin, cls: 'copper' },
-        { name: 'Codelco Ref.', val: d.codelco, cls: 'dark' },
-        { name: 'BHP / Antofagasta Minerals', val: d.bhp, cls: '' }
-      ].map(b => `
-        <div class="bar-row">
-          <div class="bar-label"><span>${b.name}</span><span>${fmtMoney(b.val)}</span></div>
-          <div class="bar-track"><div class="bar-fill ${b.cls}" style="width:${Math.round((b.val/maxV)*100)}%"></div></div>
+      const radarItems = [
+        { company: 'Codelco', role: 'Superintendente de Mantenimiento', diff: d.codelco - d.lundin, risk: 'Te pueden levantar el cargo' },
+        { company: 'BHP / AMSA', role: d.role, diff: d.bhp - d.lundin, risk: 'Oferta agresiva en faena' },
+        { company: 'Mercado / EPC', role: 'Perfiles clave en turno', diff: Math.round(d.lundin * 0.12), risk: d.alert ? 'Alerta activa de fuga' : 'Monitoreo base' }
+      ];
+
+      document.getElementById('radarAlerts').innerHTML = radarItems.map(item => `
+        <div class="hot-alert" style="margin-top:0;">
+          <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:#c2410c;">⚠️ ALERTA · Radar Industria</div>
+          <div style="font-size:14px; font-weight:700; color:var(--charcoal); margin-top:4px;">${item.company} busca ${item.role}</div>
+          <div style="font-size:12px; margin-top:4px;">Paga <strong>+${fmtMoney(item.diff)}</strong> ref. · <strong>${item.risk}</strong></div>
         </div>
       `).join('');
 
+      document.getElementById('compBars').innerHTML = [
+        { name: 'Lundin Mining (Caserones) · Base', val: d.lundin, cls: 'copper' },
+        { name: 'Codelco Ref. · ALERTA levantamiento', val: d.codelco, cls: 'dark' },
+        { name: 'BHP / Antofagasta Minerals · Techo', val: d.bhp, cls: '' }
+      ].map(b => {
+        const delta = b.val - d.lundin;
+        const tag = delta > 0 ? ` (+${fmtMoney(delta)} vs base)` : ' (Base)';
+        return `
+          <div class="bar-row">
+            <div class="bar-label"><span>${b.name}</span><span>${fmtMoney(b.val)}${tag}</span></div>
+            <div class="bar-track"><div class="bar-fill ${b.cls}" style="width:${Math.round((b.val/maxV)*100)}%"></div></div>
+          </div>
+        `;
+      }).join('');
+
       document.getElementById('bandLegend').innerHTML = `
-        <span>P25: ${fmtMoney(d.lundin * 0.9)}</span>
-        <span><strong>P50: ${fmtMoney(d.codelco)}</strong></span>
-        <span>P75: ${fmtMoney(d.bhp * 1.05)}</span>
+        <span>Base baja (P25): ${fmtMoney(d.lundin * 0.9)}</span>
+        <span><strong>Promedio (P50): ${fmtMoney(d.codelco)}</strong></span>
+        <span>Techo (P75): ${fmtMoney(d.bhp * 1.05)}</span>
       `;
 
       document.getElementById('hotAlertBox').innerHTML = d.alert ? `
         <div class="hot-alert">
-          <strong>⚠️ Alerta Temprana · Industria capturando talento</strong>
+          <strong>⚠️ ALERTA · Te pueden levantar este cargo</strong>
           <ul class="alert-list">
-            <li><strong>Búsqueda activa:</strong> ${d.demand}.</li>
-            <li><strong>Mejores sueldos en el mercado:</strong> referencia <strong>${d.gapPct}</strong> sobre mediana (techo visible en <strong>${fmtMoney(d.bhp)}</strong>).</li>
-            <li><strong>Contrapropuesta sugerida:</strong> ${d.action}.</li>
+            <li><strong>Quién busca:</strong> ${d.demand}.</li>
+            <li><strong>Brecha salarial:</strong> pagan <strong>${d.gapPct}</strong> sobre el promedio (techo visible en <strong>${fmtMoney(d.bhp)}</strong>).</li>
+            <li><strong>Contrapropuesta / retención:</strong> este cargo se encuentra en <strong>P55–P60</strong> (ligeramente por encima del promedio de mercado, es decir, más competitivo que la mitad de las empresas) + ${d.action}.</li>
           </ul>
         </div>
       ` : `
         <div class="card" style="margin-top:14px; margin-bottom:0; background:#f0fdf4; border-color:#bbf7d0;">
-          <strong style="color:var(--ok);">✅ Sin alerta temprana · Banda equilibrada</strong>
-          <p style="margin:6px 0 0; font-size:12px; color:var(--muted);">${d.demand}. Referencia de mercado: ${d.gapPct}. Acción: ${d.action}.</p>
+          <strong style="color:var(--ok);">✅ Sin alerta · Riesgo bajo de fuga</strong>
+          <p style="margin:6px 0 0; font-size:12px; color:var(--muted);">${d.demand}. Referencia: ${d.gapPct}. Este cargo se encuentra en <strong>P55–P60</strong> (ligeramente por encima del promedio de mercado, más competitivo que la mitad de las empresas) + ${d.action}.</p>
         </div>
       `;
 
-      document.getElementById('compTableBody').innerHTML = COMP_DATA.map(r => `
-        <tr>
-          <td><strong>${r.role}</strong></td>
-          <td>${fmtMoney(r.lundin)}</td>
-          <td>${fmtMoney(r.codelco)}</td>
-          <td>${fmtMoney(r.bhp)}</td>
-          <td>${r.alert ? '<span class="badge badge-warn">⚠️ Alerta Temprana</span>' : '<span class="badge badge-a">Estable</span>'}</td>
-        </tr>
-      `).join('');
+      const rows = COMP_DATA.filter(r => !onlyAlert || r.alert);
+      document.getElementById('compTableBody').innerHTML = rows.map(r => {
+        const maxDiff = r.bhp - r.lundin;
+        return `
+          <tr>
+            <td><strong>${r.role}</strong></td>
+            <td>${fmtMoney(r.lundin)}</td>
+            <td>${fmtMoney(r.codelco)}</td>
+            <td>${fmtMoney(r.bhp)} <span style="font-size:11px; color:#b45309;">(+${fmtMoney(maxDiff)})</span></td>
+            <td>${r.alert ? '<span class="badge badge-warn">⚠️ ALERTA · Te pueden levantar</span>' : '<span class="badge badge-a">Estable</span>'}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
-    ['compRoleSelect','compCurrency','fxRate'].forEach(id => {
+    ['compRoleSelect','compCurrency','fxRate','chkOnlyAlert'].forEach(id => {
       document.getElementById(id).addEventListener('change', renderComp);
       document.getElementById(id).addEventListener('input', renderComp);
     });
