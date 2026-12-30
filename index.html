@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>People360 · Plataforma de Reclutamiento & Compensaciones (v2.1)</title>
+  <title>People360 · Plataforma de Reclutamiento & Compensaciones (v2.2)</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
   <style>
@@ -364,7 +364,7 @@
     <button class="nav-btn" data-tab="equipo">👥 Equipo Digital</button>
 
     <div class="sidebar-foot">
-      <strong>v2.1 · Demo local</strong><br>
+      <strong>v2.2 · Demo local</strong><br>
       Panel industria: <code>Ctrl+Shift+I</code><br>
       Creado en 2026 · CL · CO · US
     </div>
@@ -427,49 +427,135 @@
         </div>
       </div>
 
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h3 style="margin:0; color:var(--charcoal);">Embudo ilustrativo · 2 Barridos auditables</h3>
-          <span class="pill">1er Barrido · 2do Barrido · Videollamada inglés (IA / Humano) · Cierre</span>
+      <div class="card" style="padding:20px 22px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0; font-size:18px; font-weight:800; color:var(--charcoal);">Arquitectura de 2 Barridos Auditables · 100 CVs → Terna Final</h3>
+            <p style="margin:3px 0 0; font-size:13px; color:var(--muted);">Embudo ejecutivo de selección con validación humana y verificación de inglés</p>
+          </div>
+          <span class="pill">1er Barrido · 2do Barrido · Videollamada · Cierre</span>
         </div>
-        <svg viewBox="0 0 960 140" width="100%" role="img" aria-label="Embudo de 100 CVs a 3 finalistas">
-          <polygon points="10,16 175,32 175,108 10,124" fill="#0f2c4c" />
-          <text x="92" y="66" fill="#fff" font-size="18" font-weight="800" text-anchor="middle">100 → 40</text>
-          <text x="92" y="88" fill="#cbd5e1" font-size="12" text-anchor="middle">Alfonsa</text>
 
-          <polygon points="185,32 350,46 350,94 185,108" fill="#1b4965" />
-          <text x="267" y="66" fill="#fff" font-size="17" font-weight="800" text-anchor="middle">40 → 15</text>
-          <text x="267" y="86" fill="#e2e8f0" font-size="12" text-anchor="middle">Yerko</text>
+        <svg viewBox="0 0 1120 245" width="100%" role="img" aria-label="Arquitectura de 2 Barridos Auditables de 100 CVs a Terna Final" style="display:block; height:auto;">
+          <defs>
+            <linearGradient id="p3Navy" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f2c4c" />
+              <stop offset="100%" stop-color="#173d63" />
+            </linearGradient>
+            <linearGradient id="p3Slate" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1b4965" />
+              <stop offset="100%" stop-color="#255f82" />
+            </linearGradient>
+            <linearGradient id="p3Copper" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#b86b35" />
+              <stop offset="100%" stop-color="#cf7b3e" />
+            </linearGradient>
+            <linearGradient id="p3Bronze" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#965122" />
+              <stop offset="100%" stop-color="#b86b35" />
+            </linearGradient>
+            <filter id="p3Shadow" x="-12%" y="-12%" width="124%" height="132%">
+              <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#0f2c4c" flood-opacity="0.12" />
+            </filter>
+          </defs>
 
-          <polygon points="365,44 525,52 525,88 365,96" fill="#b86b35" />
-          <text x="445" y="67" fill="#fff" font-size="16" font-weight="800" text-anchor="middle">15 → 8</text>
-          <text x="445" y="84" fill="#fff7ed" font-size="11" text-anchor="middle">Claudia</text>
+          <!-- Bracket 1er Barrido -->
+          <path d="M 20 34 L 20 24 L 396 24 L 396 34" fill="none" stroke="#0f2c4c" stroke-width="2" stroke-linecap="round" />
+          <rect x="132" y="13" width="154" height="22" rx="11" fill="#0f2c4c" />
+          <text x="209" y="28" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">1er BARRIDO · AUDITORÍA</text>
 
-          <polygon points="535,52 675,56 675,84 535,88" fill="#9a5628" />
-          <text x="605" y="74" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">8 → 5 → 3</text>
+          <!-- Divisor punteado -->
+          <line x1="414" y1="18" x2="414" y2="202" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5" />
 
-          <rect x="695" y="42" width="255" height="56" rx="10" fill="#e6f7f5" stroke="#0f766e" stroke-width="2" />
-          <text x="822" y="66" fill="#0f766e" font-size="14" font-weight="800" text-anchor="middle">Terna + Decisión Humana</text>
-          <text x="822" y="85" fill="#115e59" font-size="12" text-anchor="middle">Ricardo · Francisca · Omar Andrews</text>
+          <!-- Bracket 2do Barrido -->
+          <path d="M 432 34 L 432 24 L 774 24 L 774 34" fill="none" stroke="#b86b35" stroke-width="2" stroke-linecap="round" />
+          <rect x="528" y="13" width="150" height="22" rx="11" fill="#b86b35" />
+          <text x="603" y="28" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">2do BARRIDO · CALIDAD</text>
+
+          <!-- 100 -> 40 -->
+          <g filter="url(#p3Shadow)">
+            <path d="M 20 52 L 194 74 L 194 176 L 20 198 Q 16 198 16 192 L 16 58 Q 16 52 20 52 Z" fill="url(#p3Navy)" />
+          </g>
+          <text x="106" y="114" fill="#ffffff" font-size="22" font-weight="800" text-anchor="middle">100 → 40</text>
+          <text x="106" y="136" fill="#e2e8f0" font-size="13" font-weight="600" text-anchor="middle">Alfonsa</text>
+          <rect x="44" y="148" width="124" height="20" rx="10" fill="rgba(255,255,255,0.14)" />
+          <text x="106" y="162" fill="#f8fafc" font-size="10.5" font-weight="600" text-anchor="middle">Knock-out · -60% Ruido</text>
+
+          <!-- Flecha 1 -->
+          <path d="M 205 125 L 225 125" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M 220 120 L 226 125 L 220 130" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- 40 -> 15 -->
+          <g filter="url(#p3Shadow)">
+            <path d="M 238 74 L 394 88 L 394 162 L 238 176 Q 234 176 234 170 L 234 80 Q 234 74 238 74 Z" fill="url(#p3Slate)" />
+          </g>
+          <text x="315" y="116" fill="#ffffff" font-size="21" font-weight="800" text-anchor="middle">40 → 15</text>
+          <text x="315" y="137" fill="#f1f5f9" font-size="13" font-weight="600" text-anchor="middle">Yerko</text>
+          <rect x="249" y="148" width="132" height="20" rx="10" fill="rgba(255,255,255,0.14)" />
+          <text x="315" y="162" fill="#f8fafc" font-size="10.5" font-weight="600" text-anchor="middle">Acreditación &amp; LinkedIn</text>
+
+          <!-- Flecha 2 -->
+          <path d="M 405 125 L 425 125" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M 420 120 L 426 125 L 420 130" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- 15 -> 8 -->
+          <g filter="url(#p3Shadow)">
+            <path d="M 436 82 L 584 94 L 584 156 L 436 168 Q 432 168 432 162 L 432 88 Q 432 82 436 82 Z" fill="url(#p3Copper)" />
+          </g>
+          <text x="509" y="118" fill="#ffffff" font-size="20" font-weight="800" text-anchor="middle">15 → 8</text>
+          <text x="509" y="138" fill="#fff7ed" font-size="12.5" font-weight="600" text-anchor="middle">Claudia</text>
+          <rect x="454" y="147" width="110" height="18" rx="9" fill="rgba(255,255,255,0.18)" />
+          <text x="509" y="160" fill="#ffffff" font-size="10" font-weight="600" text-anchor="middle">Scorecard &amp; Fit</text>
+
+          <!-- Flecha 3 -->
+          <path d="M 594 125 L 612 125" stroke="#9a5628" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M 607 120 L 613 125 L 607 130" fill="none" stroke="#9a5628" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- 8 -> 5 -> 3 -->
+          <g filter="url(#p3Shadow)">
+            <path d="M 623 94 L 768 102 L 768 148 L 623 156 Q 619 156 619 150 L 619 100 Q 619 94 623 94 Z" fill="url(#p3Bronze)" />
+          </g>
+          <text x="694" y="118" fill="#ffffff" font-size="18.5" font-weight="800" text-anchor="middle">8 → 5 → 3</text>
+          <text x="694" y="136" fill="#fff7ed" font-size="11.5" font-weight="600" text-anchor="middle">Ricardo · Francisca</text>
+          <rect x="642" y="142" width="104" height="16" rx="8" fill="rgba(255,255,255,0.18)" />
+          <text x="694" y="153" fill="#ffffff" font-size="9.5" font-weight="600" text-anchor="middle">Evaluación Técnica</text>
+
+          <!-- Flecha 4 -->
+          <path d="M 776 125 L 792 125" stroke="#9a5628" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M 787 120 L 793 125 L 787 130" fill="none" stroke="#9a5628" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Videollamada Inglés Shortlist -->
+          <rect x="798" y="72" width="146" height="106" rx="14" fill="#ffffff" stroke="#5b5ce6" stroke-width="2" filter="url(#p3Shadow)" />
+          <rect x="822" y="83" width="98" height="22" rx="11" fill="#4f46e5" />
+          <text x="871" y="98" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">VIDEOLLAMADA</text>
+          <text x="871" y="124" fill="#0f172a" font-size="15.5" font-weight="800" text-anchor="middle">Inglés Shortlist</text>
+          <text x="871" y="142" fill="#475569" font-size="11" font-weight="600" text-anchor="middle">IA / Persona humana</text>
+          <rect x="831" y="150" width="80" height="18" rx="9" fill="#eef2ff" />
+          <text x="871" y="163" fill="#4338ca" font-size="9.8" font-weight="700" text-anchor="middle">Validación Oral</text>
+
+          <!-- Flecha 5 -->
+          <path d="M 951 125 L 967 125" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M 962 120 L 968 125 L 962 130" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Decisión Final · Omar -->
+          <rect x="973" y="72" width="132" height="106" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="2" filter="url(#p3Shadow)" />
+          <rect x="992" y="83" width="94" height="22" rx="11" fill="#0f766e" />
+          <text x="1039" y="98" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">DECISIÓN FINAL</text>
+          <text x="1039" y="124" fill="#0f172a" font-size="15.5" font-weight="800" text-anchor="middle">Terna Lista</text>
+          <text x="1039" y="142" fill="#334155" font-size="12" font-weight="700" text-anchor="middle">Omar</text>
+          <rect x="984" y="150" width="110" height="18" rx="9" fill="#e6f7f5" />
+          <text x="1039" y="163" fill="#0f766e" font-size="9.5" font-weight="700" text-anchor="middle">Validación Humana Directa</text>
+
+          <!-- Pills inferiores -->
+          <rect x="335" y="210" width="144" height="26" rx="13" fill="#f0fdf4" stroke="#bbf7d0" />
+          <text x="407" y="227" fill="#166534" font-size="11.5" font-weight="700" text-anchor="middle">Grupo A · Cumple 100%</text>
+
+          <rect x="493" y="210" width="138" height="26" rx="13" fill="#f5f3ff" stroke="#ddd6fe" />
+          <text x="562" y="227" fill="#5b21b6" font-size="11.5" font-weight="700" text-anchor="middle">Grupo B · Alto Potencial</text>
+
+          <rect x="645" y="210" width="116" height="26" rx="13" fill="#fef2f2" stroke="#fecaca" />
+          <text x="703" y="227" fill="#991b1b" font-size="11.5" font-weight="700" text-anchor="middle">Grupo C · Brechas</text>
         </svg>
-        <p style="margin:10px 0 0; font-size:12px; color:var(--muted);">
-          <strong>Verificación de inglés en shortlist:</strong> se valida por videollamada sobre el shortlist preseleccionado, con evaluación asistida por <strong>IA</strong> o conducida por <strong>persona humana</strong>.
-        </p>
-
-        <div class="grid-3" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-          <div style="font-size:12.5px;">
-            <span class="badge badge-a">Grupo A · Cumple 100%</span>
-            <p style="margin:6px 0 0; color:var(--muted);">Reúne todos los requisitos excluyentes del cargo.</p>
-          </div>
-          <div style="font-size:12.5px;">
-            <span class="badge badge-b">Grupo B · Alto potencial</span>
-            <p style="margin:6px 0 0; color:var(--muted);">Le falta 1 requisito excluyente, pero lo compensa con experiencia relevante o el diferenciador pedido por la Gerencia.</p>
-          </div>
-          <div style="font-size:12.5px;">
-            <span class="badge badge-c">Grupo C · No cumple</span>
-            <p style="margin:6px 0 0; color:var(--muted);">Presenta 2 o más brechas en requisitos excluyentes.</p>
-          </div>
-        </div>
       </div>
 
       <div class="card">
@@ -687,11 +773,11 @@
     <section id="tab-equipo" class="tab-panel">
       <div class="founder-card">
         <div class="avatar-lg">
-          <img src="assets/founder.jpg" alt="Omar Andrews" onerror="this.style.display='none'; this.parentElement.textContent='OA';" />
+          <img src="assets/founder.jpg" alt="Omar" onerror="this.style.display='none'; this.parentElement.textContent='O';" />
         </div>
         <div>
           <div class="stage-badge">👤 LÍDER HUMANO · FOUNDER & DIRECTOR</div>
-          <h2 style="margin:0 0 4px; font-size:20px; color:var(--charcoal);">Omar Andrews</h2>
+          <h2 style="margin:0 0 4px; font-size:20px; color:var(--charcoal);">Omar</h2>
           <p style="margin:0 0 6px; font-size:13px; color:var(--muted);">
             Validación humana de cada terna, reuniones con empresas, calibración con gerencias y decisión final en todo el proceso.
           </p>
@@ -950,10 +1036,10 @@
       { role: 'Mantenedor Mecánico / Electromecánico', lundin: 2050000, codelco: 2150000, bhp: 2250000, alert: true, demand: 'Alta rotación hacia servicios y proyectos', gapPct: '+7% a +12%', action: 'certificación técnica escalonada + retención anual' }
     ];
 
-    let roles = JSON.parse(localStorage.getItem('p360_v21_roles') || 'null') || DEFAULT_ROLES;
+    let roles = JSON.parse(localStorage.getItem('p360_v22_roles') || 'null') || DEFAULT_ROLES;
     let activeRoleId = roles[0].id;
     let currentTab = 'metodologia';
-    let candidates = JSON.parse(localStorage.getItem('p360_v21_cands') || '[]');
+    let candidates = JSON.parse(localStorage.getItem('p360_v22_cands') || '[]');
     let activeCandIdx = -1;
     let selectedMust = new Set(ROLE_PRESETS.rrhh.must);
     let selectedDiff = new Set(ROLE_PRESETS.rrhh.diff);
@@ -979,7 +1065,7 @@
         document.getElementById('topSub').textContent = 'Benchmark minero Chile · Demanda de industria, brecha salarial y retención';
       } else if (currentTab === 'equipo') {
         document.getElementById('topTitle').textContent = 'Equipo Digital · 100 → 3';
-        document.getElementById('topSub').textContent = '5 especialistas digitales bajo validación humana de Omar Andrews';
+        document.getElementById('topSub').textContent = '5 especialistas digitales bajo validación humana de Omar';
       }
     }
 
@@ -1059,7 +1145,7 @@
       const newRole = { id: 'role-' + Date.now(), title, company, must: must.length ? must : ['gestión'], diff: diff.length ? diff : ['cercanía con terreno'] };
       roles.push(newRole);
       activeRoleId = newRole.id;
-      localStorage.setItem('p360_v21_roles', JSON.stringify(roles));
+      localStorage.setItem('p360_v22_roles', JSON.stringify(roles));
       closeModal('roleModal');
       renderRoles();
       switchTab('reclutamiento');
@@ -1176,7 +1262,7 @@
     });
 
     function saveAndRender() {
-      localStorage.setItem('p360_v21_cands', JSON.stringify(candidates));
+      localStorage.setItem('p360_v22_cands', JSON.stringify(candidates));
       renderTable();
     }
 
@@ -1220,7 +1306,7 @@
             <td>${formatEngLabel(c)}</td>
             <td>${label}</td>
             <td>
-              <select onchange="candidates[${realIdx}].decision=this.value; localStorage.setItem('p360_v21_cands', JSON.stringify(candidates));">
+              <select onchange="candidates[${realIdx}].decision=this.value; localStorage.setItem('p360_v22_cands', JSON.stringify(candidates));">
                 ${['Sin decidir','Preseleccionado','Entrevista','Descartado'].map(o => `<option ${c.decision===o?'selected':''}>${o}</option>`).join('')}
               </select>
             </td>
@@ -1250,7 +1336,7 @@
       const mode = getEngMode();
       const top = candidates.slice(0, 3);
       document.getElementById('sweep2Panel').style.display = 'block';
-      document.getElementById('sweep2Summary').textContent = `Evaluando ${candidates.length} perfil(es) con diferenciadores de Gerencia · Verificación de inglés en shortlist por videollamada (${mode === 'IA' ? 'IA' : 'persona humana'}). Terna sugerida lista para revisión de Omar Andrews:`;
+      document.getElementById('sweep2Summary').textContent = `Evaluando ${candidates.length} perfil(es) con diferenciadores de Gerencia · Verificación de inglés en shortlist por videollamada (${mode === 'IA' ? 'IA' : 'persona humana'}). Terna sugerida lista para revisión de Omar:`;
       document.getElementById('top3Grid').innerHTML = top.map((c, i) => `
         <div class="team-card">
           <div class="stage-badge">Top #${i+1} · ${c.score}%</div>
@@ -1318,7 +1404,7 @@
       const role = getActiveRole();
       const mode = getEngMode();
       const top = candidates.slice(0, 3).map((c,i) => `${i+1}. ${c.name} (${c.score}% · ${c.years} · Inglés ${c.eng} · videollamada ${c.engVerifyMode || mode})`).join('\n');
-      const msg = `Short List People360 · ${role.title}\nVerificación de inglés: videollamada con shortlist (${mode === 'IA' ? 'IA' : 'persona humana'})\n\n${top || 'Sin candidatos cargados'}\n\nValidado por Omar Andrews · Founder & Director.`;
+      const msg = `Short List People360 · ${role.title}\nVerificación de inglés: videollamada con shortlist (${mode === 'IA' ? 'IA' : 'persona humana'})\n\n${top || 'Sin candidatos cargados'}\n\nValidado por Omar · Founder & Director.`;
       document.getElementById('shareText').value = msg;
       document.getElementById('mailtoLink').href = `mailto:?subject=${encodeURIComponent('Short List People360')}&body=${encodeURIComponent(msg)}`;
       document.getElementById('shareModal').classList.add('open');
