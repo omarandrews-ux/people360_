@@ -1,76 +1,106 @@
-<!-- MODAL: WIZARD DRILL-DOWN CREAR CONCURSO -->
+<!-- MODAL: EDITOR DE CONCURSO CON PERFIL EN VIVO (SILUETA NEUTRA) -->
 <div id="contestModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 no-print">
-  <div class="bg-white rounded-xl max-w-2xl w-full p-6 shadow-xl space-y-5 max-h-[90vh] overflow-y-auto">
+  <div class="bg-white rounded-xl max-w-5xl w-full p-6 shadow-xl space-y-4 max-h-[92vh] overflow-y-auto">
     <div class="flex justify-between items-center border-b border-borderlight pb-3">
       <div>
-        <h3 id="cm-heading" class="text-base font-semibold text-charcoal">Crear concurso · Asistente guiado</h3>
-        <p id="wiz-step-label" class="text-[11px] text-copper font-medium">Paso 1 de 5 · Familia de posición</p>
+        <h3 id="cm-heading" class="text-base font-semibold text-charcoal">Editar concurso</h3>
+        <p class="text-[11px] text-gray-500">Pincha habilidades sugeridas o escribe las tuyas. El perfil ideal se arma en vivo a la derecha.</p>
       </div>
       <button onclick="document.getElementById('contestModal').classList.add('hidden')" class="text-gray-400 hover:text-charcoal text-xl">&times;</button>
     </div>
 
-    <!-- Barra de progreso -->
-    <div class="grid grid-cols-5 gap-1.5">
-      <div id="wp-1" class="h-1.5 rounded bg-mineral"></div>
-      <div id="wp-2" class="h-1.5 rounded bg-gray-200"></div>
-      <div id="wp-3" class="h-1.5 rounded bg-gray-200"></div>
-      <div id="wp-4" class="h-1.5 rounded bg-gray-200"></div>
-      <div id="wp-5" class="h-1.5 rounded bg-gray-200"></div>
-    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- COLUMNA IZQUIERDA: FORMULARIO Y CHIPS CLICABLES -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="md:col-span-2">
+            <label class="text-gray-600 font-medium">Nombre del cargo</label>
+            <input id="cm-title" type="text" oninput="renderProfilePreview()" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2" />
+          </div>
+          <div>
+            <label class="text-gray-600 font-medium">Grado</label>
+            <select id="cm-grade" onchange="renderProfilePreview()" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2">
+              <option>G13</option><option>G14</option><option>G15</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-gray-600 font-medium">Ubicación / Modalidad</label>
+            <input id="cm-loc" type="text" oninput="renderProfilePreview()" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="text-gray-600 font-medium">Detalle / Contexto del cargo</label>
+            <input id="cm-desc" type="text" oninput="renderProfilePreview()" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2" placeholder="Ej. Reporta a Gerencia de Personas..." />
+          </div>
+        </div>
 
-    <!-- PASO 1: Área / Familia -->
-    <div id="wiz-step-1" class="space-y-3">
-      <div class="text-xs font-semibold text-charcoal">Selecciona el área o familia de cargo:</div>
-      <div id="wiz-families" class="grid grid-cols-2 gap-3 text-xs"></div>
-    </div>
+        <!-- HABILIDADES RÁPIDAS PARA PINCHAR -->
+        <div class="p-3.5 rounded-lg bg-alabaster border border-borderlight space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] font-semibold text-charcoal">Pincha para agregar rápidamente:</div>
+            <div class="flex items-center gap-1.5 text-[10px]">
+              <span class="text-gray-500">Sumar a:</span>
+              <button type="button" id="target-must" onclick="setQuickTarget('must')" class="px-2 py-0.5 rounded bg-copper text-white font-medium">DEBEN tener</button>
+              <button type="button" id="target-nice" onclick="setQuickTarget('nice')" class="px-2 py-0.5 rounded bg-white border border-borderlight text-mineral font-medium">Ojalá tengan</button>
+            </div>
+          </div>
+          <div id="cm-quick-pool" class="flex flex-wrap gap-1.5"></div>
+        </div>
 
-    <!-- PASO 2: Posición -->
-    <div id="wiz-step-2" class="hidden space-y-3">
-      <div class="text-xs font-semibold text-charcoal">Selecciona la posición específica (o escribe una):</div>
-      <div id="wiz-positions" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-borderlight text-xs">
-        <input id="cm-title" type="text" placeholder="Nombre del cargo" class="sm:col-span-2 border border-borderlight rounded-md px-3 py-2" />
-        <select id="cm-grade" class="border border-borderlight rounded-md px-3 py-2"><option>G13</option><option>G14</option><option>G15</option></select>
+        <!-- DEBEN tener -->
+        <div class="space-y-2 p-3.5 rounded-lg bg-amber-50/60 border border-copper/30">
+          <div class="text-xs font-semibold text-copper">DEBEN tener (Excluyentes / Must-Have)</div>
+          <div id="cm-must-chips" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex gap-2">
+            <input id="cm-must-add" type="text" placeholder="Ej. licencia, hse, ingles c1..." class="flex-1 border border-borderlight bg-white rounded-md px-3 py-1.5 text-xs" onkeydown="if(event.key==='Enter'){event.preventDefault();addChip('must');}" />
+            <button type="button" onclick="addChip('must')" class="px-3 py-1.5 bg-copper text-white text-xs font-medium rounded-md">+ Sumar</button>
+          </div>
+        </div>
+
+        <!-- Ojalá tengan -->
+        <div class="space-y-2 p-3.5 rounded-lg bg-alabaster border border-borderlight">
+          <div class="text-xs font-semibold text-mineral">Ojalá tengan (Deseables)</div>
+          <div id="cm-nice-chips" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex gap-2">
+            <input id="cm-nice-add" type="text" placeholder="Ej. sap, power bi, excel..." class="flex-1 border border-borderlight bg-white rounded-md px-3 py-1.5 text-xs" onkeydown="if(event.key==='Enter'){event.preventDefault();addChip('nice');}" />
+            <button type="button" onclick="addChip('nice')" class="px-3 py-1.5 bg-mineral text-white text-xs font-medium rounded-md">+ Sumar</button>
+          </div>
+        </div>
       </div>
-      <input id="cm-loc" type="text" placeholder="Ubicación / Turno (ej. Operación Norte · Turno)" class="w-full border border-borderlight rounded-md px-3 py-2 text-xs" />
-    </div>
 
-    <!-- PASO 3: Actitudes y Aptitudes -->
-    <div id="wiz-step-3" class="hidden space-y-4 text-xs">
-      <div>
-        <div class="font-semibold text-copper mb-1.5">Actitudes clave (clic para sumar a DEBEN tener):</div>
-        <div id="wiz-actitudes" class="flex flex-wrap gap-1.5"></div>
-      </div>
-      <div>
-        <div class="font-semibold text-mineral mb-1.5">Aptitudes / Habilidades técnicas (clic para sumar a Ojalá tengan):</div>
-        <div id="wiz-aptitudes" class="flex flex-wrap gap-1.5"></div>
-      </div>
-      <div class="p-3 rounded-lg bg-alabaster border border-borderlight space-y-2">
-        <div><strong class="text-copper">DEBEN tener:</strong> <span id="wiz-must-preview" class="text-gray-600">-</span></div>
-        <div><strong class="text-mineral">Ojalá tengan:</strong> <span id="wiz-nice-preview" class="text-gray-600">-</span></div>
-      </div>
-    </div>
+      <!-- COLUMNA DERECHA: TARJETA DEL PERFIL IDEAL (SILUETA NEUTRA) -->
+      <div class="lg:col-span-5 bg-alabaster rounded-xl border border-borderlight p-5 space-y-4 sticky top-2">
+        <div class="flex items-center gap-3.5 pb-4 border-b border-borderlight">
+          <!-- Avatar / Silueta neutra sin sexo -->
+          <div class="w-16 h-16 rounded-full bg-mineral/10 border border-mineral/20 flex items-center justify-center shrink-0">
+            <svg class="w-10 h-10 text-mineral" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6v1H4v-1z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-copper">Perfil ideal · Vista previa</div>
+            <h4 id="pv-title" class="text-sm font-semibold text-charcoal leading-tight truncate">Generalista de Recursos Humanos</h4>
+            <div id="pv-meta" class="text-xs text-gray-500 mt-0.5">Santiago · Híbrido · G15</div>
+          </div>
+        </div>
 
-    <!-- PASO 4: Estudios -->
-    <div id="wiz-step-4" class="hidden space-y-3 text-xs">
-      <div class="font-semibold text-charcoal">Selecciona formación / estudios requeridos:</div>
-      <div id="wiz-estudios" class="flex flex-wrap gap-2"></div>
-    </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <div class="text-[11px] font-semibold text-copper uppercase tracking-wider mb-1.5">Requisitos excluyentes (DEBEN tener)</div>
+            <ul id="pv-must-list" class="space-y-1 text-gray-700"></ul>
+          </div>
 
-    <!-- PASO 5: Experiencia y confirmación -->
-    <div id="wiz-step-5" class="hidden space-y-3 text-xs">
-      <div class="font-semibold text-charcoal">Selecciona años y contexto de experiencia:</div>
-      <div id="wiz-exp" class="flex flex-wrap gap-2"></div>
-      <input id="cm-desc" type="text" placeholder="Contexto adicional del cargo (opcional)" class="w-full mt-2 border border-borderlight rounded-md px-3 py-2 text-xs" />
-    </div>
+          <div>
+            <div class="text-[11px] font-semibold text-mineral uppercase tracking-wider mb-1.5">Deseables (Ojalá tengan)</div>
+            <ul id="pv-nice-list" class="space-y-1 text-gray-600"></ul>
+          </div>
 
-    <!-- Navegación del wizard -->
-    <div class="flex justify-between items-center pt-3 border-t border-borderlight">
-      <button id="wiz-prev" type="button" onclick="wizMove(-1)" class="px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-100 rounded-md">← Atrás</button>
-      <div class="flex gap-2">
-        <button id="wiz-next" type="button" onclick="wizMove(1)" class="px-4 py-1.5 text-xs bg-mineral text-white font-medium rounded-md hover:opacity-90">Siguiente →</button>
-        <button id="wiz-save" type="button" onclick="saveWizardContest()" class="hidden px-4 py-1.5 text-xs bg-copper text-white font-medium rounded-md hover:opacity-90">Crear y abrir en Reclutamiento ✓</button>
+          <div class="pt-3 border-t border-borderlight">
+            <div class="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Contexto del cargo</div>
+            <p id="pv-desc" class="text-xs text-gray-600 leading-relaxed italic"></p>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</div>
+
+    <div class="flex justify-end gap-
