@@ -8,7 +8,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -30,35 +30,33 @@
     .nav-item.active { background: rgba(255,255,255,0.09); color: #fff; border-left: 3px solid #B86B35; }
     .nav-item { border-left: 3px solid transparent; }
 
-    /* Animaciones suaves para portada y embudo */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-up { animation: fadeUp 0.55s ease-out both; }
-    .delay-100 { animation-delay: 0.1s; }
-    .delay-200 { animation-delay: 0.2s; }
+    .animate-fade-up { animation: fadeUp 0.6s ease-out both; }
 
-    @keyframes flowBar {
+    @keyframes shimmer {
       0% { transform: translateX(-100%); }
-      100% { transform: translateX(250%); }
+      100% { transform: translateX(220%); }
     }
-    .flow-shimmer {
+    .hero-shimmer {
       position: relative;
       overflow: hidden;
     }
-    .flow-shimmer::after {
+    .hero-shimmer::after {
       content: '';
       position: absolute;
       inset: 0;
-      width: 40%;
-      background: linear-gradient(90deg, transparent, rgba(184,107,53,0.18), transparent);
-      animation: flowBar 3.2s infinite ease-in-out;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+      animation: shimmer 4.5s infinite ease-in-out;
+      pointer-events: none;
     }
 
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.25); opacity: 0.7; }
+      50% { transform: scale(1.3); opacity: 0.65; }
     }
     .pulse-dot { animation: pulseDot 2s infinite ease-in-out; }
 
@@ -127,7 +125,7 @@
     <div class="p-4 border-t border-white/10 text-[11px] text-gray-400 space-y-2">
       <div class="flex items-center justify-between">
         <span>Entorno demostrativo</span>
-        <span class="text-copper font-medium">v0.7</span>
+        <span class="text-copper font-medium">v0.8</span>
       </div>
       <button onclick="resetDemo()" class="w-full py-1.5 rounded border border-white/15 hover:bg-white/10 text-gray-200 transition text-xs">
         Reiniciar demo
@@ -151,140 +149,70 @@
       </div>
     </header>
 
-    <div class="flex-1 overflow-y-auto p-6">
+    <div class="flex-1 overflow-y-auto p-6 flex flex-col">
 
-      <!-- TAB 1: INICIO / PRESENTACIÓN -->
-      <section id="tab-inicio" class="max-w-7xl mx-auto space-y-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- TAB 1: INICIO / SOLO UN BANNER MUY POWER -->
+      <section id="tab-inicio" class="max-w-6xl w-full mx-auto my-auto animate-fade-up">
+        <div class="hero-shimmer bg-charcoal text-white rounded-2xl p-10 md:p-16 shadow-2xl border border-white/10 relative">
+          <!-- Acento lateral sutil -->
+          <div class="w-16 h-1.5 bg-copper rounded-full mb-8"></div>
 
-          <!-- COLUMNA IZQUIERDA: TARJETA CLARA DE ALTO CONTRASTE -->
-          <div class="lg:col-span-4 bg-white rounded-xl border border-borderlight border-t-4 border-t-copper p-7 shadow-sm flex flex-col justify-between space-y-6 animate-fade-up">
-            <div class="space-y-3.5">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-alabaster border border-borderlight text-[10px] font-semibold uppercase tracking-[0.14em] text-mineral">
-                <span class="w-1.5 h-1.5 rounded-full bg-copper pulse-dot"></span>
-                Revisión inteligente de postulantes
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-200 mb-6">
+            <span class="w-2 h-2 rounded-full bg-copper pulse-dot"></span>
+            Revisión inteligente de postulantes
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] max-w-4xl">
+            ¡Resolvemos RR.HH. con <span class="text-copper">People360</span>!
+          </h1>
+
+          <p class="text-xl sm:text-2xl text-gray-200 font-light mt-4 max-w-2xl">
+            El Recurso que necesitabas.
+          </p>
+
+          <!-- BLOQUE DE IMPACTO: DE 100 CVs A SHORT LIST EN DÍAS -->
+          <div class="mt-10 p-6 sm:p-8 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-widest text-copper mb-1">Velocidad + criterio</div>
+                <div class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                  De 100 CVs a Short List en días.
+                </div>
+                <p class="text-sm text-gray-300 mt-1.5 max-w-xl">
+                  Definimos el perfil contigo, auditamos cada CV con evidencia textual real y te entregamos una terna priorizada lista para decisión humana.
+                </p>
               </div>
-              <h2 class="text-xl font-semibold text-charcoal leading-snug tracking-tight">
-                Revisa decenas de postulantes con criterio, rapidez y evidencia.
-              </h2>
-              <p class="text-xs text-gray-600 leading-relaxed">
-                People360 ordena tus postulaciones contra los requisitos reales del cargo para que tu equipo se concentre en entrevistar solo a quienes sí cumplen el perfil.
-              </p>
-            </div>
-
-            <div class="space-y-4 pt-4 border-t border-borderlight text-xs">
-              <div class="flex items-start gap-3">
-                <div class="w-8 h-8 rounded-lg bg-mineral/10 text-mineral flex items-center justify-center font-bold shrink-0">✓</div>
-                <div>
-                  <div class="font-semibold text-charcoal">Validación documental estricta</div>
-                  <div class="text-gray-500 text-[11px] leading-relaxed mt-0.5">Todo título, idioma o año de experiencia no respaldado en el CV queda marcado <em>"Por verificar"</em>.</div>
+              <div class="flex items-center gap-3 shrink-0 text-center">
+                <div class="px-4 py-3 rounded-lg bg-white/10 border border-white/10">
+                  <div class="text-2xl font-extrabold text-white">100</div>
+                  <div class="text-[10px] uppercase tracking-wider text-gray-300 mt-0.5">CVs</div>
+                </div>
+                <div class="text-copper font-bold text-xl">→</div>
+                <div class="px-4 py-3 rounded-lg bg-copper text-white shadow-lg">
+                  <div class="text-2xl font-extrabold">Short List</div>
+                  <div class="text-[10px] uppercase tracking-wider text-white/90 mt-0.5">en días</div>
                 </div>
               </div>
-              <div class="flex items-start gap-3">
-                <div class="w-8 h-8 rounded-lg bg-copper/10 text-copper flex items-center justify-center font-bold shrink-0">◎</div>
-                <div>
-                  <div class="font-semibold text-charcoal">Evaluación 100% trazable</div>
-                  <div class="text-gray-500 text-[11px] leading-relaxed mt-0.5">Cada puntaje muestra la evidencia textual exacta extraída del documento.</div>
-                </div>
-              </div>
-              <div class="flex items-start gap-3">
-                <div class="w-8 h-8 rounded-lg bg-mineral/10 text-mineral flex items-center justify-center font-bold shrink-0">♙</div>
-                <div>
-                  <div class="font-semibold text-charcoal">Decisión siempre humana</div>
-                  <div class="text-gray-500 text-[11px] leading-relaxed mt-0.5">La plataforma ordena, compara y sugiere preguntas; las personas deciden quién avanza.</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-borderlight text-[11px] text-gray-500">
-              Diseñado para áreas de RR.HH., minería, energía e industria con alto volumen de postulantes.
             </div>
           </div>
 
-          <!-- COLUMNA DERECHA: FLUJO EJECUTIVO Y CONCURSOS -->
-          <div class="lg:col-span-8 flex flex-col justify-between space-y-6 animate-fade-up delay-100">
-            <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm">
-              <div class="text-[11px] font-semibold uppercase tracking-widest text-copper">Flujo ejecutivo de punta a punta</div>
-              <h1 class="text-2xl font-semibold text-charcoal mt-1 tracking-tight">Define el cargo, filtra decenas de CVs en segundos y valida cuánto pagar.</h1>
-              <p class="text-sm text-gray-600 mt-2 leading-relaxed">Un solo flujo para armar el perfil ideal, auditar candidatos contra requisitos excluyentes y deseables, y chequear bandas salariales de mercado antes de ofertar.</p>
-              <div class="flex flex-wrap gap-3 mt-5">
-                <button onclick="showTab('concursos')" class="px-4 py-2 bg-mineral text-white text-xs font-medium rounded-md hover:opacity-90 transition">2. Elegir o crear concurso →</button>
-                <button onclick="showTab('reclutamiento')" class="px-4 py-2 bg-copper text-white text-xs font-medium rounded-md hover:opacity-90 transition">3. Ir a cruce de CVs</button>
-                <button onclick="showTab('compensaciones')" class="px-4 py-2 bg-alabaster border border-borderlight text-charcoal text-xs font-medium rounded-md hover:bg-gray-100 transition">4. Ver sueldos de industria</button>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm flex-1">
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="text-sm font-semibold text-charcoal">Concursos precreados listos para editar</h3>
-                <button onclick="showTab('concursos')" class="text-xs font-medium text-mineral hover:underline">Administrar todos →</button>
-              </div>
-              <div id="inicio-concursos-list" class="divide-y divide-borderlight"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BANNER ANIMADO INFERIOR: EMBUDO DE 100 -> 40 -> 15 -> 5 -> 3 -->
-        <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm animate-fade-up delay-200 flow-shimmer">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-            <div>
-              <div class="text-[10px] font-semibold uppercase tracking-widest text-copper">Ejemplo de eficiencia del proceso</div>
-              <h3 class="text-sm font-semibold text-charcoal">De 100 postulaciones recibidas a una terna final lista para decidir</h3>
-            </div>
-            <button onclick="loadSynthetic100(); showTab('reclutamiento');" class="text-xs font-medium text-mineral hover:underline">Probar con 100 CVs demo →</button>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 items-center relative">
-            <div class="p-3.5 rounded-lg bg-alabaster border border-borderlight text-center transition hover:border-mineral">
-              <div class="text-2xl font-bold text-charcoal">100</div>
-              <div class="text-[11px] font-medium text-gray-600 mt-0.5">Postulaciones</div>
-              <div class="h-1.5 w-full bg-gray-200 rounded-full mt-2 overflow-hidden">
-                <div class="h-full bg-charcoal rounded-full" style="width:100%"></div>
-              </div>
-              <div class="text-[10px] text-gray-400 mt-1">Lectura automática</div>
-            </div>
-
-            <div class="p-3.5 rounded-lg bg-alabaster border border-borderlight text-center transition hover:border-mineral">
-              <div class="text-2xl font-bold text-mineral">40</div>
-              <div class="text-[11px] font-medium text-gray-600 mt-0.5">Pre-filtrados</div>
-              <div class="h-1.5 w-full bg-gray-200 rounded-full mt-2 overflow-hidden">
-                <div class="h-full bg-mineral rounded-full" style="width:65%"></div>
-              </div>
-              <div class="text-[10px] text-gray-400 mt-1">Alfonsa · Excluyentes</div>
-            </div>
-
-            <div class="p-3.5 rounded-lg bg-alabaster border border-borderlight text-center transition hover:border-mineral">
-              <div class="text-2xl font-bold text-mineral">15</div>
-              <div class="text-[11px] font-medium text-gray-600 mt-0.5">Verificados</div>
-              <div class="h-1.5 w-full bg-gray-200 rounded-full mt-2 overflow-hidden">
-                <div class="h-full bg-mineral/80 rounded-full" style="width:45%"></div>
-              </div>
-              <div class="text-[10px] text-gray-400 mt-1">Adrián · Credenciales</div>
-            </div>
-
-            <div class="p-3.5 rounded-lg bg-alabaster border border-borderlight text-center transition hover:border-copper">
-              <div class="text-2xl font-bold text-copper">5</div>
-              <div class="text-[11px] font-medium text-gray-600 mt-0.5">Finalistas</div>
-              <div class="h-1.5 w-full bg-gray-200 rounded-full mt-2 overflow-hidden">
-                <div class="h-full bg-copper/80 rounded-full" style="width:28%"></div>
-              </div>
-              <div class="text-[10px] text-gray-400 mt-1">Claudia & Ricardo</div>
-            </div>
-
-            <div class="p-3.5 rounded-lg bg-mineral text-white border border-mineral text-center shadow-sm">
-              <div class="text-2xl font-bold">3</div>
-              <div class="text-[11px] font-medium text-gray-200 mt-0.5">Terna final</div>
-              <div class="h-1.5 w-full bg-white/20 rounded-full mt-2 overflow-hidden">
-                <div class="h-full bg-copper rounded-full" style="width:18%"></div>
-              </div>
-              <div class="text-[10px] text-gray-300 mt-1">Decisión humana</div>
-            </div>
+          <!-- CTAs PRINCIPALES -->
+          <div class="flex flex-wrap items-center gap-4 mt-10">
+            <button onclick="showTab('concursos')" class="px-6 py-3.5 bg-copper hover:opacity-90 text-white text-sm font-semibold rounded-lg transition shadow-lg">
+              Elegir o crear concurso →
+            </button>
+            <button onclick="showTab('reclutamiento')" class="px-6 py-3.5 bg-white hover:bg-gray-100 text-charcoal text-sm font-semibold rounded-lg transition">
+              Ir a cruce de CVs
+            </button>
+            <button onclick="loadSynthetic100(); showTab('reclutamiento');" class="px-6 py-3.5 bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-medium rounded-lg transition">
+              Probar con 100 CVs demo
+            </button>
           </div>
         </div>
       </section>
 
       <!-- TAB 2: CONCURSOS PRECREADOS EDITABLES -->
-      <section id="tab-concursos" class="hidden max-w-6xl mx-auto space-y-5">
+      <section id="tab-concursos" class="hidden max-w-6xl w-full mx-auto space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-semibold text-charcoal">Concursos · Plantillas editables</h2>
@@ -299,7 +227,7 @@
       </section>
 
       <!-- TAB 3: RECLUTAMIENTO Y CRUCE DE CVs -->
-      <section id="tab-reclutamiento" class="hidden max-w-6xl mx-auto space-y-5">
+      <section id="tab-reclutamiento" class="hidden max-w-6xl w-full mx-auto space-y-5">
         <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm space-y-4 no-print">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -415,7 +343,7 @@
       </section>
 
       <!-- TAB 4: COMPENSACIONES Y TRANSPARENCIA SALARIAL -->
-      <section id="tab-compensaciones" class="hidden max-w-6xl mx-auto space-y-5">
+      <section id="tab-compensaciones" class="hidden max-w-6xl w-full mx-auto space-y-5">
         <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -487,7 +415,7 @@
       </section>
 
       <!-- TAB: EQUIPO DIGITAL -->
-      <section id="tab-equipo" class="hidden max-w-6xl mx-auto">
+      <section id="tab-equipo" class="hidden max-w-6xl w-full mx-auto">
         <div class="mb-5">
           <h2 class="text-lg font-semibold text-charcoal">Equipo digital · 5 especialistas bajo un solo Core Engine</h2>
           <p class="text-xs text-gray-500 mt-0.5">Toda evaluación queda trazable y bajo revisión humana.</p>
@@ -496,7 +424,7 @@
       </section>
 
       <!-- TAB: METODOLOGÍA -->
-      <section id="tab-metodologia" class="hidden max-w-4xl mx-auto bg-white rounded-xl border border-borderlight p-6 shadow-sm space-y-4 text-sm text-gray-700 leading-relaxed">
+      <section id="tab-metodologia" class="hidden max-w-4xl w-full mx-auto bg-white rounded-xl border border-borderlight p-6 shadow-sm space-y-4 text-sm text-gray-700 leading-relaxed">
         <h2 class="text-lg font-semibold text-charcoal">Principios de Integridad People360</h2>
         <p><strong>1. Validación documental estricta:</strong> Todo antecedente no confirmado queda etiquetado como <span class="px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded text-xs font-medium">Por verificar</span>.</p>
         <p><strong>2. Decisión siempre humana (Human-in-the-Loop):</strong> Las decisiones finales de contratación, oferta y descarte crítico son siempre humanas.</p>
@@ -707,7 +635,7 @@
       { name: 'Francisca', role: 'Executive Talent Intelligence', stage: 'Terna final (5 → 3)', desc: 'Matriz comparativa y dossier listo para decisión.' }
     ];
 
-    let contests = JSON.parse(localStorage.getItem('p360_contests_v7')) || defaultContests;
+    let contests = JSON.parse(localStorage.getItem('p360_contests_v8')) || defaultContests;
     let activeContestIdx = 1;
     let editingIdx = null;
     let tempMust = [], tempNice = [];
@@ -737,20 +665,9 @@
     }
 
     function renderContests() {
-      document.getElementById('inicio-concursos-list').innerHTML = contests.map((c, i) => `
-        <div class="py-3 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="text-sm font-medium text-charcoal">${c.title}</div>
-            <div class="text-xs text-gray-500">${c.loc} · ${c.grade} · <span class="text-copper">${c.must.length} excluyentes</span> · <span class="text-mineral">${c.nice.length} deseables</span></div>
-          </div>
-          <div class="flex gap-2">
-            <button onclick="openContestEditor(${i})" class="text-xs px-2.5 py-1 border border-borderlight rounded hover:bg-alabaster">Editar</button>
-            <button onclick="applyActiveContest(${i}); showTab('reclutamiento');" class="text-xs px-2.5 py-1 bg-mineral text-white rounded hover:opacity-90">Usar →</button>
-          </div>
-        </div>
-      `).join('');
-
-      document.getElementById('concursos-grid').innerHTML = contests.map((c, i) => `
+      const grid = document.getElementById('concursos-grid');
+      if (!grid) return;
+      grid.innerHTML = contests.map((c, i) => `
         <div class="bg-white rounded-xl border ${i===activeContestIdx?'border-mineral ring-1 ring-mineral':'border-borderlight'} p-5 shadow-sm flex flex-col justify-between space-y-4">
           <div class="space-y-2.5">
             <div class="flex items-start justify-between gap-2">
@@ -858,7 +775,7 @@
       if (!title) return;
       const obj = { title, loc: document.getElementById('cm-loc').value.trim() || 'Remoto', grade: document.getElementById('cm-grade').value, desc: document.getElementById('cm-desc').value.trim(), status: 'Personalizado', must: [...tempMust], nice: [...tempNice] };
       if (editingIdx === null) { contests.unshift(obj); activeContestIdx = 0; } else { contests[editingIdx] = obj; activeContestIdx = editingIdx; }
-      localStorage.setItem('p360_contests_v7', JSON.stringify(contests));
+      localStorage.setItem('p360_contests_v8', JSON.stringify(contests));
       renderContests();
       applyActiveContest(activeContestIdx);
       document.getElementById('contestModal').classList.add('hidden');
@@ -1083,7 +1000,7 @@
       const rows = [['Rank','Candidato','Puntaje','Experiencia','Titulo','Ingles','Estado','Decision','Nota'], ...evaluatedList.map((r,i)=>[i+1,r.name,r.score+'%',r.expText,r.titleStatus,r.cefr,r.status,r.decision,`"${(r.note||'').replace(/"/g,'""')}"`])];
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv;charset=utf-8;'})); a.download = 'people360_reporte.csv'; a.click();
     }
-    function resetDemo() { localStorage.removeItem('p360_contests_v7'); location.reload(); }
+    function resetDemo() { localStorage.removeItem('p360_contests_v8'); location.reload(); }
 
     renderContests();
     applyActiveContest(activeContestIdx);
