@@ -29,12 +29,17 @@
     body { background: #F7F8FA; color: #121619; font-family: 'Inter', sans-serif; }
     .nav-item.active { background: rgba(255,255,255,0.09); color: #fff; border-left: 3px solid #B86B35; }
     .nav-item { border-left: 3px solid transparent; }
+    @media print {
+      aside, header, .no-print { display: none !important; }
+      body, main, .overflow-y-auto { height: auto !important; overflow: visible !important; background: #fff !important; }
+      #tab-reclutamiento { display: block !important; max-width: 100% !important; }
+    }
   </style>
 </head>
 <body class="h-screen flex overflow-hidden">
 
   <!-- SIDEBAR -->
-  <aside class="w-64 bg-charcoal text-gray-300 flex flex-col justify-between shrink-0 border-r border-black/20">
+  <aside class="w-64 bg-charcoal text-gray-300 flex flex-col justify-between shrink-0 border-r border-black/20 no-print">
     <div>
       <div class="px-6 py-5 border-b border-white/10">
         <div class="flex items-center gap-2.5">
@@ -55,19 +60,19 @@
 
       <nav class="mt-4 px-3 space-y-6 text-sm">
         <div>
-          <div class="px-3 mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-500">Operaciones</div>
+          <div class="px-3 mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-500">Flujo Principal</div>
           <div class="space-y-1">
             <button onclick="showTab('inicio')" data-tab="inicio" class="nav-item active w-full flex items-center gap-3 px-3 py-2 rounded-r-md hover:bg-white/5 transition text-left">
-              <span>⌂</span><span>Inicio</span>
+              <span>⌂</span><span>1. Presentación</span>
+            </button>
+            <button onclick="showTab('concursos')" data-tab="concursos" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-r-md hover:bg-white/5 transition text-left">
+              <span>▤</span><span>2. Concursos</span>
             </button>
             <button onclick="showTab('reclutamiento')" data-tab="reclutamiento" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-r-md hover:bg-white/5 transition text-left">
-              <span>◎</span><span>Reclutamiento</span>
+              <span>◎</span><span>3. Reclutamiento</span>
             </button>
             <button onclick="showTab('compensaciones')" data-tab="compensaciones" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-r-md hover:bg-white/5 transition text-left">
-              <span>▤</span><span>Compensaciones</span>
-            </button>
-            <button onclick="showTab('ofertas')" data-tab="ofertas" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-r-md hover:bg-white/5 transition text-left">
-              <span>▧</span><span>Ofertas</span>
+              <span>$</span><span>4. Compensaciones</span>
             </button>
           </div>
         </div>
@@ -81,9 +86,6 @@
             <button onclick="showTab('metodologia')" data-tab="metodologia" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-r-md hover:bg-white/5 transition text-left">
               <span>▥</span><span>Metodología</span>
             </button>
-            <button onclick="showTab('integraciones')" data-tab="integraciones" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-r-md hover:bg-white/5 transition text-left">
-              <span>⌘</span><span>Integraciones</span>
-            </button>
           </div>
         </div>
       </nav>
@@ -92,7 +94,7 @@
     <div class="p-4 border-t border-white/10 text-[11px] text-gray-400 space-y-2">
       <div class="flex items-center justify-between">
         <span>Entorno demostrativo</span>
-        <span class="text-copper font-medium">v0.2</span>
+        <span class="text-copper font-medium">v0.4</span>
       </div>
       <button onclick="resetDemo()" class="w-full py-1.5 rounded border border-white/15 hover:bg-white/10 text-gray-200 transition text-xs">
         Reiniciar demo
@@ -102,15 +104,15 @@
 
   <!-- MAIN AREA -->
   <main class="flex-1 flex flex-col overflow-hidden">
-    <header class="h-14 bg-white border-b border-borderlight px-6 flex items-center justify-between shrink-0">
+    <header class="h-14 bg-white border-b border-borderlight px-6 flex items-center justify-between shrink-0 no-print">
       <div class="flex items-center gap-3">
-        <span id="page-title" class="text-sm font-semibold text-charcoal">Inicio</span>
+        <span id="page-title" class="text-sm font-semibold text-charcoal">Presentación</span>
         <span class="text-gray-300">|</span>
-        <span class="text-xs text-gray-500">Más capacidad. Mismo equipo. Las decisiones siempre son humanas.</span>
+        <span class="text-xs text-gray-500">Concurso activo: <strong id="active-contest-label" class="text-mineral">Ingeniero Senior de Operaciones</strong></span>
       </div>
       <div class="flex items-center gap-3">
-        <button onclick="openCreateModal()" class="px-3.5 py-1.5 bg-mineral hover:bg-opacity-90 text-white text-xs font-medium rounded-md transition flex items-center gap-1.5">
-          <span>+</span><span>Crear concurso</span>
+        <button onclick="openContestEditor(null)" class="px-3.5 py-1.5 bg-mineral hover:bg-opacity-90 text-white text-xs font-medium rounded-md transition flex items-center gap-1.5">
+          <span>+</span><span>Nuevo concurso</span>
         </button>
         <div class="w-7 h-7 rounded-full bg-gray-200 text-charcoal text-xs font-semibold flex items-center justify-center">F</div>
       </div>
@@ -118,97 +120,50 @@
 
     <div class="flex-1 overflow-y-auto p-6">
 
-      <!-- TAB: INICIO -->
+      <!-- TAB 1: INICIO / PRESENTACIÓN -->
       <section id="tab-inicio" class="max-w-7xl mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-          <!-- LEFT: VICTORIA INTRO -->
           <div class="lg:col-span-4 bg-white rounded-xl border border-borderlight overflow-hidden shadow-sm">
             <div class="relative bg-charcoal aspect-[9/14] sm:aspect-[4/5] lg:aspect-[9/14] flex items-center justify-center">
               <video id="victoriaVideo" class="w-full h-full object-cover" src="Victoria_People360.mp4" playsinline controls muted autoplay loop></video>
               <div id="videoFallback" class="hidden absolute inset-0 bg-charcoal/95 text-white p-6 flex flex-col items-center justify-center text-center">
                 <div class="w-12 h-12 rounded-full bg-copper/20 border border-copper flex items-center justify-center mb-3 text-copper font-semibold">V</div>
-                <p class="text-sm font-medium">Victoria · Orquestación</p>
-                <p class="text-xs text-gray-400 mt-1 mb-4">Coloca <code class="text-copper">Victoria_People360.mp4</code> en la misma carpeta o cárgalo aquí.</p>
+                <p class="text-sm font-medium">Video de presentación</p>
+                <p class="text-xs text-gray-400 mt-1 mb-4">Reemplaza <code class="text-copper">Victoria_People360.mp4</code> en GitHub o carga un video local aquí.</p>
                 <label class="cursor-pointer px-3 py-1.5 bg-copper text-white text-xs rounded-md hover:opacity-90 transition">
-                  Cargar video local (.mp4)
+                  Cargar video (.mp4)
                   <input type="file" accept="video/mp4,video/webm" class="hidden" onchange="loadLocalVictoria(event)">
                 </label>
               </div>
             </div>
-            <div class="p-4 border-t border-borderlight">
-              <div class="flex items-center justify-between">
-                <div>
-                  <h2 class="text-sm font-semibold text-charcoal">Victoria</h2>
-                  <p class="text-xs text-copper font-medium">Directora de Orquestación · 29s</p>
-                </div>
-                <label class="cursor-pointer text-[11px] text-mineral hover:underline">
-                  Cambiar archivo
-                  <input type="file" accept="video/mp4,video/webm" class="hidden" onchange="loadLocalVictoria(event)">
-                </label>
+            <div class="p-4 border-t border-borderlight flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-semibold text-charcoal">Presentación People360</h2>
+                <p class="text-xs text-copper font-medium">Reemplazable en cualquier momento</p>
               </div>
-              <p class="text-xs text-gray-600 mt-2 leading-relaxed">
-                Presentación institucional de People360: de 100 postulaciones a una terna fundamentada en 5 a 7 días hábiles.
-              </p>
+              <label class="cursor-pointer text-[11px] text-mineral hover:underline">
+                Cambiar video
+                <input type="file" accept="video/mp4,video/webm" class="hidden" onchange="loadLocalVictoria(event)">
+              </label>
             </div>
           </div>
 
-          <!-- RIGHT: CÓMO Y CUÁNTO -->
           <div class="lg:col-span-8 space-y-6">
             <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm">
-              <div class="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <div class="text-[11px] font-semibold uppercase tracking-widest text-copper">Resumen Ejecutivo</div>
-                  <h1 class="text-2xl font-semibold text-charcoal mt-1 tracking-tight">De 100 postulaciones a una terna lista para decidir.</h1>
-                  <p class="text-sm text-gray-600 mt-1">Una capa de inteligencia orquestada sobre tu área de RR.HH. — sin reemplazar a tu equipo.</p>
-                </div>
-                <button onclick="showTab('reclutamiento')" class="px-4 py-2 bg-charcoal text-white text-xs font-medium rounded-md hover:opacity-90 transition">
-                  Probar con CVs reales →
-                </button>
-              </div>
-
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-5 border-t border-borderlight">
-                <div>
-                  <div class="text-2xl font-semibold text-mineral">5–7 días</div>
-                  <div class="text-xs text-gray-500 mt-0.5">Meta operativa vs. 15–25</div>
-                </div>
-                <div>
-                  <div class="text-2xl font-semibold text-charcoal">100 → 3</div>
-                  <div class="text-xs text-gray-500 mt-0.5">De postulaciones a terna</div>
-                </div>
-                <div>
-                  <div class="text-2xl font-semibold text-charcoal" id="kpi-concursos">3</div>
-                  <div class="text-xs text-gray-500 mt-0.5">Concursos registrados</div>
-                </div>
-                <div>
-                  <div class="text-2xl font-semibold text-copper">100%</div>
-                  <div class="text-xs text-gray-500 mt-0.5">Trazable · decisión humana</div>
-                </div>
+              <div class="text-[11px] font-semibold uppercase tracking-widest text-copper">Flujo ejecutivo de punta a punta</div>
+              <h1 class="text-2xl font-semibold text-charcoal mt-1 tracking-tight">Define el cargo, cruza CVs y valida bandas salariales.</h1>
+              <p class="text-sm text-gray-600 mt-1">Una capa de inteligencia orquestada sobre tu área de RR.HH. — las decisiones siempre son humanas.</p>
+              <div class="flex flex-wrap gap-3 mt-5">
+                <button onclick="showTab('concursos')" class="px-4 py-2 bg-mineral text-white text-xs font-medium rounded-md hover:opacity-90 transition">2. Elegir o crear concurso →</button>
+                <button onclick="showTab('reclutamiento')" class="px-4 py-2 bg-copper text-white text-xs font-medium rounded-md hover:opacity-90 transition">3. Ir a cruce de CVs</button>
+                <button onclick="showTab('compensaciones')" class="px-4 py-2 bg-alabaster border border-borderlight text-charcoal text-xs font-medium rounded-md hover:bg-gray-100 transition">4. Ver sueldos de industria</button>
               </div>
             </div>
 
             <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm">
               <div class="flex items-center justify-between mb-4">
-                <div>
-                  <h3 class="text-sm font-semibold text-charcoal">Cómo funciona el proceso</h3>
-                  <p class="text-xs text-gray-500">Flujo ilustrativo del concurso de demostración · conteos acumulados</p>
-                </div>
-                <button onclick="showTab('reclutamiento')" class="text-xs font-medium text-mineral hover:underline">Explorar proceso →</button>
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 text-center">
-                <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-lg font-semibold text-charcoal">100</div><div class="text-[11px] font-medium text-gray-700">Postulaciones</div><div class="text-[10px] text-gray-400 mt-0.5">Ingesta</div></div>
-                <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-lg font-semibold text-mineral">40</div><div class="text-[11px] font-medium text-gray-700">Elegibles</div><div class="text-[10px] text-copper mt-0.5">Alfonsa</div></div>
-                <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-lg font-semibold text-mineral">15</div><div class="text-[11px] font-medium text-gray-700">Acreditados</div><div class="text-[10px] text-copper mt-0.5">Adrián</div></div>
-                <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-lg font-semibold text-mineral">8</div><div class="text-[11px] font-medium text-gray-700">Evaluación</div><div class="text-[10px] text-copper mt-0.5">Claudia</div></div>
-                <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-lg font-semibold text-mineral">5</div><div class="text-[11px] font-medium text-gray-700">Shortlist</div><div class="text-[10px] text-copper mt-0.5">Ricardo</div></div>
-                <div class="p-3 rounded-lg bg-mineral text-white"><div class="text-lg font-semibold">3</div><div class="text-[11px] font-medium">Terna</div><div class="text-[10px] text-copper mt-0.5">Francisca</div></div>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm">
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="text-sm font-semibold text-charcoal">Concursos en curso</h3>
-                <button onclick="showTab('reclutamiento')" class="text-xs font-medium text-mineral hover:underline">Ver todos</button>
+                <h3 class="text-sm font-semibold text-charcoal">Concursos precreados listos para editar</h3>
+                <button onclick="showTab('concursos')" class="text-xs font-medium text-mineral hover:underline">Administrar todos →</button>
               </div>
               <div id="inicio-concursos-list" class="divide-y divide-borderlight"></div>
             </div>
@@ -216,127 +171,215 @@
         </div>
       </section>
 
-      <!-- TAB: RECLUTAMIENTO (Mejorado: Keywords editables + diferenciación real + modal de detalle) -->
-      <section id="tab-reclutamiento" class="hidden max-w-6xl mx-auto space-y-6">
-        <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-4">
+      <!-- TAB 2: CONCURSOS PRECREADOS EDITABLES -->
+      <section id="tab-concursos" class="hidden max-w-6xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold text-charcoal">Concursos · Plantillas editables</h2>
+            <p class="text-xs text-gray-500 mt-0.5">Personaliza los requisitos <strong>DEBEN tener</strong> (excluyentes) y <strong>Ojalá tengan</strong> (deseables) sumando o restando etiquetas.</p>
+          </div>
+          <button onclick="openContestEditor(null)" class="px-4 py-2 bg-mineral text-white text-xs font-medium rounded-md hover:opacity-90 transition">
+            + Crear nuevo concurso
+          </button>
+        </div>
+
+        <div id="concursos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TAB 3: RECLUTAMIENTO Y CRUCE DE CVs -->
+      <section id="tab-reclutamiento" class="hidden max-w-6xl mx-auto space-y-5">
+        <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm space-y-4 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-lg font-semibold text-charcoal">Reclutamiento · Barrido Inicial (Nivel 1)</h2>
-              <p class="text-xs text-gray-500 mt-0.5">Sube CVs reales (.pdf, .docx, .txt), define las palabras clave del cargo y ejecuta el análisis comparativo de Alfonsa.</p>
+              <h2 class="text-lg font-semibold text-charcoal">Reclutamiento · Cruce de CVs</h2>
+              <p class="text-xs text-gray-500 mt-0.5">Concurso activo: <strong id="rec-contest-name" class="text-mineral">-</strong> (<span id="rec-contest-meta">-</span>)</p>
             </div>
-            <div class="flex gap-2">
-              <button onclick="loadSynthetic100()" class="px-3 py-1.5 bg-alabaster border border-borderlight hover:bg-gray-100 text-xs font-medium rounded-md transition">
-                Cargar 100 CVs demo
-              </button>
-              <button onclick="runScreening()" class="px-4 py-1.5 bg-copper text-white hover:opacity-90 text-xs font-medium rounded-md transition">
-                Ejecutar barrido inicial
-              </button>
-              <button onclick="exportCSV()" class="px-3 py-1.5 bg-charcoal text-white hover:opacity-90 text-xs font-medium rounded-md transition">
-                Exportar CSV
-              </button>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openContestEditor(activeContestIdx)" class="px-3 py-1.5 bg-alabaster border border-mineral text-mineral hover:bg-mineral hover:text-white text-xs font-medium rounded-md transition">Editar requisitos</button>
+              <button onclick="loadSynthetic100()" class="px-3 py-1.5 bg-alabaster border border-borderlight hover:bg-gray-100 text-xs font-medium rounded-md transition">Cargar 100 demo</button>
+              <button onclick="runScreening()" class="px-4 py-1.5 bg-copper text-white hover:opacity-90 text-xs font-medium rounded-md transition">Ejecutar análisis</button>
+              <button onclick="window.print()" class="px-3 py-1.5 bg-mineral text-white hover:opacity-90 text-xs font-medium rounded-md transition">Imprimir Dossier</button>
+              <button onclick="exportCSV()" class="px-3 py-1.5 bg-charcoal text-white hover:opacity-90 text-xs font-medium rounded-md transition">Exportar CSV</button>
             </div>
           </div>
 
-          <!-- Keywords Editables + Corte -->
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2 border-t border-borderlight">
-            <div class="md:col-span-9">
-              <label class="text-[11px] font-medium text-gray-600">Palabras clave del cargo (separadas por coma — edítalas según tus CVs)</label>
-              <input id="keywordsInput" type="text" value="operaciones, minería, gestión, hse, liderazgo, ingeniero, mantenimiento, planificación, excel, sap"
-                class="w-full mt-1 border border-borderlight rounded-md px-3 py-2 text-xs focus:outline-none focus:border-mineral" />
+          <!-- Requisitos activos (sincronizados con el concurso) -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-3 border-t border-borderlight">
+            <div class="md:col-span-5">
+              <label class="text-[11px] font-semibold text-copper">DEBEN tener (Excluyentes / Must-Have)</label>
+              <input id="mustHaveInput" type="text" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2 text-xs focus:outline-none focus:border-copper" />
             </div>
-            <div class="md:col-span-3">
-              <label class="text-[11px] font-medium text-gray-600">Puntaje mínimo elegible (%)</label>
-              <input id="cutoffInput" type="number" value="50" min="0" max="100"
-                class="w-full mt-1 border border-borderlight rounded-md px-3 py-2 text-xs focus:outline-none focus:border-mineral" />
+            <div class="md:col-span-5">
+              <label class="text-[11px] font-semibold text-mineral">Ojalá tengan (Deseables / Técnicos)</label>
+              <input id="keywordsInput" type="text" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2 text-xs focus:outline-none focus:border-mineral" />
             </div>
+            <div class="md:col-span-2">
+              <label class="text-[11px] font-medium text-gray-600">Corte elegible (%)</label>
+              <input id="cutoffInput" type="number" value="50" min="0" max="100" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2 text-xs focus:outline-none focus:border-mineral" />
+            </div>
+          </div>
+
+          <!-- Sliders de ponderación -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-alabaster p-3.5 rounded-lg border border-borderlight text-[11px]">
+            <div><div class="flex justify-between mb-1"><span class="text-gray-600">Peso DEBEN tener</span><strong id="w-must-val">35%</strong></div><input id="w-must" type="range" min="0" max="100" value="35" oninput="syncWeights()" class="w-full accent-copper"></div>
+            <div><div class="flex justify-between mb-1"><span class="text-gray-600">Peso Ojalá tengan</span><strong id="w-nice-val">35%</strong></div><input id="w-nice" type="range" min="0" max="100" value="35" oninput="syncWeights()" class="w-full accent-mineral"></div>
+            <div><div class="flex justify-between mb-1"><span class="text-gray-600">Peso Título</span><strong id="w-title-val">15%</strong></div><input id="w-title" type="range" min="0" max="100" value="15" oninput="syncWeights()" class="w-full accent-mineral"></div>
+            <div><div class="flex justify-between mb-1"><span class="text-gray-600">Peso Inglés CEFR</span><strong id="w-eng-val">15%</strong></div><input id="w-eng" type="range" min="0" max="100" value="15" oninput="syncWeights()" class="w-full accent-mineral"></div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="md:col-span-2">
-              <label class="block border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-mineral transition bg-alabaster">
+              <label class="block border-2 border-dashed border-gray-300 rounded-lg p-5 text-center cursor-pointer hover:border-mineral transition bg-alabaster">
                 <div class="text-sm font-medium text-charcoal">Arrastra o selecciona tus archivos CV</div>
                 <div class="text-xs text-gray-500 mt-1">Soporta .pdf, .docx y .txt (procesamiento local seguro en el navegador)</div>
                 <input id="cvFiles" type="file" multiple accept=".pdf,.docx,.txt" class="hidden" onchange="handleFiles(event)">
               </label>
             </div>
-            <div class="bg-alabaster border border-borderlight rounded-lg p-4 flex flex-col justify-center space-y-2 text-xs">
-              <div><span class="text-gray-500">Postulaciones cargadas:</span> <strong id="stat-total" class="text-charcoal">0</strong></div>
-              <div><span class="text-gray-500">Elegibles (Alfonsa):</span> <strong id="stat-elegibles" class="text-mineral">0</strong></div>
-              <div><span class="text-gray-500">Con alertas "Por verificar":</span> <strong id="stat-verify" class="text-copper">0</strong></div>
-              <div><span class="text-gray-500">Palabras clave activas:</span> <strong id="stat-kw-count" class="text-charcoal">10</strong></div>
+            <div class="bg-alabaster border border-borderlight rounded-lg p-4 flex flex-col justify-center space-y-1.5 text-xs">
+              <div><span class="text-gray-500">Postulaciones:</span> <strong id="stat-total" class="text-charcoal">0</strong> <span id="stat-avg" class="text-gray-400"></span></div>
+              <div><span class="text-gray-500">Elegibles:</span> <strong id="stat-elegibles" class="text-mineral">0</strong></div>
+              <div><span class="text-gray-500">Alertas "Por verificar":</span> <strong id="stat-verify" class="text-copper">0</strong></div>
+              <div><span class="text-gray-500">No cumplen excluyente:</span> <strong id="stat-fail-must" class="text-amber-700">0</strong></div>
             </div>
           </div>
         </div>
 
+        <!-- Dictamen ejecutivo -->
+        <div id="executiveSummary" class="hidden bg-white rounded-xl border-l-4 border-copper border border-borderlight p-5 shadow-sm">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-full bg-mineral text-white font-semibold flex items-center justify-center text-sm shrink-0">A</div>
+            <div class="space-y-1.5 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm font-semibold text-charcoal">Recomendación ejecutiva · Alfonsa</h3>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-alabaster border border-borderlight text-gray-600 font-medium">Dictamen automático · trazable</span>
+              </div>
+              <p id="exec-text" class="text-sm text-gray-700 leading-relaxed"></p>
+              <p id="exec-missing" class="text-xs text-gray-500 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Matriz Top 3 -->
+        <div id="top3MatrixBox" class="hidden bg-white rounded-xl border border-borderlight p-5 shadow-sm">
+          <h3 class="text-sm font-semibold text-charcoal mb-3">Matriz comparativa · Top 3 candidatos</h3>
+          <div id="top3Matrix" class="overflow-x-auto"></div>
+        </div>
+
+        <!-- Filtros y Blind Screening -->
+        <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="searchTable" type="text" placeholder="Buscar candidato o palabra clave..." oninput="renderTable()" class="border border-borderlight bg-white rounded-md px-3 py-1.5 text-xs w-60" />
+            <select id="filterStatus" onchange="renderTable()" class="border border-borderlight bg-white rounded-md px-3 py-1.5 text-xs">
+              <option value="ALL">Todos los estados</option>
+              <option value="Elegible">Elegibles</option>
+              <option value="No cumple excluyente">No cumple excluyente</option>
+              <option value="Preseleccionado">Preseleccionados (Humano)</option>
+              <option value="Descartado">Descartados (Humano)</option>
+            </select>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-gray-600 cursor-pointer bg-white px-3 py-1.5 rounded-md border border-borderlight">
+            <input id="blindToggle" type="checkbox" onchange="renderTable()" class="accent-mineral" />
+            <span>Blind Screening</span>
+          </label>
+        </div>
+
+        <!-- Tabla -->
         <div class="bg-white rounded-xl border border-borderlight overflow-hidden shadow-sm">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead class="bg-alabaster border-b border-borderlight text-gray-600 uppercase tracking-wider text-[10px]">
                 <tr>
-                  <th class="px-4 py-3">Rank</th>
-                  <th class="px-4 py-3">Candidato</th>
-                  <th class="px-4 py-3">Puntaje</th>
-                  <th class="px-4 py-3">Coincidencias encontradas</th>
-                  <th class="px-4 py-3">Título</th>
-                  <th class="px-4 py-3">Inglés CEFR</th>
-                  <th class="px-4 py-3">Estado</th>
-                  <th class="px-4 py-3 text-right">Detalle</th>
+                  <th class="px-3 py-3">Rank</th>
+                  <th class="px-3 py-3">Candidato</th>
+                  <th class="px-3 py-3">Puntaje</th>
+                  <th class="px-3 py-3">Exp.</th>
+                  <th class="px-3 py-3">Título</th>
+                  <th class="px-3 py-3">Inglés</th>
+                  <th class="px-3 py-3">Estado</th>
+                  <th class="px-3 py-3 no-print">Decisión</th>
+                  <th class="px-3 py-3 text-right no-print">Acciones</th>
                 </tr>
               </thead>
               <tbody id="cv-table-body" class="divide-y divide-borderlight">
-                <tr><td colspan="8" class="px-4 py-8 text-center text-gray-400">Carga CVs o presiona "Cargar 100 CVs demo" para iniciar el barrido.</td></tr>
+                <tr><td colspan="9" class="px-4 py-8 text-center text-gray-400">Carga CVs o presiona "Cargar 100 demo" para iniciar el análisis.</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- TAB: COMPENSACIONES -->
-      <section id="tab-compensaciones" class="hidden max-w-5xl mx-auto space-y-6">
-        <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm">
-          <h2 class="text-lg font-semibold text-charcoal">Bandas Salariales · Andes Copper (Referencial)</h2>
-          <p class="text-xs text-gray-500 mt-0.5 mb-6">Valores brutos mensuales referenciales en USD equivalentes para demostración.</p>
-          <div class="space-y-5">
+      <!-- TAB 4: COMPENSACIONES Y TRANSPARENCIA SALARIAL -->
+      <section id="tab-compensaciones" class="hidden max-w-6xl mx-auto space-y-5">
+        <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div class="flex justify-between text-xs mb-1"><span class="font-medium">G13 · Generalista / Especialista</span><span>USD 3,800 – 5,200</span></div>
-              <div class="h-3 bg-alabaster rounded-full overflow-hidden border border-borderlight"><div class="h-full bg-mineral" style="width:45%; margin-left:10%"></div></div>
+              <h2 class="text-lg font-semibold text-charcoal">Compensaciones y Transparencia Salarial</h2>
+              <p class="text-xs text-gray-500 mt-0.5">Referencia ilustrativa por industria y grado (valores brutos mensuales en USD equivalentes).</p>
             </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1"><span class="font-medium">G14 · Ingeniero Senior de Operaciones</span><span>USD 5,400 – 7,600</span></div>
-              <div class="h-3 bg-alabaster rounded-full overflow-hidden border border-borderlight"><div class="h-full bg-mineral" style="width:50%; margin-left:22%"></div></div>
-            </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1"><span class="font-medium">G15 · Superintendente de Mantenimiento</span><span>USD 7,800 – 10,800</span></div>
-              <div class="h-3 bg-alabaster rounded-full overflow-hidden border border-borderlight"><div class="h-full bg-copper" style="width:48%; margin-left:38%"></div></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB: OFERTAS -->
-      <section id="tab-ofertas" class="hidden max-w-4xl mx-auto">
-        <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm space-y-4">
-          <h2 class="text-lg font-semibold text-charcoal">Simulador de Oferta por Grado</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            <div>
-              <label class="text-xs text-gray-500">Grado del cargo</label>
-              <select id="offer-grade" onchange="calcOffer()" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2 text-xs">
-                <option value="G13">G13 (USD 3,800 – 5,200)</option>
-                <option value="G14" selected>G14 (USD 5,400 – 7,600)</option>
-                <option value="G15">G15 (USD 7,800 – 10,800)</option>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <select id="comp-industry" onchange="renderComp()" class="border border-borderlight rounded-md px-3 py-1.5 bg-alabaster font-medium">
+                <option value="mineria">Minería / Gran Empresa</option>
+                <option value="energia">Energía & Utilities</option>
+                <option value="industrial">Industrial / Construcción</option>
+              </select>
+              <select id="comp-grade" onchange="renderComp()" class="border border-borderlight rounded-md px-3 py-1.5 bg-alabaster font-medium">
+                <option value="G13">G13 · Especialista / Generalista</option>
+                <option value="G14" selected>G14 · Ingeniero Senior</option>
+                <option value="G15">G15 · Superintendente</option>
               </select>
             </div>
-            <div>
-              <label class="text-xs text-gray-500">Sueldo base propuesto (USD)</label>
-              <input id="offer-base" type="number" value="6500" oninput="calcOffer()" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2 text-xs" />
+          </div>
+
+          <!-- Cuartiles de mercado -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+            <div class="p-4 rounded-lg bg-alabaster border border-borderlight">
+              <div class="text-[11px] uppercase tracking-wider text-gray-500">Percentil 25 (Entrada)</div>
+              <div id="comp-p25" class="text-2xl font-semibold text-charcoal mt-1">$5,400</div>
+              <div class="text-[11px] text-gray-400">Base mensual ref.</div>
+            </div>
+            <div class="p-4 rounded-lg bg-mineral text-white">
+              <div class="text-[11px] uppercase tracking-wider text-gray-300">Mediana Mercado (P50)</div>
+              <div id="comp-p50" class="text-2xl font-semibold mt-1">$6,500</div>
+              <div class="text-[11px] text-gray-300">Objetivo competitivo</div>
+            </div>
+            <div class="p-4 rounded-lg bg-alabaster border border-borderlight">
+              <div class="text-[11px] uppercase tracking-wider text-gray-500">Percentil 75 (Seniority alto)</div>
+              <div id="comp-p75" class="text-2xl font-semibold text-copper mt-1">$7,600</div>
+              <div class="text-[11px] text-gray-400">Tope sugerido</div>
             </div>
           </div>
-          <div class="p-4 rounded-lg bg-alabaster border border-borderlight flex items-center justify-between">
-            <div>
-              <div class="text-xs text-gray-500">Compa-Ratio estimado</div>
-              <div id="offer-ratio" class="text-xl font-semibold text-mineral">100.0%</div>
+
+          <!-- Desglose paquete total -->
+          <div class="p-4 rounded-lg border border-borderlight bg-alabaster/50 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div><span class="text-gray-500">Bono anual variable típico:</span> <strong id="comp-bonus" class="text-charcoal block text-sm mt-0.5">2–4 sueldos</strong></div>
+            <div><span class="text-gray-500">Beneficios habituales:</span> <strong id="comp-benefits" class="text-charcoal block text-sm mt-0.5">Seguro complementario, colación, escolaridad</strong></div>
+            <div><span class="text-gray-500">Transparencia salarial:</span> <strong class="text-green-700 block text-sm mt-0.5">Banda publicable en aviso</strong></div>
+          </div>
+
+          <!-- Simulador de oferta y equidad -->
+          <div class="pt-4 border-t border-borderlight space-y-3">
+            <h3 class="text-sm font-semibold text-charcoal">Simulador de oferta y alerta de equidad</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+              <div>
+                <label class="text-xs text-gray-500">Sueldo base propuesto (USD mensuales)</label>
+                <input id="offer-base" type="number" value="6500" oninput="renderComp()" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2 text-sm font-medium" />
+              </div>
+              <div class="p-4 rounded-lg bg-alabaster border border-borderlight flex items-center justify-between">
+                <div>
+                  <div class="text-xs text-gray-500">Compa-Ratio vs. P50</div>
+                  <div id="offer-ratio" class="text-xl font-semibold text-mineral">100.0%</div>
+                </div>
+                <div id="offer-status" class="text-xs font-medium px-3 py-1 rounded-full bg-green-100 text-green-800">Competitivo (P25–P75)</div>
+              </div>
             </div>
-            <div id="offer-status" class="text-xs font-medium px-3 py-1 rounded-full bg-green-100 text-green-800">En banda objetivo</div>
+            <!-- Barra visual de posición -->
+            <div class="pt-2">
+              <div class="flex justify-between text-[10px] text-gray-400 mb-1"><span>Bajo P25</span><span>Banda transparente (P25–P75)</span><span>Sobre P75</span></div>
+              <div class="h-3 bg-gray-200 rounded-full relative overflow-hidden">
+                <div class="absolute top-0 bottom-0 bg-mineral/30" style="left:20%; width:60%"></div>
+                <div id="offer-marker" class="absolute top-0 bottom-0 w-2 bg-copper rounded" style="left:50%"></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -345,7 +388,7 @@
       <section id="tab-equipo" class="hidden max-w-6xl mx-auto">
         <div class="mb-5">
           <h2 class="text-lg font-semibold text-charcoal">Equipo digital · 5 especialistas bajo un solo Core Engine</h2>
-          <p class="text-xs text-gray-500 mt-0.5">Orquestados por Victoria. Toda evaluación queda trazable y bajo revisión humana.</p>
+          <p class="text-xs text-gray-500 mt-0.5">Toda evaluación queda trazable y bajo revisión humana.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="team-grid"></div>
       </section>
@@ -353,144 +396,298 @@
       <!-- TAB: METODOLOGÍA -->
       <section id="tab-metodologia" class="hidden max-w-4xl mx-auto bg-white rounded-xl border border-borderlight p-6 shadow-sm space-y-4 text-sm text-gray-700 leading-relaxed">
         <h2 class="text-lg font-semibold text-charcoal">Principios de Integridad People360</h2>
-        <p><strong>1. Cero alucinación documental:</strong> La plataforma nunca inventa títulos, certificaciones ni referencias. Todo antecedente no confirmado queda etiquetado explícitamente como <span class="px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded text-xs font-medium">Por verificar</span>.</p>
-        <p><strong>2. Human-in-the-Loop:</strong> Las decisiones finales de contratación, oferta y descarte crítico permanecen siempre bajo supervisión y aprobación humana.</p>
-        <p><strong>3. Trazabilidad (Audit Trail):</strong> Cada puntuación registra los criterios, palabras clave y evidencias que la respaldan.</p>
-      </section>
-
-      <!-- TAB: INTEGRACIONES -->
-      <section id="tab-integraciones" class="hidden max-w-4xl mx-auto bg-white rounded-xl border border-borderlight p-6 shadow-sm space-y-3 text-sm">
-        <h2 class="text-lg font-semibold text-charcoal">Arquitectura e Integraciones</h2>
-        <p class="text-xs text-gray-600">Diseñado como una capa de inteligencia complementaria sobre ecosistemas existentes (SAP SuccessFactors, Workday, ATS corporativos, verificación de títulos y pruebas CEFR).</p>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-2 text-xs">
-          <div class="p-3 rounded-lg border border-borderlight bg-alabaster text-center font-medium">SAP SuccessFactors</div>
-          <div class="p-3 rounded-lg border border-borderlight bg-alabaster text-center font-medium">Gemini API</div>
-          <div class="p-3 rounded-lg border border-borderlight bg-alabaster text-center font-medium">Exportación CSV / PDF</div>
-          <div class="p-3 rounded-lg border border-borderlight bg-alabaster text-center font-medium">Verificación Externa</div>
-        </div>
+        <p><strong>1. Cero alucinación documental:</strong> Todo antecedente no confirmado queda etiquetado como <span class="px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded text-xs font-medium">Por verificar</span>.</p>
+        <p><strong>2. Human-in-the-Loop:</strong> Las decisiones finales de contratación, oferta y descarte crítico son siempre humanas.</p>
+        <p><strong>3. Transparencia salarial:</strong> Bandas referenciales visibles desde la definición del cargo.</p>
       </section>
 
     </div>
   </main>
 
-  <!-- MODAL: DETALLE CANDIDATO -->
-  <div id="detailModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-xl max-w-2xl w-full p-6 shadow-xl space-y-4 max-h-[85vh] overflow-y-auto">
-      <div class="flex justify-between items-start border-b border-borderlight pb-3">
-        <div>
-          <h3 id="det-name" class="text-base font-semibold text-charcoal">Candidato</h3>
-          <p id="det-source" class="text-xs text-gray-500">archivo.docx</p>
+  <!-- MODAL: EDITOR DE CONCURSO (DEBEN TENER / OJALÁ TENGAN CON CHIPS) -->
+  <div id="contestModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white rounded-xl max-w-2xl w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-borderlight pb-3">
+        <h3 id="cm-heading" class="text-base font-semibold text-charcoal">Editar concurso</h3>
+        <button onclick="document.getElementById('contestModal').classList.add('hidden')" class="text-gray-400 hover:text-charcoal text-xl">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="md:col-span-2"><label class="text-gray-600 font-medium">Nombre del cargo</label><input id="cm-title" type="text" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2" /></div>
+        <div><label class="text-gray-600 font-medium">Grado</label><select id="cm-grade" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2"><option>G13</option><option>G14</option><option>G15</option></select></div>
+        <div><label class="text-gray-600 font-medium">Ubicación / Modalidad</label><input id="cm-loc" type="text" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2" /></div>
+        <div class="md:col-span-2"><label class="text-gray-600 font-medium">Detalle / Contexto del cargo</label><input id="cm-desc" type="text" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2" placeholder="Ej. Reporta a Gerencia de Operaciones..." /></div>
+      </div>
+
+      <!-- DEBEN tener -->
+      <div class="space-y-2 p-3.5 rounded-lg bg-amber-50/60 border border-copper/30">
+        <div class="text-xs font-semibold text-copper">DEBEN tener (Excluyentes / Must-Have)</div>
+        <div id="cm-must-chips" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex gap-2">
+          <input id="cm-must-add" type="text" placeholder="Ej. licencia, hse, ingles c1..." class="flex-1 border border-borderlight bg-white rounded-md px-3 py-1.5 text-xs" onkeydown="if(event.key==='Enter'){event.preventDefault();addChip('must');}" />
+          <button type="button" onclick="addChip('must')" class="px-3 py-1.5 bg-copper text-white text-xs font-medium rounded-md">+ Sumar</button>
         </div>
-        <button onclick="document.getElementById('detailModal').classList.add('hidden')" class="text-gray-400 hover:text-charcoal text-xl">&times;</button>
       </div>
-      <div class="grid grid-cols-3 gap-3 text-xs">
-        <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-gray-500">Puntaje encaje</div><div id="det-score" class="text-lg font-semibold text-mineral mt-0.5">0%</div></div>
-        <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-gray-500">Título</div><div id="det-title" class="font-medium text-charcoal mt-1">-</div></div>
-        <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-gray-500">Inglés CEFR</div><div id="det-cefr" class="font-medium text-charcoal mt-1">-</div></div>
+
+      <!-- Ojalá tengan -->
+      <div class="space-y-2 p-3.5 rounded-lg bg-alabaster border border-borderlight">
+        <div class="text-xs font-semibold text-mineral">Ojalá tengan (Deseables)</div>
+        <div id="cm-nice-chips" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex gap-2">
+          <input id="cm-nice-add" type="text" placeholder="Ej. sap, power bi, excel..." class="flex-1 border border-borderlight bg-white rounded-md px-3 py-1.5 text-xs" onkeydown="if(event.key==='Enter'){event.preventDefault();addChip('nice');}" />
+          <button type="button" onclick="addChip('nice')" class="px-3 py-1.5 bg-mineral text-white text-xs font-medium rounded-md">+ Sumar</button>
+        </div>
       </div>
-      <div class="text-xs space-y-2">
-        <div><strong class="text-charcoal">Palabras clave encontradas:</strong> <span id="det-hits" class="text-green-700">-</span></div>
-        <div><strong class="text-charcoal">Palabras clave faltantes:</strong> <span id="det-misses" class="text-gray-500">-</span></div>
-      </div>
-      <div class="text-xs">
-        <div class="font-semibold text-charcoal mb-1">Extracto del texto leído del CV:</div>
-        <div id="det-excerpt" class="p-3 rounded-lg bg-alabaster border border-borderlight text-gray-600 leading-relaxed whitespace-pre-wrap max-h-52 overflow-y-auto"></div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-borderlight">
+        <button onclick="document.getElementById('contestModal').classList.add('hidden')" class="px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-100 rounded-md">Cancelar</button>
+        <button onclick="saveContestEditor()" class="px-4 py-1.5 text-xs bg-mineral text-white font-medium rounded-md hover:opacity-90">Guardar cambios</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: CREAR CONCURSO -->
-  <div id="createModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl space-y-4">
-      <div class="flex justify-between items-center">
-        <h3 class="text-base font-semibold text-charcoal">Crear concurso · Borrador inteligente</h3>
-        <button onclick="closeCreateModal()" class="text-gray-400 hover:text-charcoal text-lg">&times;</button>
+  <!-- MODAL: DETALLE CANDIDATO -->
+  <div id="detailModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white rounded-xl max-w-3xl w-full p-6 shadow-xl space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex justify-between items-start border-b border-borderlight pb-3">
+        <div><h3 id="det-name" class="text-base font-semibold text-charcoal">Candidato</h3><p id="det-contact" class="text-xs text-gray-500 mt-0.5"></p></div>
+        <button onclick="document.getElementById('detailModal').classList.add('hidden')" class="text-gray-400 hover:text-charcoal text-xl">&times;</button>
       </div>
-      <div class="space-y-3 text-xs">
-        <div>
-          <label class="text-gray-600 font-medium">Nombre del cargo</label>
-          <input id="new-title" type="text" placeholder="Ej. Superintendente de Mantenimiento" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="text-gray-600 font-medium">Ubicación</label>
-            <input id="new-loc" type="text" value="Operación Norte" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2" />
-          </div>
-          <div>
-            <label class="text-gray-600 font-medium">Grado</label>
-            <select id="new-grade" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2">
-              <option>G13</option><option>G14</option><option selected>G15</option>
-            </select>
-          </div>
-        </div>
-        <button onclick="generateDraft()" class="w-full py-2 bg-alabaster border border-mineral text-mineral font-medium rounded-md hover:bg-mineral hover:text-white transition">
-          ✨ Generar borrador de requisitos y competencias
-        </button>
-        <div id="draft-preview" class="hidden p-3 bg-alabaster rounded-md border border-borderlight text-gray-700 space-y-1"></div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-gray-500">Total</div><div id="det-score" class="text-lg font-semibold text-mineral mt-0.5">0%</div><div id="det-delta" class="text-[10px] text-gray-500"></div></div>
+        <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-gray-500">DEBEN tener</div><div id="det-must-bar" class="font-semibold text-charcoal mt-1">-</div></div>
+        <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-gray-500">Título</div><div id="det-title" class="font-medium text-charcoal mt-1">-</div></div>
+        <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-gray-500">Inglés CEFR</div><div id="det-cefr" class="font-medium text-charcoal mt-1">-</div></div>
       </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeCreateModal()" class="px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-100 rounded-md">Cancelar</button>
-        <button onclick="saveContest()" class="px-4 py-1.5 text-xs bg-mineral text-white font-medium rounded-md hover:opacity-90">Guardar concurso</button>
+      <div id="det-alerts" class="hidden p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900"></div>
+      <div class="text-xs space-y-1">
+        <div><strong>Coincidencias:</strong> <span id="det-hits" class="text-green-700">-</span></div>
+        <div><strong>Brechas:</strong> <span id="det-misses" class="text-gray-500">-</span></div>
       </div>
+      <div class="text-xs"><div class="font-semibold text-charcoal mb-1">Evidencia textual:</div><ul id="det-evidence" class="space-y-1 bg-alabaster p-3 rounded-lg border border-borderlight text-gray-700"></ul></div>
+      <div class="text-xs"><div class="font-semibold text-charcoal mb-1">Preguntas sugeridas (Claudia):</div><ul id="det-questions" class="list-disc pl-5 space-y-1 text-gray-700"></ul></div>
+      <div class="text-xs"><div class="font-semibold text-charcoal mb-1">Nota humana:</div><textarea id="det-note" rows="2" class="w-full border border-borderlight rounded-md p-2 text-xs"></textarea><div class="flex justify-end mt-2"><button onclick="saveHumanNote()" class="px-3 py-1.5 bg-mineral text-white rounded-md text-xs font-medium">Guardar nota</button></div></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CORREO -->
+  <div id="emailModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl space-y-3">
+      <div class="flex justify-between items-center border-b border-borderlight pb-2"><h3 class="text-sm font-semibold text-charcoal">Borrador de correo</h3><button onclick="document.getElementById('emailModal').classList.add('hidden')" class="text-gray-400 hover:text-charcoal text-lg">&times;</button></div>
+      <div class="flex gap-2 text-xs">
+        <button onclick="buildEmail('invite')" class="px-3 py-1 bg-mineral text-white rounded-md">Invitación a entrevista</button>
+        <button onclick="buildEmail('reject')" class="px-3 py-1 bg-alabaster border border-borderlight text-gray-700 rounded-md">Cierre respetuoso</button>
+      </div>
+      <textarea id="emailBody" rows="8" class="w-full border border-borderlight rounded-md p-3 text-xs text-gray-700"></textarea>
+      <div class="flex justify-end"><button onclick="navigator.clipboard.writeText(document.getElementById('emailBody').value)" class="px-3 py-1.5 bg-copper text-white text-xs rounded-md font-medium">Copiar texto</button></div>
     </div>
   </div>
 
   <script>
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
+    if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
     const defaultContests = [
-      { title: 'Generalista de Recursos Humanos', loc: 'Santiago', grade: 'G13', status: 'En evaluación', kw: 'recursos humanos, reclutamiento, personas, laboral' },
-      { title: 'Ingeniero Senior de Operaciones', loc: 'Operación Norte', grade: 'G14', status: 'Por iniciar', kw: 'operaciones, minería, gestión, hse, planificación' },
-      { title: 'Superintendente de Mantenimiento', loc: 'Operación Sur', grade: 'G15', status: 'Por iniciar', kw: 'mantenimiento, planta, liderazgo, confiabilidad, hse' }
+      {
+        title: 'Generalista de Recursos Humanos', loc: 'Santiago · Híbrido', grade: 'G13', status: 'Plantilla lista',
+        desc: 'Apoyo en reclutamiento, relaciones laborales y gestión de personas.',
+        must: ['recursos humanos', 'gestión'],
+        nice: ['reclutamiento', 'liderazgo', 'excel', 'sap', 'laboral']
+      },
+      {
+        title: 'Ingeniero Senior de Operaciones', loc: 'Operación Norte · Turno', grade: 'G14', status: 'Activo',
+        desc: 'Continuidad operacional, seguridad HSE y liderazgo de equipos en terreno.',
+        must: ['gestión', 'liderazgo'],
+        nice: ['operaciones', 'minería', 'hse', 'ingeniero', 'mantenimiento', 'planificación', 'excel', 'sap']
+      },
+      {
+        title: 'Superintendente de Mantenimiento', loc: 'Operación Sur · Turno', grade: 'G15', status: 'Plantilla lista',
+        desc: 'Estrategia de confiabilidad, presupuesto de mantenimiento y gestión de contratos.',
+        must: ['mantenimiento', 'liderazgo', 'hse'],
+        nice: ['confiabilidad', 'planta', 'sap', 'presupuesto', 'minería']
+      }
     ];
+
+    const compBenchmarks = {
+      mineria: {
+        G13: { p25: 3800, p50: 4500, p75: 5200, bonus: '2–3 sueldos', benefits: 'Seguro complementario, colación, bono turno' },
+        G14: { p25: 5400, p50: 6500, p75: 7600, bonus: '3–4 sueldos', benefits: 'Seguro familiar, escolaridad, bono producción' },
+        G15: { p25: 7800, p50: 9300, p75: 10800, bonus: '4–6 sueldos', benefits: 'Seguro ejecutivo, bono metas, asignación vehículo' }
+      },
+      energia: {
+        G13: { p25: 3400, p50: 4000, p75: 4700, bonus: '1.5–2.5 sueldos', benefits: 'Seguro complementario, modalidad híbrida' },
+        G14: { p25: 4900, p50: 5900, p75: 6900, bonus: '2–3.5 sueldos', benefits: 'Seguro familiar, bono desempeño' },
+        G15: { p25: 7100, p50: 8400, p75: 9800, bonus: '3–5 sueldos', benefits: 'Seguro ejecutivo, bono anual' }
+      },
+      industrial: {
+        G13: { p25: 2900, p50: 3500, p75: 4200, bonus: '1–2 sueldos', benefits: 'Colación, seguro salud base' },
+        G14: { p25: 4300, p50: 5100, p75: 6000, bonus: '1.5–3 sueldos', benefits: 'Seguro complementario, bono cumplimiento' },
+        G15: { p25: 6200, p50: 7400, p75: 8700, bonus: '2.5–4 sueldos', benefits: 'Seguro familiar, asignación movilidad' }
+      }
+    };
 
     const specialists = [
-      { name: 'Alfonsa', role: 'Talent Acquisition Intelligence', stage: 'Barrido inicial (100 → 40)', desc: 'Parseo semántico, encaje con el cargo y ranking inicial de elegibles.' },
-      { name: 'Adrián', role: 'Credential & Background Intelligence', stage: 'Acreditación (40 → 15)', desc: 'Auditoría de títulos, certificaciones y alertas explícitas de "Por verificar".' },
-      { name: 'Claudia', role: 'Interview & Competency Intelligence', stage: 'Competencias (15 → 8)', desc: 'Entrevistas estructuradas, liderazgo e inglés CEFR.' },
-      { name: 'Ricardo', role: 'Technical Assessment Intelligence', stage: 'Evaluación técnica (8 → 5)', desc: 'Experiencia sectorial, escala operacional y seguridad HSE.' },
-      { name: 'Francisca', role: 'Executive Talent Intelligence', stage: 'Terna final (5 → 3)', desc: 'Consolidación ejecutiva, matriz comparativa y dossier listo para decisión.' }
+      { name: 'Alfonsa', role: 'Talent Acquisition Intelligence', stage: 'Barrido inicial (100 → 40)', desc: 'Parseo semántico, DEBEN tener vs. Ojalá tengan y ranking.' },
+      { name: 'Adrián', role: 'Credential & Background Intelligence', stage: 'Acreditación (40 → 15)', desc: 'Auditoría de títulos y alertas de "Por verificar".' },
+      { name: 'Claudia', role: 'Interview & Competency Intelligence', stage: 'Competencias (15 → 8)', desc: 'Preguntas focalizadas en brechas e inglés CEFR.' },
+      { name: 'Ricardo', role: 'Technical Assessment Intelligence', stage: 'Evaluación técnica (8 → 5)', desc: 'Experiencia sectorial y seguridad HSE.' },
+      { name: 'Francisca', role: 'Executive Talent Intelligence', stage: 'Terna final (5 → 3)', desc: 'Matriz comparativa y dossier listo para decisión.' }
     ];
 
-    let contests = JSON.parse(localStorage.getItem('p360_contests')) || defaultContests;
-    let candidates = [];
+    let contests = JSON.parse(localStorage.getItem('p360_contests_v4')) || defaultContests;
+    let activeContestIdx = 1;
+    let editingIdx = null;
+    let tempMust = [], tempNice = [];
+    let candidates = [], evaluatedList = [];
+    let currentDetailIdx = null, currentEmailIdx = null;
 
     const v = document.getElementById('victoriaVideo');
-    v.addEventListener('error', () => { document.getElementById('videoFallback').classList.remove('hidden'); });
-
-    function loadLocalVictoria(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      v.src = URL.createObjectURL(file);
-      document.getElementById('videoFallback').classList.add('hidden');
-      v.play();
-    }
+    v.addEventListener('error', () => document.getElementById('videoFallback').classList.remove('hidden'));
+    function loadLocalVictoria(e) { const f = e.target.files[0]; if (!f) return; v.src = URL.createObjectURL(f); document.getElementById('videoFallback').classList.add('hidden'); v.play(); }
 
     function showTab(id) {
       document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
       document.getElementById('tab-' + id).classList.remove('hidden');
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
       document.querySelector(`[data-tab="${id}"]`).classList.add('active');
-      const titles = { inicio:'Inicio', reclutamiento:'Reclutamiento', compensaciones:'Compensaciones', ofertas:'Ofertas', equipo:'Equipo digital', metodologia:'Metodología', integraciones:'Integraciones' };
+      const titles = { inicio:'Presentación', concursos:'Concursos', reclutamiento:'Reclutamiento', compensaciones:'Compensaciones', equipo:'Equipo digital', metodologia:'Metodología' };
       document.getElementById('page-title').textContent = titles[id];
     }
 
+    function applyActiveContest(idx) {
+      activeContestIdx = idx;
+      const c = contests[idx] || contests[0];
+      document.getElementById('active-contest-label').textContent = `${c.title} (${c.grade})`;
+      document.getElementById('rec-contest-name').textContent = c.title;
+      document.getElementById('rec-contest-meta').textContent = `${c.loc} · ${c.grade}`;
+      document.getElementById('mustHaveInput').value = c.must.join(', ');
+      document.getElementById('keywordsInput').value = c.nice.join(', ');
+      document.getElementById('comp-grade').value = c.grade;
+      renderComp();
+      if (candidates.length) runScreening();
+    }
+
     function renderContests() {
-      document.getElementById('kpi-concursos').textContent = contests.length;
-      document.getElementById('inicio-concursos-list').innerHTML = contests.map(c => `
-        <div class="py-3 flex items-center justify-between">
+      document.getElementById('inicio-concursos-list').innerHTML = contests.map((c, i) => `
+        <div class="py-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="text-sm font-medium text-charcoal">${c.title}</div>
-            <div class="text-xs text-gray-500">${c.loc} · ${c.grade}</div>
+            <div class="text-xs text-gray-500">${c.loc} · ${c.grade} · <span class="text-copper">${c.must.length} excluyentes</span> · <span class="text-mineral">${c.nice.length} deseables</span></div>
           </div>
-          <div class="flex items-center gap-3">
-            <span class="text-[11px] px-2 py-0.5 rounded bg-alabaster border border-borderlight text-gray-600">${c.status}</span>
-            <button onclick="showTab('reclutamiento')" class="text-xs font-medium text-mineral hover:underline">Abrir →</button>
+          <div class="flex gap-2">
+            <button onclick="openContestEditor(${i})" class="text-xs px-2.5 py-1 border border-borderlight rounded hover:bg-alabaster">Editar</button>
+            <button onclick="applyActiveContest(${i}); showTab('reclutamiento');" class="text-xs px-2.5 py-1 bg-mineral text-white rounded hover:opacity-90">Usar →</button>
           </div>
         </div>
       `).join('');
+
+      document.getElementById('concursos-grid').innerHTML = contests.map((c, i) => `
+        <div class="bg-white rounded-xl border ${i===activeContestIdx?'border-mineral ring-1 ring-mineral':'border-borderlight'} p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-semibold text-charcoal">${c.title}</h3>
+                <div class="text-[11px] text-gray-500">${c.loc} · <strong>${c.grade}</strong></div>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-alabaster border border-borderlight text-gray-600">${i===activeContestIdx?'Activo':c.status}</span>
+            </div>
+            <p class="text-xs text-gray-600">${c.desc || ''}</p>
+            <div>
+              <div class="text-[10px] uppercase font-semibold text-copper mb-1">DEBEN tener:</div>
+              <div class="flex flex-wrap gap-1">${c.must.map(m => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-50 text-copper border border-copper/20">${m}</span>`).join('') || '<span class="text-[10px] text-gray-400">Ninguno</span>'}</div>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase font-semibold text-mineral mb-1">Ojalá tengan:</div>
+              <div class="flex flex-wrap gap-1">${c.nice.map(n => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-alabaster text-mineral border border-borderlight">${n}</span>`).join('') || '<span class="text-[10px] text-gray-400">Ninguno</span>'}</div>
+            </div>
+          </div>
+          <div class="flex gap-2 pt-3 border-t border-borderlight">
+            <button onclick="openContestEditor(${i})" class="flex-1 py-1.5 border border-borderlight rounded-md text-xs hover:bg-alabaster">Editar / ± Requisitos</button>
+            <button onclick="applyActiveContest(${i}); showTab('reclutamiento');" class="flex-1 py-1.5 bg-mineral text-white rounded-md text-xs font-medium hover:opacity-90">Ir a CVs →</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openContestEditor(idx) {
+      editingIdx = idx;
+      const isNew = idx === null;
+      const c = isNew ? { title: '', loc: 'Santiago · Híbrido', grade: 'G14', desc: '', must: ['gestión'], nice: ['excel', 'liderazgo'] } : contests[idx];
+      document.getElementById('cm-heading').textContent = isNew ? 'Crear nuevo concurso' : `Editar concurso: ${c.title}`;
+      document.getElementById('cm-title').value = c.title;
+      document.getElementById('cm-loc').value = c.loc;
+      document.getElementById('cm-grade').value = c.grade;
+      document.getElementById('cm-desc').value = c.desc || '';
+      tempMust = [...c.must];
+      tempNice = [...c.nice];
+      renderEditorChips();
+      document.getElementById('contestModal').classList.remove('hidden');
+    }
+
+    function renderEditorChips() {
+      document.getElementById('cm-must-chips').innerHTML = tempMust.map((m, i) => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-copper/40 text-copper text-xs">
+          ${m} <button type="button" onclick="tempMust.splice(${i},1);renderEditorChips()" class="font-bold hover:text-charcoal">&times;</button>
+        </span>
+      `).join('') || '<span class="text-[11px] text-gray-400">Sin excluyentes aún.</span>';
+
+      document.getElementById('cm-nice-chips').innerHTML = tempNice.map((n, i) => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-mineral/30 text-mineral text-xs">
+          ${n} <button type="button" onclick="tempNice.splice(${i},1);renderEditorChips()" class="font-bold hover:text-charcoal">&times;</button>
+        </span>
+      `).join('') || '<span class="text-[11px] text-gray-400">Sin deseables aún.</span>';
+    }
+
+    function addChip(type) {
+      const inp = document.getElementById(type === 'must' ? 'cm-must-add' : 'cm-nice-add');
+      const val = inp.value.trim();
+      if (!val) return;
+      if (type === 'must') { if (!tempMust.includes(val)) tempMust.push(val); }
+      else { if (!tempNice.includes(val)) tempNice.push(val); }
+      inp.value = '';
+      renderEditorChips();
+    }
+
+    function saveContestEditor() {
+      const title = document.getElementById('cm-title').value.trim();
+      if (!title) return;
+      const obj = {
+        title,
+        loc: document.getElementById('cm-loc').value.trim() || 'Remoto',
+        grade: document.getElementById('cm-grade').value,
+        desc: document.getElementById('cm-desc').value.trim(),
+        status: 'Personalizado',
+        must: [...tempMust],
+        nice: [...tempNice]
+      };
+      if (editingIdx === null) { contests.unshift(obj); activeContestIdx = 0; }
+      else { contests[editingIdx] = obj; activeContestIdx = editingIdx; }
+      localStorage.setItem('p360_contests_v4', JSON.stringify(contests));
+      renderContests();
+      applyActiveContest(activeContestIdx);
+      document.getElementById('contestModal').classList.add('hidden');
+    }
+
+    function renderComp() {
+      const ind = document.getElementById('comp-industry').value;
+      const gr = document.getElementById('comp-grade').value;
+      const b = compBenchmarks[ind][gr];
+      document.getElementById('comp-p25').textContent = '$' + b.p25.toLocaleString();
+      document.getElementById('comp-p50').textContent = '$' + b.p50.toLocaleString();
+      document.getElementById('comp-p75').textContent = '$' + b.p75.toLocaleString();
+      document.getElementById('comp-bonus').textContent = b.bonus;
+      document.getElementById('comp-benefits').textContent = b.benefits;
+
+      const base = Number(document.getElementById('offer-base').value) || b.p50;
+      const ratio = ((base / b.p50) * 100).toFixed(1);
+      document.getElementById('offer-ratio').textContent = ratio + '%';
+
+      const st = document.getElementById('offer-status');
+      if (base < b.p25) { st.textContent = 'Bajo mercado (< P25)'; st.className = 'text-xs font-medium px-3 py-1 rounded-full bg-amber-100 text-amber-800'; }
+      else if (base > b.p75) { st.textContent = 'Sobre banda (> P75)'; st.className = 'text-xs font-medium px-3 py-1 rounded-full bg-amber-100 text-amber-800'; }
+      else { st.textContent = 'Competitivo (P25–P75)'; st.className = 'text-xs font-medium px-3 py-1 rounded-full bg-green-100 text-green-800'; }
+
+      const pct = Math.max(2, Math.min(96, 20 + ((base - b.p25) / (b.p75 - b.p25)) * 60));
+      document.getElementById('offer-marker').style.left = pct + '%';
     }
 
     function renderTeam() {
@@ -498,10 +695,7 @@
         <div class="bg-white rounded-xl border border-borderlight p-5 shadow-sm">
           <div class="flex items-center gap-3 mb-3">
             <div class="w-10 h-10 rounded-full bg-mineral text-white font-semibold flex items-center justify-center text-sm">${s.name[0]}</div>
-            <div>
-              <div class="text-sm font-semibold text-charcoal">${s.name}</div>
-              <div class="text-[11px] text-copper font-medium">${s.stage}</div>
-            </div>
+            <div><div class="text-sm font-semibold text-charcoal">${s.name}</div><div class="text-[11px] text-copper font-medium">${s.stage}</div></div>
           </div>
           <div class="text-xs font-medium text-gray-700 mb-1">${s.role}</div>
           <p class="text-xs text-gray-500 leading-relaxed">${s.desc}</p>
@@ -509,39 +703,19 @@
       `).join('');
     }
 
-    function openCreateModal() { document.getElementById('createModal').classList.remove('hidden'); }
-    function closeCreateModal() { document.getElementById('createModal').classList.add('hidden'); }
+    function normalizeText(str) { return (str || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 
-    function generateDraft() {
-      const t = document.getElementById('new-title').value.trim() || 'Gerente de Operaciones';
-      const g = document.getElementById('new-grade').value;
-      const box = document.getElementById('draft-preview');
-      box.classList.remove('hidden');
-      box.innerHTML = `
-        <div class="font-semibold text-charcoal">Borrador sugerido para ${t} (${g}):</div>
-        <div>• <strong>Experiencia:</strong> 6–10 años en el área, liderazgo de equipos.</div>
-        <div>• <strong>Inglés CEFR sugerido:</strong> ${g === 'G15' ? 'B2 / C1' : 'B1 / B2'}.</div>
-        <div>• <strong>Ponderación base:</strong> 40% Técnica · 30% Liderazgo · 20% HSE · 10% Inglés.</div>
-      `;
-    }
-
-    function saveContest() {
-      const title = document.getElementById('new-title').value.trim();
-      if (!title) return;
-      contests.unshift({
-        title,
-        loc: document.getElementById('new-loc').value.trim() || 'Santiago',
-        grade: document.getElementById('new-grade').value,
-        status: 'Por iniciar',
-        kw: 'operaciones, gestión, liderazgo, minería'
-      });
-      localStorage.setItem('p360_contests', JSON.stringify(contests));
-      renderContests();
-      closeCreateModal();
-    }
-
-    function normalizeText(str) {
-      return (str || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    function syncWeights() {
+      const wm = Number(document.getElementById('w-must').value);
+      const wn = Number(document.getElementById('w-nice').value);
+      const wt = Number(document.getElementById('w-title').value);
+      const we = Number(document.getElementById('w-eng').value);
+      const sum = wm + wn + wt + we || 1;
+      document.getElementById('w-must-val').textContent = Math.round((wm/sum)*100) + '%';
+      document.getElementById('w-nice-val').textContent = Math.round((wn/sum)*100) + '%';
+      document.getElementById('w-title-val').textContent = Math.round((wt/sum)*100) + '%';
+      document.getElementById('w-eng-val').textContent = Math.round((we/sum)*100) + '%';
+      if (candidates.length) runScreening();
     }
 
     async function handleFiles(e) {
@@ -549,9 +723,8 @@
       candidates = [];
       for (const file of files) {
         let text = '';
-        if (file.name.toLowerCase().endsWith('.txt')) {
-          text = await file.text();
-        } else if (file.name.toLowerCase().endsWith('.pdf') && window.pdfjsLib) {
+        if (file.name.toLowerCase().endsWith('.txt')) text = await file.text();
+        else if (file.name.toLowerCase().endsWith('.pdf') && window.pdfjsLib) {
           const buf = await file.arrayBuffer();
           const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
           for (let i = 1; i <= Math.min(pdf.numPages, 5); i++) {
@@ -564,11 +737,7 @@
           const res = await mammoth.extractRawText({ arrayBuffer: buf });
           text = res.value;
         }
-        candidates.push({
-          name: file.name.replace(/\.[^/.]+$/, ''),
-          source: file.name,
-          text: text.trim()
-        });
+        candidates.push({ id: crypto.randomUUID(), name: file.name.replace(/\.[^/.]+$/, ''), source: file.name, text: text.trim(), decision: 'Sin decidir', note: '' });
       }
       runScreening();
     }
@@ -578,127 +747,162 @@
       candidates = Array.from({ length: 100 }, (_, i) => {
         const hasDegree = i % 3 !== 0;
         const eng = i % 5 === 0 ? 'C1' : (i % 3 === 0 ? 'B2' : 'No especificado');
-        const kw = i < 40 ? 'operaciones minería gestión hse liderazgo ingeniero mantenimiento planificación sap' : 'ventas administración soporte';
-        return {
-          name: `${names[i % names.length]} #${i + 1}`,
-          source: `CV_${i + 1}.pdf`,
-          text: `${kw} ${hasDegree ? 'Ingeniero Civil Universidad de Chile' : ''} inglés ${eng}`
-        };
+        const yrs = 2 + (i % 13);
+        const kw = i < 40 ? 'gestión liderazgo operaciones minería hse ingeniero planificación sap recursos humanos' : 'ventas soporte';
+        return { id: `demo-${i}`, name: `${names[i%names.length]} #${i+1}`, source: `CV_${i+1}.pdf`, text: `${names[i%names.length]}. ${yrs} años de experiencia en ${kw}. ${hasDegree ? 'Ingeniero Civil' : ''} Inglés ${eng}. postulante${i+1}@correo.cl`, decision: 'Sin decidir', note: '' };
       });
       runScreening();
     }
 
+    function extractEvidence(text, kwList) {
+      const sentences = (text || '').split(/(?<=[.\n;])\s+/);
+      const out = [];
+      kwList.forEach(k => {
+        const found = sentences.find(s => normalizeText(s).includes(normalizeText(k)));
+        if (found) out.push(`<strong>${k}:</strong> "${found.trim().slice(0, 140)}..."`);
+      });
+      return out;
+    }
+
     function runScreening() {
       if (!candidates.length) return;
-      const rawKw = document.getElementById('keywordsInput').value;
-      const keywords = rawKw.split(',').map(k => k.trim()).filter(Boolean);
+      const mustKw = document.getElementById('mustHaveInput').value.split(',').map(k => k.trim()).filter(Boolean);
+      const niceKw = document.getElementById('keywordsInput').value.split(',').map(k => k.trim()).filter(Boolean);
       const cutoff = Number(document.getElementById('cutoffInput').value) || 50;
-      document.getElementById('stat-kw-count').textContent = keywords.length;
+      const wm = Number(document.getElementById('w-must').value);
+      const wn = Number(document.getElementById('w-nice').value);
+      const wt = Number(document.getElementById('w-title').value);
+      const we = Number(document.getElementById('w-eng').value);
+      const sumW = wm + wn + wt + we || 1;
+      let elegibles = 0, verify = 0, failMust = 0;
 
-      let elegibles = 0, verify = 0;
-
-      const evaluated = candidates.map(c => {
+      evaluatedList = candidates.map(c => {
         const lowNorm = normalizeText(c.text);
-        const hits = [];
-        const misses = [];
-        keywords.forEach(k => {
-          if (lowNorm.includes(normalizeText(k))) hits.push(k);
-          else misses.push(k);
-        });
-
-        const score = keywords.length ? Math.round((hits.length / keywords.length) * 100) : 0;
+        const mustHits = mustKw.filter(k => lowNorm.includes(normalizeText(k)));
+        const mustMiss = mustKw.filter(k => !lowNorm.includes(normalizeText(k)));
+        const niceHits = niceKw.filter(k => lowNorm.includes(normalizeText(k)));
+        const niceMiss = niceKw.filter(k => !lowNorm.includes(normalizeText(k)));
+        const mustRatio = mustKw.length ? mustHits.length / mustKw.length : 1;
+        const niceRatio = niceKw.length ? niceHits.length / niceKw.length : 1;
         const hasTitle = /ingenier|licenciad|titulo|universidad|mba|magister|master|tecnico|profesional/.test(lowNorm);
         const titleStatus = hasTitle ? 'Declarado en CV' : 'Por verificar';
+        let cefr = 'Por verificar', engScore = 0;
+        if (/\bc2\b/.test(lowNorm)) { cefr = 'C2'; engScore = 1; }
+        else if (/\bc1\b/.test(lowNorm)) { cefr = 'C1'; engScore = 0.95; }
+        else if (/\bb2\b/.test(lowNorm)) { cefr = 'B2'; engScore = 0.8; }
+        else if (/\bb1\b/.test(lowNorm)) { cefr = 'B1'; engScore = 0.55; }
+        else if (/\ba2\b/.test(lowNorm)) { cefr = 'A2'; engScore = 0.3; }
+        else if (/bilingue|nativo|avanzado/.test(lowNorm) && /ingles|english/.test(lowNorm)) { cefr = 'Avanzado (no CEFR)'; engScore = 0.7; }
 
-        let cefr = 'Por verificar';
-        if (/\bc2\b/.test(lowNorm)) cefr = 'C2';
-        else if (/\bc1\b/.test(lowNorm)) cefr = 'C1';
-        else if (/\bb2\b/.test(lowNorm)) cefr = 'B2';
-        else if (/\bb1\b/.test(lowNorm)) cefr = 'B1';
-        else if (/\ba2\b/.test(lowNorm)) cefr = 'A2';
-        else if (/bilingue|nativo|avanzado/.test(lowNorm) && /ingles|english/.test(lowNorm)) cefr = 'Avanzado (no CEFR)';
-
-        const status = score >= cutoff ? 'Elegible' : 'No priorizado';
-        if (status === 'Elegible') elegibles++;
+        const totalScore = Math.round(((mustRatio*wm)+(niceRatio*wn)+((hasTitle?1:0)*wt)+(engScore*we))/sumW*100);
+        const expMatch = (c.text || '').match(/(\d{1,2})\s*\+?\s*(años|anos|years)/i);
+        const expText = expMatch ? `${expMatch[1]} años` : 'Por verificar';
+        const emailMatch = (c.text || '').match(/[\w.-]+@[\w.-]+\.\w+/);
+        const phoneMatch = (c.text || '').match(/(\+?\d[\d\s\-]{7,15}\d)/);
+        const alerts = [];
+        if ((c.text||'').length < 80) alerts.push('CV muy corto o escaneado');
+        if (!emailMatch && !phoneMatch) alerts.push('Sin contacto detectado');
+        if (mustMiss.length > 0) alerts.push(`Falta excluyente: ${mustMiss.join(', ')}`);
+        let status = 'No priorizado';
+        if (mustMiss.length > 0) { status = 'No cumple excluyente'; failMust++; }
+        else if (totalScore >= cutoff) { status = 'Elegible'; elegibles++; }
         if (titleStatus === 'Por verificar' || cefr === 'Por verificar') verify++;
+        const evidence = extractEvidence(c.text, [...mustHits, ...niceHits]);
+        const questions = [];
+        if (mustMiss.length) questions.push(`¿Puedes dar un ejemplo concreto de experiencia en ${mustMiss[0]}?`);
+        if (cefr === 'Por verificar' || cefr === 'Avanzado (no CEFR)') questions.push('¿Cuál es tu nivel de inglés certificado (CEFR)?');
+        if (niceMiss.length) questions.push(`No se detecta ${niceMiss[0]} en el CV: ¿qué nivel de dominio manejas?`);
+        return { ...c, score: totalScore, mustHits, mustMiss, niceHits, niceMiss, titleStatus, cefr, expText, email: emailMatch?emailMatch[0]:'Por verificar', phone: phoneMatch?phoneMatch[0]:'Por verificar', alerts, status, evidence, questions };
+      }).sort((a,b) => b.score - a.score);
 
-        return { ...c, score, hits, misses, titleStatus, cefr, status };
-      }).sort((a, b) => b.score - a.score);
-
-      window._evaluated = evaluated;
-      document.getElementById('stat-total').textContent = candidates.length;
+      const avg = Math.round(evaluatedList.reduce((acc,r) => acc + r.score, 0) / evaluatedList.length);
+      evaluatedList.forEach(r => r.delta = r.score - avg);
+      document.getElementById('stat-total').textContent = evaluatedList.length;
+      document.getElementById('stat-avg').textContent = `(Prom: ${avg}%)`;
       document.getElementById('stat-elegibles').textContent = elegibles;
       document.getElementById('stat-verify').textContent = verify;
+      document.getElementById('stat-fail-must').textContent = failMust;
 
-      document.getElementById('cv-table-body').innerHTML = evaluated.slice(0, 60).map((r, idx) => `
-        <tr class="hover:bg-alabaster">
-          <td class="px-4 py-2.5 text-gray-400 font-medium">#${idx + 1}</td>
-          <td class="px-4 py-2.5">
-            <div class="font-medium text-charcoal">${r.name}</div>
-            <div class="text-[10px] text-gray-400">${r.source}</div>
-          </td>
-          <td class="px-4 py-2.5 font-semibold text-mineral">${r.score}%</td>
-          <td class="px-4 py-2.5 max-w-[200px] truncate text-gray-600" title="${r.hits.join(', ')}">
-            ${r.hits.length ? r.hits.join(', ') : '<span class="text-gray-400">Sin coincidencias</span>'}
-          </td>
-          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[11px] ${r.titleStatus === 'Por verificar' ? 'bg-amber-100 text-amber-800' : 'bg-green-100 text-green-800'}">${r.titleStatus}</span></td>
-          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded text-[11px] ${r.cefr === 'Por verificar' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800'}">${r.cefr}</span></td>
-          <td class="px-4 py-2.5 font-medium ${r.status === 'Elegible' ? 'text-mineral' : 'text-gray-400'}">${r.status}</td>
-          <td class="px-4 py-2.5 text-right">
-            <button onclick="openDetail(${idx})" class="text-mineral hover:underline font-medium">Ver →</button>
-          </td>
-        </tr>
-      `).join('');
+      const top = evaluatedList[0], last = evaluatedList[evaluatedList.length - 1];
+      let msg = `De los <strong>${evaluatedList.length} CVs revisados</strong>, me inclino por <strong>${top.name}</strong> (<strong>${top.score}%</strong>, ${top.delta>=0?'+':''}${top.delta} pts vs. promedio), debido a que acredita <strong>${[...top.mustHits,...top.niceHits].join(', ')||'el mejor encaje relativo'}</strong>, título <strong>${top.titleStatus}</strong> e inglés <strong>${top.cefr}</strong>.`;
+      if (evaluatedList.length > 1) msg += ` En contraste, <strong>${last.name}</strong> (${last.score}%) no alcanza el perfil buscado porque no evidencia: <em>${[...last.mustMiss,...last.niceMiss].slice(0,4).join(', ')||'las competencias clave'}</em>.`;
+      document.getElementById('exec-text').innerHTML = msg;
+      document.getElementById('exec-missing').innerHTML = `Nota de control: ${top.mustMiss.length||top.niceMiss.length ? `a ${top.name} le falta confirmar <strong>${[...top.mustMiss,...top.niceMiss].slice(0,4).join(', ')}</strong>. ` : ''}Las decisiones finales siempre son humanas.`;
+      document.getElementById('executiveSummary').classList.remove('hidden');
+
+      const top3 = evaluatedList.slice(0, 3);
+      document.getElementById('top3Matrix').innerHTML = `
+        <table class="w-full text-xs border border-borderlight">
+          <thead class="bg-alabaster text-gray-600"><tr><th class="p-2.5 text-left border-b border-r w-36">Dimensión</th>${top3.map((c,i)=>`<th class="p-2.5 text-left border-b border-r font-semibold text-charcoal">#${i+1} ${c.name}</th>`).join('')}</tr></thead>
+          <tbody class="divide-y divide-borderlight">
+            <tr><td class="p-2.5 font-medium bg-alabaster/50 border-r">Puntaje</td>${top3.map(c=>`<td class="p-2.5 border-r font-semibold text-mineral">${c.score}% (${c.delta>=0?'+':''}${c.delta})</td>`).join('')}</tr>
+            <tr><td class="p-2.5 font-medium bg-alabaster/50 border-r">DEBEN tener</td>${top3.map(c=>`<td class="p-2.5 border-r">${c.mustMiss.length===0?'<span class="text-green-700 font-medium">Cumple todos</span>':`<span class="text-amber-700">Falta: ${c.mustMiss.join(', ')}</span>`}</td>`).join('')}</tr>
+            <tr><td class="p-2.5 font-medium bg-alabaster/50 border-r">Título / Inglés</td>${top3.map(c=>`<td class="p-2.5 border-r">${c.titleStatus} · <strong>${c.cefr}</strong></td>`).join('')}</tr>
+            <tr><td class="p-2.5 font-medium bg-alabaster/50 border-r">Coincidencias</td>${top3.map(c=>`<td class="p-2.5 border-r text-gray-600">${[...c.mustHits,...c.niceHits].join(', ')||'-'}</td>`).join('')}</tr>
+          </tbody>
+        </table>`;
+      document.getElementById('top3MatrixBox').classList.remove('hidden');
+      renderTable();
     }
 
+    function renderTable() {
+      const q = normalizeText(document.getElementById('searchTable').value);
+      const st = document.getElementById('filterStatus').value;
+      const blind = document.getElementById('blindToggle').checked;
+      const filtered = evaluatedList.filter(r => (!q || normalizeText(r.name).includes(q) || normalizeText([...r.mustHits,...r.niceHits].join(' ')).includes(q)) && (st==='ALL' || r.status===st || r.decision===st));
+      document.getElementById('cv-table-body').innerHTML = filtered.slice(0, 60).map(r => {
+        const origIdx = evaluatedList.indexOf(r);
+        const badgeCls = r.status==='Elegible'?'text-mineral font-semibold':(r.status==='No cumple excluyente'?'text-amber-700 font-medium':'text-gray-400');
+        return `<tr class="hover:bg-alabaster">
+          <td class="px-3 py-2.5 text-gray-400 font-medium">#${origIdx+1}</td>
+          <td class="px-3 py-2.5"><div class="font-medium text-charcoal">${blind?`Candidato #${origIdx+1}`:r.name}</div><div class="text-[10px] text-gray-400">${blind?'Datos ocultos':r.source}</div></td>
+          <td class="px-3 py-2.5"><div class="font-semibold text-mineral">${r.score}%</div></td>
+          <td class="px-3 py-2.5 text-gray-600">${r.expText}</td>
+          <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] ${r.titleStatus==='Por verificar'?'bg-amber-100 text-amber-800':'bg-green-100 text-green-800'}">${r.titleStatus}</span></td>
+          <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] ${r.cefr==='Por verificar'?'bg-amber-100 text-amber-800':'bg-blue-100 text-blue-800'}">${r.cefr}</span></td>
+          <td class="px-3 py-2.5 ${badgeCls}">${r.status}</td>
+          <td class="px-3 py-2.5 no-print"><select onchange="setDecision(${origIdx},this.value)" class="border border-borderlight rounded px-1.5 py-1 text-[11px] bg-white"><option value="Sin decidir" ${r.decision==='Sin decidir'?'selected':''}>Sin decidir</option><option value="Preseleccionado" ${r.decision==='Preseleccionado'?'selected':''}>Preseleccionado</option><option value="Descartado" ${r.decision==='Descartado'?'selected':''}>Descartado</option></select></td>
+          <td class="px-3 py-2.5 text-right whitespace-nowrap no-print space-x-2"><button onclick="openEmail(${origIdx})" class="text-gray-500 hover:text-charcoal">✉</button><button onclick="openDetail(${origIdx})" class="text-mineral hover:underline font-medium">Ver →</button></td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="9" class="px-4 py-6 text-center text-gray-400">Sin resultados.</td></tr>';
+    }
+
+    function setDecision(idx, val) { evaluatedList[idx].decision = val; const c = candidates.find(x => x.id === evaluatedList[idx].id); if (c) c.decision = val; }
     function openDetail(idx) {
-      const r = (window._evaluated || [])[idx];
-      if (!r) return;
+      currentDetailIdx = idx; const r = evaluatedList[idx]; if (!r) return;
       document.getElementById('det-name').textContent = r.name;
-      document.getElementById('det-source').textContent = r.source;
+      document.getElementById('det-contact').textContent = `${r.source} · Email: ${r.email} · Tel: ${r.phone} · Exp: ${r.expText}`;
       document.getElementById('det-score').textContent = r.score + '%';
+      document.getElementById('det-delta').textContent = `${r.delta>=0?'+':''}${r.delta} pts vs prom`;
+      document.getElementById('det-must-bar').textContent = r.mustMiss.length ? `Falta: ${r.mustMiss.join(', ')}` : 'Cumple todos ✓';
       document.getElementById('det-title').textContent = r.titleStatus;
       document.getElementById('det-cefr').textContent = r.cefr;
-      document.getElementById('det-hits').textContent = r.hits.length ? r.hits.join(', ') : 'Ninguna';
-      document.getElementById('det-misses').textContent = r.misses.length ? r.misses.join(', ') : 'Ninguna';
-      document.getElementById('det-excerpt').textContent = r.text ? r.text.slice(0, 1500) : 'Sin texto legible extraído.';
+      document.getElementById('det-hits').textContent = [...r.mustHits,...r.niceHits].join(', ') || 'Ninguna';
+      document.getElementById('det-misses').textContent = [...r.mustMiss,...r.niceMiss].join(', ') || 'Ninguna';
+      const al = document.getElementById('det-alerts');
+      if (r.alerts.length) { al.classList.remove('hidden'); al.innerHTML = `<strong>Alertas:</strong> ${r.alerts.join(' · ')}`; } else al.classList.add('hidden');
+      document.getElementById('det-evidence').innerHTML = r.evidence.length ? r.evidence.map(e => `<li>${e}</li>`).join('') : '<li class="text-gray-400">Sin fragmentos detectados.</li>';
+      document.getElementById('det-questions').innerHTML = r.questions.length ? r.questions.map(q => `<li>${q}</li>`).join('') : '<li>Explorar logros y expectativas salariales.</li>';
+      document.getElementById('det-note').value = r.note || '';
       document.getElementById('detailModal').classList.remove('hidden');
     }
-
+    function saveHumanNote() { if (currentDetailIdx===null) return; evaluatedList[currentDetailIdx].note = document.getElementById('det-note').value; document.getElementById('detailModal').classList.add('hidden'); }
+    function openEmail(idx) { currentEmailIdx = idx; buildEmail('invite'); document.getElementById('emailModal').classList.remove('hidden'); }
+    function buildEmail(type) {
+      const r = evaluatedList[currentEmailIdx]; if (!r) return;
+      document.getElementById('emailBody').value = type === 'invite'
+        ? `Asunto: Invitación a entrevista · People360\n\nHola ${r.name},\n\nGracias por postular. Nos gustaría invitarte a una entrevista para profundizar en tu experiencia.\n\nSaludos,\nSelección · People360`
+        : `Asunto: Actualización de postulación · People360\n\nHola ${r.name},\n\nAgradecemos tu interés. En esta ocasión avanzaremos con perfiles más alineados a los requisitos excluyentes del cargo.\n\nSaludos,\nSelección · People360`;
+    }
     function exportCSV() {
-      const data = window._evaluated || [];
-      if (!data.length) return;
-      const rows = [['Rank','Candidato','Fuente','Puntaje','Coincidencias','Titulo','Ingles_CEFR','Estado'], ...data.map((r, i) => [i+1, r.name, r.source, r.score+'%', `"${r.hits.join('; ')}"`, r.titleStatus, r.cefr, r.status])];
-      const csv = rows.map(r => r.join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'people360_barrido_inicial.csv';
-      a.click();
+      if (!evaluatedList.length) return;
+      const rows = [['Rank','Candidato','Puntaje','Experiencia','Titulo','Ingles','Estado','Decision','Nota'], ...evaluatedList.map((r,i)=>[i+1,r.name,r.score+'%',r.expText,r.titleStatus,r.cefr,r.status,r.decision,`"${(r.note||'').replace(/"/g,'""')}"`])];
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv;charset=utf-8;'})); a.download = 'people360_reporte.csv'; a.click();
     }
-
-    function calcOffer() {
-      const bands = { G13: 4500, G14: 6500, G15: 9300 };
-      const g = document.getElementById('offer-grade').value;
-      const base = Number(document.getElementById('offer-base').value) || 0;
-      const ratio = ((base / bands[g]) * 100).toFixed(1);
-      document.getElementById('offer-ratio').textContent = ratio + '%';
-      const st = document.getElementById('offer-status');
-      if (ratio >= 85 && ratio <= 115) {
-        st.textContent = 'En banda objetivo';
-        st.className = 'text-xs font-medium px-3 py-1 rounded-full bg-green-100 text-green-800';
-      } else {
-        st.textContent = 'Fuera de banda objetivo';
-        st.className = 'text-xs font-medium px-3 py-1 rounded-full bg-amber-100 text-amber-800';
-      }
-    }
-
-    function resetDemo() {
-      localStorage.removeItem('p360_contests');
-      location.reload();
-    }
+    function resetDemo() { localStorage.removeItem('p360_contests_v4'); location.reload(); }
 
     renderContests();
+    applyActiveContest(activeContestIdx);
     renderTeam();
   </script>
 </body>
