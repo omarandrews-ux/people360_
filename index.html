@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>People360 · Plataforma de Reclutamiento & Compensaciones (v2.2)</title>
+  <title>People360 · Plataforma de Reclutamiento & Compensaciones (v2.3)</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
   <style>
@@ -364,7 +364,7 @@
     <button class="nav-btn" data-tab="equipo">👥 Equipo Digital</button>
 
     <div class="sidebar-foot">
-      <strong>v2.2 · Demo local</strong><br>
+      <strong>v2.3 · Demo local</strong><br>
       Panel industria: <code>Ctrl+Shift+I</code><br>
       Creado en 2026 · CL · CO · US
     </div>
@@ -1036,10 +1036,10 @@
       { role: 'Mantenedor Mecánico / Electromecánico', lundin: 2050000, codelco: 2150000, bhp: 2250000, alert: true, demand: 'Alta rotación hacia servicios y proyectos', gapPct: '+7% a +12%', action: 'certificación técnica escalonada + retención anual' }
     ];
 
-    let roles = JSON.parse(localStorage.getItem('p360_v22_roles') || 'null') || DEFAULT_ROLES;
+    let roles = JSON.parse(localStorage.getItem('p360_v23_roles') || 'null') || DEFAULT_ROLES;
     let activeRoleId = roles[0].id;
     let currentTab = 'metodologia';
-    let candidates = JSON.parse(localStorage.getItem('p360_v22_cands') || '[]');
+    let candidates = JSON.parse(localStorage.getItem('p360_v23_cands') || '[]');
     let activeCandIdx = -1;
     let selectedMust = new Set(ROLE_PRESETS.rrhh.must);
     let selectedDiff = new Set(ROLE_PRESETS.rrhh.diff);
@@ -1145,7 +1145,7 @@
       const newRole = { id: 'role-' + Date.now(), title, company, must: must.length ? must : ['gestión'], diff: diff.length ? diff : ['cercanía con terreno'] };
       roles.push(newRole);
       activeRoleId = newRole.id;
-      localStorage.setItem('p360_v22_roles', JSON.stringify(roles));
+      localStorage.setItem('p360_v23_roles', JSON.stringify(roles));
       closeModal('roleModal');
       renderRoles();
       switchTab('reclutamiento');
@@ -1262,7 +1262,7 @@
     });
 
     function saveAndRender() {
-      localStorage.setItem('p360_v22_cands', JSON.stringify(candidates));
+      localStorage.setItem('p360_v23_cands', JSON.stringify(candidates));
       renderTable();
     }
 
@@ -1306,7 +1306,7 @@
             <td>${formatEngLabel(c)}</td>
             <td>${label}</td>
             <td>
-              <select onchange="candidates[${realIdx}].decision=this.value; localStorage.setItem('p360_v22_cands', JSON.stringify(candidates));">
+              <select onchange="candidates[${realIdx}].decision=this.value; localStorage.setItem('p360_v23_cands', JSON.stringify(candidates));">
                 ${['Sin decidir','Preseleccionado','Entrevista','Descartado'].map(o => `<option ${c.decision===o?'selected':''}>${o}</option>`).join('')}
               </select>
             </td>
@@ -1430,9 +1430,9 @@
       const onlyAlert = document.getElementById('chkOnlyAlert').checked;
 
       const radarItems = [
-        { company: 'Codelco', role: 'Superintendente de Mantenimiento', diff: d.codelco - d.lundin, risk: 'Te pueden levantar el cargo' },
-        { company: 'BHP / AMSA', role: d.role, diff: d.bhp - d.lundin, risk: 'Oferta agresiva en faena' },
-        { company: 'Mercado / EPC', role: 'Perfiles clave en turno', diff: Math.round(d.lundin * 0.12), risk: d.alert ? 'Alerta activa de fuga' : 'Monitoreo base' }
+        { company: 'Codelco', role: 'Superintendente de Mantenimiento', diff: d.codelco - d.lundin, risk: 'Riesgo de captación externa' },
+        { company: 'BHP / AMSA', role: d.role, diff: d.bhp - d.lundin, risk: 'Oferta competitiva en faena' },
+        { company: 'Mercado / EPC', role: 'Perfiles clave en turno', diff: Math.round(d.lundin * 0.12), risk: d.alert ? 'Alerta activa de rotación' : 'Monitoreo base' }
       ];
 
       document.getElementById('radarAlerts').innerHTML = radarItems.map(item => `
@@ -1445,7 +1445,7 @@
 
       document.getElementById('compBars').innerHTML = [
         { name: 'Lundin Mining (Caserones) · Base', val: d.lundin, cls: 'copper' },
-        { name: 'Codelco Ref. · ALERTA levantamiento', val: d.codelco, cls: 'dark' },
+        { name: 'Codelco Ref. · ALERTA de captación', val: d.codelco, cls: 'dark' },
         { name: 'BHP / Antofagasta Minerals · Techo', val: d.bhp, cls: '' }
       ].map(b => {
         const delta = b.val - d.lundin;
@@ -1466,16 +1466,16 @@
 
       document.getElementById('hotAlertBox').innerHTML = d.alert ? `
         <div class="hot-alert">
-          <strong>⚠️ ALERTA · Te pueden levantar este cargo</strong>
+          <strong>⚠️ ALERTA · Riesgo de rotación externa</strong>
           <ul class="alert-list">
-            <li><strong>Quién busca:</strong> ${d.demand}.</li>
-            <li><strong>Brecha salarial:</strong> pagan <strong>${d.gapPct}</strong> sobre el promedio (techo visible en <strong>${fmtMoney(d.bhp)}</strong>).</li>
-            <li><strong>Contrapropuesta / retención:</strong> este cargo se encuentra en <strong>P55–P60</strong> (ligeramente por encima del promedio de mercado, es decir, más competitivo que la mitad de las empresas) + ${d.action}.</li>
+            <li><strong>Demanda activa:</strong> ${d.demand}.</li>
+            <li><strong>Brecha salarial:</strong> referencias de mercado <strong>${d.gapPct}</strong> sobre el promedio (techo visible en <strong>${fmtMoney(d.bhp)}</strong>).</li>
+            <li><strong>Acción de retención:</strong> este cargo se encuentra en <strong>P55–P60</strong> (ligeramente por encima del promedio de mercado, es decir, más competitivo que la mitad de las empresas) + ${d.action}.</li>
           </ul>
         </div>
       ` : `
         <div class="card" style="margin-top:14px; margin-bottom:0; background:#f0fdf4; border-color:#bbf7d0;">
-          <strong style="color:var(--ok);">✅ Sin alerta · Riesgo bajo de fuga</strong>
+          <strong style="color:var(--ok);">✅ Sin alerta · Riesgo de rotación contenido</strong>
           <p style="margin:6px 0 0; font-size:12px; color:var(--muted);">${d.demand}. Referencia: ${d.gapPct}. Este cargo se encuentra en <strong>P55–P60</strong> (ligeramente por encima del promedio de mercado, más competitivo que la mitad de las empresas) + ${d.action}.</p>
         </div>
       `;
@@ -1489,7 +1489,7 @@
             <td>${fmtMoney(r.lundin)}</td>
             <td>${fmtMoney(r.codelco)}</td>
             <td>${fmtMoney(r.bhp)} <span style="font-size:11px; color:#b45309;">(+${fmtMoney(maxDiff)})</span></td>
-            <td>${r.alert ? '<span class="badge badge-warn">⚠️ ALERTA · Te pueden levantar</span>' : '<span class="badge badge-a">Estable</span>'}</td>
+            <td>${r.alert ? '<span class="badge badge-warn">⚠️ ALERTA · Riesgo de rotación</span>' : '<span class="badge badge-a">Estable</span>'}</td>
           </tr>
         `;
       }).join('');
