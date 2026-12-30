@@ -1,106 +1,199 @@
-<!-- MODAL: EDITOR DE CONCURSO CON PERFIL EN VIVO (SILUETA NEUTRA) -->
-<div id="contestModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 no-print">
-  <div class="bg-white rounded-xl max-w-5xl w-full p-6 shadow-xl space-y-4 max-h-[92vh] overflow-y-auto">
-    <div class="flex justify-between items-center border-b border-borderlight pb-3">
-      <div>
-        <h3 id="cm-heading" class="text-base font-semibold text-charcoal">Editar concurso</h3>
-        <p class="text-[11px] text-gray-500">Pincha habilidades sugeridas o escribe las tuyas. El perfil ideal se arma en vivo a la derecha.</p>
-      </div>
-      <button onclick="document.getElementById('contestModal').classList.add('hidden')" class="text-gray-400 hover:text-charcoal text-xl">&times;</button>
-    </div>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>People360 · Inteligencia de Personas | Andes Copper</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            charcoal: '#121619',
+            mineral: '#0F2C4C',
+            copper: '#B86B35',
+            alabaster: '#F7F8FA',
+            borderlight: '#E6E8EC'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #F7F8FA; color: #121619; font-family: 'Inter', sans-serif; }
+    .nav-item.active { background: rgba(255,255,255,0.09); color: #fff; border-left: 3px solid #B86B35; }
+    .nav-item { border-left: 3px solid transparent; }
+    @media print {
+      aside, header, .no-print { display: none !important; }
+      body, main, .overflow-y-auto { height: auto !important; overflow: visible !important; background: #fff !important; }
+      #tab-reclutamiento { display: block !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body class="h-screen flex overflow-hidden">
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <!-- COLUMNA IZQUIERDA: FORMULARIO Y CHIPS CLICABLES -->
-      <div class="lg:col-span-7 space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          <div class="md:col-span-2">
-            <label class="text-gray-600 font-medium">Nombre del cargo</label>
-            <input id="cm-title" type="text" oninput="renderProfilePreview()" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2" />
-          </div>
+  <!-- SIDEBAR -->
+  <aside class="w-64 bg-charcoal text-gray-300 flex flex-col justify-between shrink-0 border-r border-black/20 no-print">
+    <div>
+      <div class="px-6 py-5 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-copper flex items-center justify-center text-white font-bold text-sm tracking-tight">P·</div>
           <div>
-            <label class="text-gray-600 font-medium">Grado</label>
-            <select id="cm-grade" onchange="renderProfilePreview()" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2">
-              <option>G13</option><option>G14</option><option>G15</option>
-            </select>
+            <div class="text-white font-semibold tracking-tight leading-none text-base">people360</div>
+            <div class="text-[10px] tracking-[0.18em] text-gray-400 uppercase mt-1">Inteligencia de Personas</div>
           </div>
+        </div>
+        <div class="mt-4 px-3 py-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded bg-mineral text-white text-xs font-semibold flex items-center justify-center">AC</div>
           <div>
-            <label class="text-gray-600 font-medium">Ubicación / Modalidad</label>
-            <input id="cm-loc" type="text" oninput="renderProfilePreview()" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2" />
+            <div class="text-xs font-medium text-white leading-tight">Andes Copper</div>
+            <div class="text-[10px] text-gray-400">Empresa ficticia · Demo</div>
           </div>
-          <div class="md:col-span-2">
-            <label class="text-gray-600 font-medium">Detalle / Contexto del cargo</label>
-            <input id="cm-desc" type="text" oninput="renderProfilePreview()" class="w-full mt-1 border border-borderlight rounded-md px-3 py-2" placeholder="Ej. Reporta a Gerencia de Personas..." />
+        </div>
+      </div>
+
+      <nav class="mt-4 px-3 space-y-6 text-sm">
+        <div>
+          <div class="px-3 mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-500">Flujo Principal</div>
+          <div class="space-y-1">
+            <button onclick="showTab('inicio')" data-tab="inicio" class="nav-item active w-full flex items-center gap-3 px-3 py-2 rounded-r-md hover:bg-white/5 transition text-left">
+              <span>⌂</span><span>1. Presentación</span>
+            </button>
+            <button onclick="showTab('concursos')" data-tab="concursos" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-r-md hover:bg-white/5 transition text-left">
+              <span>▤</span><span>2. Concursos</span>
+            </button>
+            <button onclick="showTab('reclutamiento')" data-tab="reclutamiento" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-r-md hover:bg-white/5 transition text-left">
+              <span>◎</span><span>3. Reclutamiento</span>
+            </button>
+            <button onclick="showTab('compensaciones')" data-tab="compensaciones" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-r-md hover:bg-white/5 transition text-left">
+              <span>$</span><span>4. Compensaciones</span>
+            </button>
           </div>
         </div>
 
-        <!-- HABILIDADES RÁPIDAS PARA PINCHAR -->
-        <div class="p-3.5 rounded-lg bg-alabaster border border-borderlight space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div class="text-[11px] font-semibold text-charcoal">Pincha para agregar rápidamente:</div>
-            <div class="flex items-center gap-1.5 text-[10px]">
-              <span class="text-gray-500">Sumar a:</span>
-              <button type="button" id="target-must" onclick="setQuickTarget('must')" class="px-2 py-0.5 rounded bg-copper text-white font-medium">DEBEN tener</button>
-              <button type="button" id="target-nice" onclick="setQuickTarget('nice')" class="px-2 py-0.5 rounded bg-white border border-borderlight text-mineral font-medium">Ojalá tengan</button>
+        <div>
+          <div class="px-3 mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-500">Plataforma</div>
+          <div class="space-y-1">
+            <button onclick="showTab('equipo')" data-tab="equipo" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-r-md hover:bg-white/5 transition text-left">
+              <span>♙</span><span>Equipo digital</span>
+            </button>
+            <button onclick="showTab('metodologia')" data-tab="metodologia" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-r-md hover:bg-white/5 transition text-left">
+              <span>▥</span><span>Metodología</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-white/10 text-[11px] text-gray-400 space-y-2">
+      <div class="flex items-center justify-between">
+        <span>Entorno demostrativo</span>
+        <span class="text-copper font-medium">v0.5</span>
+      </div>
+      <button onclick="resetDemo()" class="w-full py-1.5 rounded border border-white/15 hover:bg-white/10 text-gray-200 transition text-xs">
+        Reiniciar demo
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="flex-1 flex flex-col overflow-hidden">
+    <header class="h-14 bg-white border-b border-borderlight px-6 flex items-center justify-between shrink-0 no-print">
+      <div class="flex items-center gap-3">
+        <span id="page-title" class="text-sm font-semibold text-charcoal">Presentación</span>
+        <span class="text-gray-300">|</span>
+        <span class="text-xs text-gray-500">Concurso activo: <strong id="active-contest-label" class="text-mineral">Ingeniero Senior de Operaciones</strong></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openContestEditor(null)" class="px-3.5 py-1.5 bg-mineral hover:bg-opacity-90 text-white text-xs font-medium rounded-md transition flex items-center gap-1.5">
+          <span>+</span><span>Nuevo concurso</span>
+        </button>
+        <div class="w-7 h-7 rounded-full bg-gray-200 text-charcoal text-xs font-semibold flex items-center justify-center">F</div>
+      </div>
+    </header>
+
+    <div class="flex-1 overflow-y-auto p-6">
+
+      <!-- TAB 1: INICIO / PRESENTACIÓN -->
+      <section id="tab-inicio" class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-4 bg-white rounded-xl border border-borderlight overflow-hidden shadow-sm">
+            <div class="relative bg-charcoal aspect-[9/14] sm:aspect-[4/5] lg:aspect-[9/14] flex items-center justify-center">
+              <video id="victoriaVideo" class="w-full h-full object-cover" src="Victoria_People360.mp4" playsinline controls muted autoplay loop></video>
+              <div id="videoFallback" class="hidden absolute inset-0 bg-charcoal/95 text-white p-6 flex flex-col items-center justify-center text-center">
+                <div class="w-12 h-12 rounded-full bg-copper/20 border border-copper flex items-center justify-center mb-3 text-copper font-semibold">V</div>
+                <p class="text-sm font-medium">Video de presentación</p>
+                <p class="text-xs text-gray-400 mt-1 mb-4">Reemplaza <code class="text-copper">Victoria_People360.mp4</code> en GitHub o carga un video local aquí.</p>
+                <label class="cursor-pointer px-3 py-1.5 bg-copper text-white text-xs rounded-md hover:opacity-90 transition">
+                  Cargar video (.mp4)
+                  <input type="file" accept="video/mp4,video/webm" class="hidden" onchange="loadLocalVictoria(event)">
+                </label>
+              </div>
+            </div>
+            <div class="p-4 border-t border-borderlight flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-semibold text-charcoal">Presentación People360</h2>
+                <p class="text-xs text-copper font-medium">Reemplazable en cualquier momento</p>
+              </div>
+              <label class="cursor-pointer text-[11px] text-mineral hover:underline">
+                Cambiar video
+                <input type="file" accept="video/mp4,video/webm" class="hidden" onchange="loadLocalVictoria(event)">
+              </label>
             </div>
           </div>
-          <div id="cm-quick-pool" class="flex flex-wrap gap-1.5"></div>
-        </div>
 
-        <!-- DEBEN tener -->
-        <div class="space-y-2 p-3.5 rounded-lg bg-amber-50/60 border border-copper/30">
-          <div class="text-xs font-semibold text-copper">DEBEN tener (Excluyentes / Must-Have)</div>
-          <div id="cm-must-chips" class="flex flex-wrap gap-1.5"></div>
-          <div class="flex gap-2">
-            <input id="cm-must-add" type="text" placeholder="Ej. licencia, hse, ingles c1..." class="flex-1 border border-borderlight bg-white rounded-md px-3 py-1.5 text-xs" onkeydown="if(event.key==='Enter'){event.preventDefault();addChip('must');}" />
-            <button type="button" onclick="addChip('must')" class="px-3 py-1.5 bg-copper text-white text-xs font-medium rounded-md">+ Sumar</button>
+          <div class="lg:col-span-8 space-y-6">
+            <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm">
+              <div class="text-[11px] font-semibold uppercase tracking-widest text-copper">Flujo ejecutivo de punta a punta</div>
+              <h1 class="text-2xl font-semibold text-charcoal mt-1 tracking-tight">Define el cargo, cruza CVs y valida bandas salariales.</h1>
+              <p class="text-sm text-gray-600 mt-1">Una capa de inteligencia orquestada sobre tu área de RR.HH. — las decisiones siempre son humanas.</p>
+              <div class="flex flex-wrap gap-3 mt-5">
+                <button onclick="showTab('concursos')" class="px-4 py-2 bg-mineral text-white text-xs font-medium rounded-md hover:opacity-90 transition">2. Elegir o crear concurso →</button>
+                <button onclick="showTab('reclutamiento')" class="px-4 py-2 bg-copper text-white text-xs font-medium rounded-md hover:opacity-90 transition">3. Ir a cruce de CVs</button>
+                <button onclick="showTab('compensaciones')" class="px-4 py-2 bg-alabaster border border-borderlight text-charcoal text-xs font-medium rounded-md hover:bg-gray-100 transition">4. Ver sueldos de industria</button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-semibold text-charcoal">Concursos precreados listos para editar</h3>
+                <button onclick="showTab('concursos')" class="text-xs font-medium text-mineral hover:underline">Administrar todos →</button>
+              </div>
+              <div id="inicio-concursos-list" class="divide-y divide-borderlight"></div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <!-- Ojalá tengan -->
-        <div class="space-y-2 p-3.5 rounded-lg bg-alabaster border border-borderlight">
-          <div class="text-xs font-semibold text-mineral">Ojalá tengan (Deseables)</div>
-          <div id="cm-nice-chips" class="flex flex-wrap gap-1.5"></div>
-          <div class="flex gap-2">
-            <input id="cm-nice-add" type="text" placeholder="Ej. sap, power bi, excel..." class="flex-1 border border-borderlight bg-white rounded-md px-3 py-1.5 text-xs" onkeydown="if(event.key==='Enter'){event.preventDefault();addChip('nice');}" />
-            <button type="button" onclick="addChip('nice')" class="px-3 py-1.5 bg-mineral text-white text-xs font-medium rounded-md">+ Sumar</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- COLUMNA DERECHA: TARJETA DEL PERFIL IDEAL (SILUETA NEUTRA) -->
-      <div class="lg:col-span-5 bg-alabaster rounded-xl border border-borderlight p-5 space-y-4 sticky top-2">
-        <div class="flex items-center gap-3.5 pb-4 border-b border-borderlight">
-          <!-- Avatar / Silueta neutra sin sexo -->
-          <div class="w-16 h-16 rounded-full bg-mineral/10 border border-mineral/20 flex items-center justify-center shrink-0">
-            <svg class="w-10 h-10 text-mineral" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <circle cx="12" cy="8" r="4"/>
-              <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6v1H4v-1z"/>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="text-[10px] uppercase tracking-wider font-semibold text-copper">Perfil ideal · Vista previa</div>
-            <h4 id="pv-title" class="text-sm font-semibold text-charcoal leading-tight truncate">Generalista de Recursos Humanos</h4>
-            <div id="pv-meta" class="text-xs text-gray-500 mt-0.5">Santiago · Híbrido · G15</div>
-          </div>
-        </div>
-
-        <div class="space-y-3 text-xs">
+      <!-- TAB 2: CONCURSOS PRECREADOS EDITABLES -->
+      <section id="tab-concursos" class="hidden max-w-6xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div class="text-[11px] font-semibold text-copper uppercase tracking-wider mb-1.5">Requisitos excluyentes (DEBEN tener)</div>
-            <ul id="pv-must-list" class="space-y-1 text-gray-700"></ul>
+            <h2 class="text-lg font-semibold text-charcoal">Concursos · Plantillas editables</h2>
+            <p class="text-xs text-gray-500 mt-0.5">Personaliza los requisitos <strong>DEBEN tener</strong> (excluyentes) y <strong>Ojalá tengan</strong> (deseables) pinchando habilidades o sumando etiquetas.</p>
           </div>
-
-          <div>
-            <div class="text-[11px] font-semibold text-mineral uppercase tracking-wider mb-1.5">Deseables (Ojalá tengan)</div>
-            <ul id="pv-nice-list" class="space-y-1 text-gray-600"></ul>
-          </div>
-
-          <div class="pt-3 border-t border-borderlight">
-            <div class="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Contexto del cargo</div>
-            <p id="pv-desc" class="text-xs text-gray-600 leading-relaxed italic"></p>
-          </div>
+          <button onclick="openContestEditor(null)" class="px-4 py-2 bg-mineral text-white text-xs font-medium rounded-md hover:opacity-90 transition">
+            + Crear nuevo concurso
+          </button>
         </div>
-      </div>
-    </div>
 
-    <div class="flex justify-end gap-
+        <div id="concursos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TAB 3: RECLUTAMIENTO Y CRUCE DE CVs -->
+      <section id="tab-reclutamiento" class="hidden max-w-6xl mx-auto space-y-5">
+        <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm space-y-4 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-semibold text-charcoal">Reclutamiento · Cruce de CVs</h2>
+              <p class="text-xs text-gray-500 mt-0.5">Concurso activo: <strong id="rec-contest-name" class="text-mineral">-</strong> (<span id="rec-contest-meta">-</span>)</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openContestEditor(activeContestIdx)" class="px-3 py-1.5 bg-alabaster border border-mineral text-mineral hover:bg-mineral hover:text-white text-xs font-medium rounded-md transition">Editar requisitos</button>
+              <button
