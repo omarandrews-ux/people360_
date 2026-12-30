@@ -40,10 +40,7 @@
       0% { transform: translateX(-100%); }
       100% { transform: translateX(220%); }
     }
-    .hero-shimmer {
-      position: relative;
-      overflow: hidden;
-    }
+    .hero-shimmer { position: relative; overflow: hidden; }
     .hero-shimmer::after {
       content: '';
       position: absolute;
@@ -59,6 +56,12 @@
       50% { transform: scale(1.3); opacity: 0.65; }
     }
     .pulse-dot { animation: pulseDot 2s infinite ease-in-out; }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-360 { animation: spinSlow 1.6s linear infinite; }
 
     @media print {
       aside, header, .no-print { display: none !important; }
@@ -125,7 +128,7 @@
     <div class="p-4 border-t border-white/10 text-[11px] text-gray-400 space-y-2">
       <div class="flex items-center justify-between">
         <span>Entorno demostrativo</span>
-        <span class="text-copper font-medium">v0.8</span>
+        <span class="text-copper font-medium">v1.0</span>
       </div>
       <button onclick="resetDemo()" class="w-full py-1.5 rounded border border-white/15 hover:bg-white/10 text-gray-200 transition text-xs">
         Reiniciar demo
@@ -151,10 +154,9 @@
 
     <div class="flex-1 overflow-y-auto p-6 flex flex-col">
 
-      <!-- TAB 1: INICIO / SOLO UN BANNER MUY POWER -->
+      <!-- TAB 1: INICIO -->
       <section id="tab-inicio" class="max-w-6xl w-full mx-auto my-auto animate-fade-up">
         <div class="hero-shimmer bg-charcoal text-white rounded-2xl p-10 md:p-16 shadow-2xl border border-white/10 relative">
-          <!-- Acento lateral sutil -->
           <div class="w-16 h-1.5 bg-copper rounded-full mb-8"></div>
 
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-200 mb-6">
@@ -170,7 +172,6 @@
             El Recurso que necesitabas.
           </p>
 
-          <!-- BLOQUE DE IMPACTO: DE 100 CVs A SHORT LIST EN DÍAS -->
           <div class="mt-10 p-6 sm:p-8 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
@@ -196,7 +197,6 @@
             </div>
           </div>
 
-          <!-- CTAs PRINCIPALES -->
           <div class="flex flex-wrap items-center gap-4 mt-10">
             <button onclick="showTab('concursos')" class="px-6 py-3.5 bg-copper hover:opacity-90 text-white text-sm font-semibold rounded-lg transition shadow-lg">
               Elegir o crear concurso →
@@ -204,14 +204,14 @@
             <button onclick="showTab('reclutamiento')" class="px-6 py-3.5 bg-white hover:bg-gray-100 text-charcoal text-sm font-semibold rounded-lg transition">
               Ir a cruce de CVs
             </button>
-            <button onclick="loadSynthetic100(); showTab('reclutamiento');" class="px-6 py-3.5 bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-medium rounded-lg transition">
+            <button onclick="showTab('reclutamiento'); loadSynthetic100();" class="px-6 py-3.5 bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-medium rounded-lg transition">
               Probar con 100 CVs demo
             </button>
           </div>
         </div>
       </section>
 
-      <!-- TAB 2: CONCURSOS PRECREADOS EDITABLES -->
+      <!-- TAB 2: CONCURSOS -->
       <section id="tab-concursos" class="hidden max-w-6xl w-full mx-auto space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -226,7 +226,7 @@
         <div id="concursos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- TAB 3: RECLUTAMIENTO Y CRUCE DE CVs -->
+      <!-- TAB 3: RECLUTAMIENTO -->
       <section id="tab-reclutamiento" class="hidden max-w-6xl w-full mx-auto space-y-5">
         <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm space-y-4 no-print">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -237,7 +237,7 @@
             <div class="flex flex-wrap gap-2">
               <button onclick="openContestEditor(activeContestIdx)" class="px-3 py-1.5 bg-alabaster border border-mineral text-mineral hover:bg-mineral hover:text-white text-xs font-medium rounded-md transition">Editar requisitos</button>
               <button onclick="loadSynthetic100()" class="px-3 py-1.5 bg-alabaster border border-borderlight hover:bg-gray-100 text-xs font-medium rounded-md transition">Cargar 100 demo</button>
-              <button onclick="runScreening()" class="px-4 py-1.5 bg-copper text-white hover:opacity-90 text-xs font-medium rounded-md transition">Ejecutar análisis</button>
+              <button onclick="runScreeningWithAnimation()" class="px-4 py-1.5 bg-copper text-white hover:opacity-90 text-xs font-medium rounded-md transition">Ejecutar análisis</button>
               <button onclick="window.print()" class="px-3 py-1.5 bg-mineral text-white hover:opacity-90 text-xs font-medium rounded-md transition">Imprimir Dossier</button>
               <button onclick="exportCSV()" class="px-3 py-1.5 bg-charcoal text-white hover:opacity-90 text-xs font-medium rounded-md transition">Exportar CSV</button>
             </div>
@@ -282,23 +282,43 @@
           </div>
         </div>
 
-        <div id="executiveSummary" class="hidden bg-white rounded-xl border-l-4 border-copper border border-borderlight p-5 shadow-sm">
-          <div class="flex items-start gap-3">
-            <div class="w-9 h-9 rounded-full bg-mineral text-white font-semibold flex items-center justify-center text-sm shrink-0">A</div>
-            <div class="space-y-1.5 flex-1">
-              <div class="flex flex-wrap items-center gap-2">
+        <!-- RECOMENDACIÓN EJECUTIVA ORDENADA -->
+        <div id="executiveSummary" class="hidden bg-white rounded-xl border-l-4 border-copper border border-borderlight p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-borderlight">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-mineral text-white font-semibold flex items-center justify-center text-sm shrink-0">A</div>
+              <div>
                 <h3 class="text-sm font-semibold text-charcoal">Recomendación ejecutiva · Alfonsa</h3>
-                <span class="text-[10px] px-2 py-0.5 rounded bg-alabaster border border-borderlight text-gray-600 font-medium">Dictamen automático · trazable</span>
+                <p class="text-[11px] text-gray-500" id="exec-subtitle">Dictamen automático · trazable</p>
               </div>
-              <p id="exec-text" class="text-sm text-gray-700 leading-relaxed"></p>
-              <p id="exec-missing" class="text-xs text-gray-500 leading-relaxed"></p>
             </div>
+            <span class="text-[10px] px-2.5 py-1 rounded-full bg-alabaster border border-borderlight text-gray-600 font-medium">Decisión final siempre humana</span>
           </div>
+
+          <div id="exec-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div id="exec-missing" class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 text-xs text-amber-900"></div>
         </div>
 
-        <div id="top3MatrixBox" class="hidden bg-white rounded-xl border border-borderlight p-5 shadow-sm">
-          <h3 class="text-sm font-semibold text-charcoal mb-3">Matriz comparativa · Top 3 candidatos</h3>
+        <!-- MATRIZ COMPARATIVA TOP 3 + GUÍA CEFR -->
+        <div id="top3MatrixBox" class="hidden bg-white rounded-xl border border-borderlight p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-charcoal">Matriz comparativa · Top 3 candidatos</h3>
+            <span class="text-[11px] text-gray-400">Sin duplicados · agrupado por criterio</span>
+          </div>
           <div id="top3Matrix" class="overflow-x-auto"></div>
+
+          <!-- LEYENDA CEFR -->
+          <div class="pt-3 border-t border-borderlight">
+            <div class="text-[11px] font-semibold text-charcoal mb-2">¿Qué significa la escala de inglés CEFR (MCER)?</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[10px]">
+              <div class="p-2 rounded bg-alabaster border border-borderlight"><strong class="text-mineral block">C2 · Maestría</strong><span class="text-gray-500">Bilingüe / casi nativo</span></div>
+              <div class="p-2 rounded bg-alabaster border border-borderlight"><strong class="text-mineral block">C1 · Avanzado</strong><span class="text-gray-500">Fluido profesional</span></div>
+              <div class="p-2 rounded bg-alabaster border border-borderlight"><strong class="text-mineral block">B2 · Interm. Alto</strong><span class="text-gray-500">Reuniones y técnica</span></div>
+              <div class="p-2 rounded bg-alabaster border border-borderlight"><strong class="text-mineral block">B1 · Intermedio</strong><span class="text-gray-500">Uso cotidiano básico</span></div>
+              <div class="p-2 rounded bg-alabaster border border-borderlight"><strong class="text-gray-600 block">A2 · Básico</strong><span class="text-gray-500">Comprensión limitada</span></div>
+              <div class="p-2 rounded bg-amber-50 border border-amber-200"><strong class="text-amber-800 block">No CEFR</strong><span class="text-amber-700">Declarado sin certif.</span></div>
+            </div>
+          </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 no-print">
@@ -342,7 +362,7 @@
         </div>
       </section>
 
-      <!-- TAB 4: COMPENSACIONES Y TRANSPARENCIA SALARIAL -->
+      <!-- TAB 4: COMPENSACIONES -->
       <section id="tab-compensaciones" class="hidden max-w-6xl w-full mx-auto space-y-5">
         <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-4">
@@ -434,7 +454,31 @@
     </div>
   </main>
 
-  <!-- MODAL: EDITOR DE CONCURSO CON PERFIL EN VIVO (SILUETA NEUTRA) -->
+  <!-- MODAL: OVERLAY DE ANÁLISIS 360° (7 SEGUNDOS) -->
+  <div id="screeningOverlay" class="hidden fixed inset-0 bg-charcoal/85 backdrop-blur-sm flex items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-8 text-center shadow-2xl space-y-5 border border-borderlight">
+      <div class="relative w-24 h-24 mx-auto flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border-4 border-gray-200 border-t-copper border-r-mineral spin-360"></div>
+        <div class="w-16 h-16 rounded-full bg-charcoal text-white font-extrabold text-lg flex items-center justify-center tracking-tight">360°</div>
+      </div>
+      <div>
+        <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-copper">People360 · Core Engine</div>
+        <h3 id="so-title" class="text-base font-semibold text-charcoal mt-1">Analizando postulaciones...</h3>
+        <p id="so-status" class="text-xs text-gray-500 mt-1.5 min-h-[18px]">Iniciando lectura documental...</p>
+      </div>
+      <div class="space-y-1.5">
+        <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+          <div id="so-bar" class="h-full bg-copper rounded-full transition-all duration-300" style="width: 5%"></div>
+        </div>
+        <div class="flex justify-between text-[10px] text-gray-400">
+          <span id="so-count">Procesando CVs</span>
+          <span id="so-pct">5%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITOR DE CONCURSO -->
   <div id="contestModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 no-print">
     <div class="bg-white rounded-xl max-w-5xl w-full p-6 shadow-xl space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-borderlight pb-3">
@@ -519,12 +563,10 @@
               <div class="text-[11px] font-semibold text-copper uppercase tracking-wider mb-1.5">Requisitos excluyentes (DEBEN tener)</div>
               <ul id="pv-must-list" class="space-y-1 text-gray-700"></ul>
             </div>
-
             <div>
               <div class="text-[11px] font-semibold text-mineral uppercase tracking-wider mb-1.5">Deseables (Ojalá tengan)</div>
               <ul id="pv-nice-list" class="space-y-1 text-gray-600"></ul>
             </div>
-
             <div class="pt-3 border-t border-borderlight">
               <div class="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Contexto del cargo</div>
               <p id="pv-desc" class="text-xs text-gray-600 leading-relaxed italic"></p>
@@ -635,12 +677,25 @@
       { name: 'Francisca', role: 'Executive Talent Intelligence', stage: 'Terna final (5 → 3)', desc: 'Matriz comparativa y dossier listo para decisión.' }
     ];
 
-    let contests = JSON.parse(localStorage.getItem('p360_contests_v8')) || defaultContests;
+    let contests = JSON.parse(localStorage.getItem('p360_contests_v10')) || defaultContests;
     let activeContestIdx = 1;
     let editingIdx = null;
     let tempMust = [], tempNice = [];
     let candidates = [], evaluatedList = [];
     let currentDetailIdx = null, currentEmailIdx = null;
+    let screeningTimer = null;
+
+    function normalizeText(str) { return (str || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+
+    function uniqueList(arr) {
+      const seen = new Set();
+      return arr.filter(item => {
+        const key = normalizeText(item).trim();
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
 
     function showTab(id) {
       document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
@@ -704,8 +759,8 @@
       document.getElementById('cm-loc').value = c.loc;
       document.getElementById('cm-grade').value = c.grade;
       document.getElementById('cm-desc').value = c.desc || '';
-      tempMust = [...c.must];
-      tempNice = [...c.nice];
+      tempMust = uniqueList([...c.must]);
+      tempNice = uniqueList([...c.nice]);
       setQuickTarget('must');
       renderEditorChips();
       document.getElementById('contestModal').classList.remove('hidden');
@@ -723,7 +778,7 @@
 
     function toggleQuickSkill(skill) {
       const arr = quickTarget === 'must' ? tempMust : tempNice;
-      const idx = arr.indexOf(skill);
+      const idx = arr.findIndex(x => normalizeText(x) === normalizeText(skill));
       if (idx >= 0) arr.splice(idx, 1);
       else arr.push(skill);
       renderEditorChips();
@@ -743,8 +798,8 @@
       `).join('') || '<span class="text-[11px] text-gray-400">Sin deseables aún.</span>';
 
       document.getElementById('cm-quick-pool').innerHTML = quickSkillsPool.map(s => {
-        const inMust = tempMust.includes(s);
-        const inNice = tempNice.includes(s);
+        const inMust = tempMust.some(x => normalizeText(x) === normalizeText(s));
+        const inNice = tempNice.some(x => normalizeText(x) === normalizeText(s));
         const cls = inMust ? 'bg-copper text-white border-copper' : (inNice ? 'bg-mineral text-white border-mineral' : 'bg-white text-gray-700 border-borderlight hover:border-mineral');
         return `<button type="button" onclick="toggleQuickSkill('${s}')" class="px-2.5 py-1 rounded-full border text-[11px] transition ${cls}">${inMust||inNice?'✓ ':'+ '}${s}</button>`;
       }).join('');
@@ -764,8 +819,8 @@
       const inp = document.getElementById(type === 'must' ? 'cm-must-add' : 'cm-nice-add');
       const val = inp.value.trim();
       if (!val) return;
-      if (type === 'must') { if (!tempMust.includes(val)) tempMust.push(val); }
-      else { if (!tempNice.includes(val)) tempNice.push(val); }
+      if (type === 'must') { if (!tempMust.some(x => normalizeText(x) === normalizeText(val))) tempMust.push(val); }
+      else { if (!tempNice.some(x => normalizeText(x) === normalizeText(val))) tempNice.push(val); }
       inp.value = '';
       renderEditorChips();
     }
@@ -773,9 +828,9 @@
     function saveContestEditor() {
       const title = document.getElementById('cm-title').value.trim();
       if (!title) return;
-      const obj = { title, loc: document.getElementById('cm-loc').value.trim() || 'Remoto', grade: document.getElementById('cm-grade').value, desc: document.getElementById('cm-desc').value.trim(), status: 'Personalizado', must: [...tempMust], nice: [...tempNice] };
+      const obj = { title, loc: document.getElementById('cm-loc').value.trim() || 'Remoto', grade: document.getElementById('cm-grade').value, desc: document.getElementById('cm-desc').value.trim(), status: 'Personalizado', must: uniqueList(tempMust), nice: uniqueList(tempNice) };
       if (editingIdx === null) { contests.unshift(obj); activeContestIdx = 0; } else { contests[editingIdx] = obj; activeContestIdx = editingIdx; }
-      localStorage.setItem('p360_contests_v8', JSON.stringify(contests));
+      localStorage.setItem('p360_contests_v10', JSON.stringify(contests));
       renderContests();
       applyActiveContest(activeContestIdx);
       document.getElementById('contestModal').classList.add('hidden');
@@ -811,8 +866,6 @@
         </div>
       `).join('');
     }
-
-    function normalizeText(str) { return (str || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 
     function matchesReq(req, lowNorm, yrs, cefrVal) {
       const r = normalizeText(req);
@@ -853,7 +906,7 @@
         }
         candidates.push({ id: crypto.randomUUID(), name: file.name.replace(/\.[^/.]+$/, ''), source: file.name, text: text.trim(), decision: 'Sin decidir', note: '' });
       }
-      runScreening();
+      runScreeningWithAnimation();
     }
 
     function loadSynthetic100() {
@@ -863,7 +916,57 @@
         const kw = i < 40 ? 'gestión liderazgo operaciones minería hse ingeniero planificación sap recursos humanos' : 'ventas soporte';
         return { id: `demo-${i}`, name: `${names[i%names.length]} #${i+1}`, source: `CV_${i+1}.pdf`, text: `${names[i%names.length]}. ${yrs} años de experiencia en ${kw}. ${hasDegree ? 'Ingeniero Civil' : ''} Inglés ${eng}. postulante${i+1}@correo.cl`, decision: 'Sin decidir', note: '' };
       });
-      runScreening();
+      runScreeningWithAnimation();
+    }
+
+    function runScreeningWithAnimation() {
+      if (!candidates.length) return;
+      const overlay = document.getElementById('screeningOverlay');
+      const statusEl = document.getElementById('so-status');
+      const barEl = document.getElementById('so-bar');
+      const pctEl = document.getElementById('so-pct');
+      const countEl = document.getElementById('so-count');
+
+      document.getElementById('executiveSummary').classList.add('hidden');
+      document.getElementById('top3MatrixBox').classList.add('hidden');
+      document.getElementById('cv-table-body').innerHTML = '<tr><td colspan="9" class="px-4 py-8 text-center text-gray-400">Analizando postulaciones...</td></tr>';
+
+      countEl.textContent = `${candidates.length} ${candidates.length === 1 ? 'CV cargado' : 'CVs cargados'}`;
+      overlay.classList.remove('hidden');
+
+      const steps = [
+        { text: 'Extrayendo texto y estructura documental...' },
+        { text: 'Comprobando alineación con requisitos excluyentes...' },
+        { text: 'Auditando años de experiencia declarados...' },
+        { text: 'Verificando títulos y nivel de inglés CEFR...' },
+        { text: 'Extrayendo evidencia textual y detectando brechas...' },
+        { text: 'Ordenando ranking y matriz comparativa Top 3...' }
+      ];
+
+      let elapsed = 0;
+      const totalMs = 7000;
+      const tickMs = 200;
+
+      if (screeningTimer) clearInterval(screeningTimer);
+      barEl.style.width = '5%';
+      pctEl.textContent = '5%';
+      statusEl.textContent = steps[0].text;
+
+      screeningTimer = setInterval(() => {
+        elapsed += tickMs;
+        const progress = Math.min(100, Math.round((elapsed / totalMs) * 100));
+        barEl.style.width = progress + '%';
+        pctEl.textContent = progress + '%';
+
+        const stepIdx = Math.min(steps.length - 1, Math.floor((elapsed / totalMs) * steps.length));
+        statusEl.textContent = steps[stepIdx].text;
+
+        if (elapsed >= totalMs) {
+          clearInterval(screeningTimer);
+          overlay.classList.add('hidden');
+          runScreening();
+        }
+      }, tickMs);
     }
 
     function extractEvidence(text, kwList) {
@@ -873,10 +976,15 @@
       return out;
     }
 
+    function chipHtml(list, cls) {
+      if (!list.length) return '<span class="text-[10px] text-gray-400">Ninguno</span>';
+      return `<div class="flex flex-wrap gap-1">${list.map(x => `<span class="text-[10px] px-2 py-0.5 rounded-full border ${cls}">${x}</span>`).join('')}</div>`;
+    }
+
     function runScreening() {
       if (!candidates.length) return;
-      const mustKw = document.getElementById('mustHaveInput').value.split(',').map(k => k.trim()).filter(Boolean);
-      const niceKw = document.getElementById('keywordsInput').value.split(',').map(k => k.trim()).filter(Boolean);
+      const mustKw = uniqueList(document.getElementById('mustHaveInput').value.split(',').map(k => k.trim()).filter(Boolean));
+      const niceKw = uniqueList(document.getElementById('keywordsInput').value.split(',').map(k => k.trim()).filter(Boolean));
       const cutoff = Number(document.getElementById('cutoffInput').value) || 50;
       const wm = Number(document.getElementById('w-must').value), wn = Number(document.getElementById('w-nice').value), wt = Number(document.getElementById('w-title').value), we = Number(document.getElementById('w-eng').value), sumW = wm + wn + wt + we || 1;
       let elegibles = 0, verify = 0, failMust = 0;
@@ -911,11 +1019,13 @@
         let status = 'No priorizado';
         if (mustMiss.length > 0) { status = 'No cumple excluyente'; failMust++; } else if (totalScore >= cutoff) { status = 'Elegible'; elegibles++; }
         if (titleStatus === 'Por verificar' || cefr === 'Por verificar') verify++;
-        const evidence = extractEvidence(c.text, [...mustHits, ...niceHits]), questions = [];
+        const allHits = uniqueList([...mustHits, ...niceHits]);
+        const allMiss = uniqueList([...mustMiss, ...niceMiss]);
+        const evidence = extractEvidence(c.text, allHits), questions = [];
         if (mustMiss.length) questions.push(`¿Puedes dar un ejemplo concreto de experiencia en ${mustMiss[0]}?`);
         if (cefr === 'Por verificar' || cefr === 'Avanzado (no CEFR)') questions.push('¿Cuál es tu nivel de inglés certificado (CEFR)?');
         if (niceMiss.length) questions.push(`No se detecta ${niceMiss[0]} en el CV: ¿qué nivel de dominio manejas?`);
-        return { ...c, score: totalScore, mustHits, mustMiss, niceHits, niceMiss, titleStatus, cefr, expText, email: emailMatch?emailMatch[0]:'Por verificar', phone: phoneMatch?phoneMatch[0]:'Por verificar', alerts, status, evidence, questions };
+        return { ...c, score: totalScore, mustHits, mustMiss, niceHits, niceMiss, allHits, allMiss, titleStatus, cefr, expText, email: emailMatch?emailMatch[0]:'Por verificar', phone: phoneMatch?phoneMatch[0]:'Por verificar', alerts, status, evidence, questions };
       }).sort((a,b) => b.score - a.score);
 
       const avg = Math.round(evaluatedList.reduce((acc,r) => acc + r.score, 0) / evaluatedList.length);
@@ -927,21 +1037,69 @@
       document.getElementById('stat-fail-must').textContent = failMust;
 
       const top = evaluatedList[0], last = evaluatedList[evaluatedList.length - 1];
-      let msg = `De los <strong>${evaluatedList.length} CVs revisados</strong>, me inclino por <strong>${top.name}</strong> (<strong>${top.score}%</strong>, ${top.delta>=0?'+':''}${top.delta} pts vs. promedio), debido a que acredita <strong>${[...top.mustHits,...top.niceHits].join(', ')||'el mejor encaje relativo'}</strong>, título <strong>${top.titleStatus}</strong> e inglés <strong>${top.cefr}</strong>.`;
-      if (evaluatedList.length > 1) msg += ` En contraste, <strong>${last.name}</strong> (${last.score}%) no alcanza el perfil buscado porque no evidencia: <em>${[...last.mustMiss,...last.niceMiss].slice(0,4).join(', ')||'las competencias clave'}</em>.`;
-      document.getElementById('exec-text').innerHTML = msg;
-      document.getElementById('exec-missing').innerHTML = `Nota de control: ${top.mustMiss.length||top.niceMiss.length ? `a ${top.name} le falta confirmar <strong>${[...top.mustMiss,...top.niceMiss].slice(0,4).join(', ')}</strong>. ` : ''}Las decisiones finales siempre son humanas.`;
+      document.getElementById('exec-subtitle').textContent = `${evaluatedList.length} CVs analizados · Puntaje promedio: ${avg}%`;
+
+      document.getElementById('exec-cards').innerHTML = `
+        <div class="p-4 rounded-xl bg-alabaster border border-borderlight space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-wider font-semibold text-mineral">Mejor encaje (#1)</span>
+            <span class="text-xs font-bold text-mineral">${top.score}% (${top.delta>=0?'+':''}${top.delta} pts)</span>
+          </div>
+          <div class="text-sm font-semibold text-charcoal">${top.name}</div>
+          <div class="text-[11px] text-gray-500">Título: <strong>${top.titleStatus}</strong> · Inglés: <strong>${top.cefr}</strong></div>
+          <div>
+            <div class="text-[10px] uppercase font-semibold text-gray-500 mb-1">Acredita:</div>
+            ${chipHtml(top.allHits.slice(0, 8), 'bg-green-50 text-green-800 border-green-200')}
+          </div>
+        </div>
+        ${evaluatedList.length > 1 ? `
+        <div class="p-4 rounded-xl bg-alabaster border border-borderlight space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-wider font-semibold text-gray-500">En contraste (último)</span>
+            <span class="text-xs font-bold text-amber-700">${last.score}% (${last.delta>=0?'+':''}${last.delta} pts)</span>
+          </div>
+          <div class="text-sm font-semibold text-charcoal">${last.name}</div>
+          <div class="text-[11px] text-gray-500">Título: <strong>${last.titleStatus}</strong> · Inglés: <strong>${last.cefr}</strong></div>
+          <div>
+            <div class="text-[10px] uppercase font-semibold text-gray-500 mb-1">No evidencia:</div>
+            ${chipHtml(last.allMiss.slice(0, 8), 'bg-amber-50 text-amber-800 border-amber-200')}
+          </div>
+        </div>` : ''}
+      `;
+
+      const topMissing = uniqueList(top.allMiss).slice(0, 6);
+      document.getElementById('exec-missing').innerHTML = topMissing.length
+        ? `<strong>Nota de control:</strong> antes de avanzar con <strong>${top.name}</strong>, confirma en entrevista: <strong>${topMissing.join(', ')}</strong>.`
+        : `<strong>Nota de control:</strong> <strong>${top.name}</strong> cumple con todos los criterios clave evaluados.`;
+
       document.getElementById('executiveSummary').classList.remove('hidden');
 
       const top3 = evaluatedList.slice(0, 3);
       document.getElementById('top3Matrix').innerHTML = `
         <table class="w-full text-xs border border-borderlight">
-          <thead class="bg-alabaster text-gray-600"><tr><th class="p-2.5 text-left border-b border-r w-36">Dimensión</th>${top3.map((c,i)=>`<th class="p-2.5 text-left border-b border-r font-semibold text-charcoal">#${i+1} ${c.name}</th>`).join('')}</tr></thead>
+          <thead class="bg-alabaster text-gray-600">
+            <tr>
+              <th class="p-3 text-left border-b border-r w-36">Dimensión</th>
+              ${top3.map((c,i)=>`<th class="p-3 text-left border-b border-r font-semibold text-charcoal">#${i+1} ${c.name}</th>`).join('')}
+            </tr>
+          </thead>
           <tbody class="divide-y divide-borderlight">
-            <tr><td class="p-2.5 font-medium bg-alabaster/50 border-r">Puntaje</td>${top3.map(c=>`<td class="p-2.5 border-r font-semibold text-mineral">${c.score}% (${c.delta>=0?'+':''}${c.delta})</td>`).join('')}</tr>
-            <tr><td class="p-2.5 font-medium bg-alabaster/50 border-r">DEBEN tener</td>${top3.map(c=>`<td class="p-2.5 border-r">${c.mustMiss.length===0?'<span class="text-green-700 font-medium">Cumple todos</span>':`<span class="text-amber-700">Falta: ${c.mustMiss.join(', ')}</span>`}</td>`).join('')}</tr>
-            <tr><td class="p-2.5 font-medium bg-alabaster/50 border-r">Título / Inglés</td>${top3.map(c=>`<td class="p-2.5 border-r">${c.titleStatus} · <strong>${c.cefr}</strong></td>`).join('')}</tr>
-            <tr><td class="p-2.5 font-medium bg-alabaster/50 border-r">Coincidencias</td>${top3.map(c=>`<td class="p-2.5 border-r text-gray-600">${[...c.mustHits,...c.niceHits].join(', ')||'-'}</td>`).join('')}</tr>
+            <tr>
+              <td class="p-3 font-medium bg-alabaster/50 border-r">Puntaje</td>
+              ${top3.map(c=>`<td class="p-3 border-r font-semibold text-mineral">${c.score}% <span class="text-gray-400 font-normal">(${c.delta>=0?'+':''}${c.delta})</span></td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 font-medium bg-alabaster/50 border-r">DEBEN tener (brechas)</td>
+              ${top3.map(c=>`<td class="p-3 border-r align-top">${c.mustMiss.length===0?'<span class="text-[11px] px-2 py-0.5 rounded-full bg-green-100 text-green-800 font-medium">Cumple todos ✓</span>':chipHtml(c.mustMiss, 'bg-amber-50 text-amber-800 border-amber-200')}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 font-medium bg-alabaster/50 border-r">Título / Inglés CEFR</td>
+              ${top3.map(c=>`<td class="p-3 border-r">${c.titleStatus} · <span class="px-1.5 py-0.5 rounded ${c.cefr==='Por verificar'||c.cefr==='Avanzado (no CEFR)'?'bg-amber-100 text-amber-800':'bg-blue-100 text-blue-800'} font-semibold text-[11px]">${c.cefr}</span></td>`).join('')}
+            </tr>
+            <tr>
+              <td class="p-3 font-medium bg-alabaster/50 border-r">Coincidencias</td>
+              ${top3.map(c=>`<td class="p-3 border-r align-top">${chipHtml(c.allHits, 'bg-alabaster text-mineral border-borderlight')}</td>`).join('')}
+            </tr>
           </tbody>
         </table>`;
       document.getElementById('top3MatrixBox').classList.remove('hidden');
@@ -950,7 +1108,7 @@
 
     function renderTable() {
       const q = normalizeText(document.getElementById('searchTable').value), st = document.getElementById('filterStatus').value, blind = document.getElementById('blindToggle').checked;
-      const filtered = evaluatedList.filter(r => (!q || normalizeText(r.name).includes(q) || normalizeText([...r.mustHits,...r.niceHits].join(' ')).includes(q)) && (st==='ALL' || r.status===st || r.decision===st));
+      const filtered = evaluatedList.filter(r => (!q || normalizeText(r.name).includes(q) || normalizeText(r.allHits.join(' ')).includes(q)) && (st==='ALL' || r.status===st || r.decision===st));
       document.getElementById('cv-table-body').innerHTML = filtered.slice(0, 60).map(r => {
         const origIdx = evaluatedList.indexOf(r);
         const badgeCls = r.status==='Elegible'?'text-mineral font-semibold':(r.status==='No cumple excluyente'?'text-amber-700 font-medium':'text-gray-400');
@@ -960,7 +1118,7 @@
           <td class="px-3 py-2.5"><div class="font-semibold text-mineral">${r.score}%</div></td>
           <td class="px-3 py-2.5 text-gray-600">${r.expText}</td>
           <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] ${r.titleStatus==='Por verificar'?'bg-amber-100 text-amber-800':'bg-green-100 text-green-800'}">${r.titleStatus}</span></td>
-          <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] ${r.cefr==='Por verificar'?'bg-amber-100 text-amber-800':'bg-blue-100 text-blue-800'}">${r.cefr}</span></td>
+          <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] ${r.cefr==='Por verificar'||r.cefr==='Avanzado (no CEFR)'?'bg-amber-100 text-amber-800':'bg-blue-100 text-blue-800'}">${r.cefr}</span></td>
           <td class="px-3 py-2.5 ${badgeCls}">${r.status}</td>
           <td class="px-3 py-2.5 no-print"><select onchange="setDecision(${origIdx},this.value)" class="border border-borderlight rounded px-1.5 py-1 text-[11px] bg-white"><option value="Sin decidir" ${r.decision==='Sin decidir'?'selected':''}>Sin decidir</option><option value="Preseleccionado" ${r.decision==='Preseleccionado'?'selected':''}>Preseleccionado</option><option value="Descartado" ${r.decision==='Descartado'?'selected':''}>Descartado</option></select></td>
           <td class="px-3 py-2.5 text-right whitespace-nowrap no-print space-x-2"><button onclick="openEmail(${origIdx})" class="text-gray-500 hover:text-charcoal">✉</button><button onclick="openDetail(${origIdx})" class="text-mineral hover:underline font-medium">Ver →</button></td>
@@ -978,8 +1136,8 @@
       document.getElementById('det-must-bar').textContent = r.mustMiss.length ? `Falta: ${r.mustMiss.join(', ')}` : 'Cumple todos ✓';
       document.getElementById('det-title').textContent = r.titleStatus;
       document.getElementById('det-cefr').textContent = r.cefr;
-      document.getElementById('det-hits').textContent = [...r.mustHits,...r.niceHits].join(', ') || 'Ninguna';
-      document.getElementById('det-misses').textContent = [...r.mustMiss,...r.niceMiss].join(', ') || 'Ninguna';
+      document.getElementById('det-hits').textContent = r.allHits.join(', ') || 'Ninguna';
+      document.getElementById('det-misses').textContent = r.allMiss.join(', ') || 'Ninguna';
       const al = document.getElementById('det-alerts');
       if (r.alerts.length) { al.classList.remove('hidden'); al.innerHTML = `<strong>Alertas:</strong> ${r.alerts.join(' · ')}`; } else al.classList.add('hidden');
       document.getElementById('det-evidence').innerHTML = r.evidence.length ? r.evidence.map(e => `<li>${e}</li>`).join('') : '<li class="text-gray-400">Sin fragmentos detectados.</li>';
@@ -1000,7 +1158,7 @@
       const rows = [['Rank','Candidato','Puntaje','Experiencia','Titulo','Ingles','Estado','Decision','Nota'], ...evaluatedList.map((r,i)=>[i+1,r.name,r.score+'%',r.expText,r.titleStatus,r.cefr,r.status,r.decision,`"${(r.note||'').replace(/"/g,'""')}"`])];
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv;charset=utf-8;'})); a.download = 'people360_reporte.csv'; a.click();
     }
-    function resetDemo() { localStorage.removeItem('p360_contests_v8'); location.reload(); }
+    function resetDemo() { localStorage.removeItem('p360_contests_v10'); location.reload(); }
 
     renderContests();
     applyActiveContest(activeContestIdx);
