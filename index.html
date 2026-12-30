@@ -94,7 +94,7 @@
     <div class="p-4 border-t border-white/10 text-[11px] text-gray-400 space-y-2">
       <div class="flex items-center justify-between">
         <span>Entorno demostrativo</span>
-        <span class="text-copper font-medium">v0.5</span>
+        <span class="text-copper font-medium">v0.6</span>
       </div>
       <button onclick="resetDemo()" class="w-full py-1.5 rounded border border-white/15 hover:bg-white/10 text-gray-200 transition text-xs">
         Reiniciar demo
@@ -120,39 +120,59 @@
 
     <div class="flex-1 overflow-y-auto p-6">
 
-      <!-- TAB 1: INICIO / PRESENTACIÓN -->
+      <!-- TAB 1: INICIO / PRESENTACIÓN (SIN VIDEO - TARJETA DE VENTA) -->
       <section id="tab-inicio" class="max-w-7xl mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-4 bg-white rounded-xl border border-borderlight overflow-hidden shadow-sm">
-            <div class="relative bg-charcoal aspect-[9/14] sm:aspect-[4/5] lg:aspect-[9/14] flex items-center justify-center">
-              <video id="victoriaVideo" class="w-full h-full object-cover" src="Victoria_People360.mp4" playsinline controls muted autoplay loop></video>
-              <div id="videoFallback" class="hidden absolute inset-0 bg-charcoal/95 text-white p-6 flex flex-col items-center justify-center text-center">
-                <div class="w-12 h-12 rounded-full bg-copper/20 border border-copper flex items-center justify-center mb-3 text-copper font-semibold">V</div>
-                <p class="text-sm font-medium">Video de presentación</p>
-                <p class="text-xs text-gray-400 mt-1 mb-4">Reemplaza <code class="text-copper">Victoria_People360.mp4</code> en GitHub o carga un video local aquí.</p>
-                <label class="cursor-pointer px-3 py-1.5 bg-copper text-white text-xs rounded-md hover:opacity-90 transition">
-                  Cargar video (.mp4)
-                  <input type="file" accept="video/mp4,video/webm" class="hidden" onchange="loadLocalVictoria(event)">
-                </label>
+          
+          <!-- COLUMNA IZQUIERDA: TARJETA DE PROPUESTA DE VALOR -->
+          <div class="lg:col-span-4 bg-mineral text-white rounded-xl p-7 shadow-sm flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="inline-block px-2.5 py-1 rounded bg-white/10 border border-white/15 text-[10px] font-semibold uppercase tracking-[0.16em] text-copper">
+                Software + Inteligencia de RR.HH.
+              </div>
+              <h2 class="text-xl font-semibold leading-snug tracking-tight">
+                Contrata más rápido, con criterio y sin cajas negras.
+              </h2>
+              <p class="text-xs text-gray-300 leading-relaxed">
+                Automatizamos el filtro inicial de postulaciones con total trazabilidad para que tu equipo se enfoque en entrevistar a los mejores perfiles.
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-4 border-t border-white/10 text-xs">
+              <div class="flex items-start gap-3">
+                <div class="w-7 h-7 rounded-md bg-copper/20 border border-copper/40 text-copper flex items-center justify-center font-bold shrink-0">✓</div>
+                <div>
+                  <div class="font-semibold text-white">Cero alucinación documental</div>
+                  <div class="text-gray-300 text-[11px] leading-relaxed mt-0.5">Si un título o idioma no está en el CV, se marca explícitamente <em>"Por verificar"</em>.</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-7 h-7 rounded-md bg-copper/20 border border-copper/40 text-copper flex items-center justify-center font-bold shrink-0">◎</div>
+                <div>
+                  <div class="font-semibold text-white">100% trazable</div>
+                  <div class="text-gray-300 text-[11px] leading-relaxed mt-0.5">Cada puntaje muestra la evidencia textual exacta extraída del documento.</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-7 h-7 rounded-md bg-copper/20 border border-copper/40 text-copper flex items-center justify-center font-bold shrink-0">♙</div>
+                <div>
+                  <div class="font-semibold text-white">Human-in-the-Loop</div>
+                  <div class="text-gray-300 text-[11px] leading-relaxed mt-0.5">La IA ordena, compara y sugiere preguntas; las personas siempre deciden.</div>
+                </div>
               </div>
             </div>
-            <div class="p-4 border-t border-borderlight flex items-center justify-between">
-              <div>
-                <h2 class="text-sm font-semibold text-charcoal">Presentación People360</h2>
-                <p class="text-xs text-copper font-medium">Reemplazable en cualquier momento</p>
-              </div>
-              <label class="cursor-pointer text-[11px] text-mineral hover:underline">
-                Cambiar video
-                <input type="file" accept="video/mp4,video/webm" class="hidden" onchange="loadLocalVictoria(event)">
-              </label>
+
+            <div class="pt-4 border-t border-white/10 text-[11px] text-gray-300">
+              Ideal para equipos de RR.HH., minería, energía e industria que procesan alto volumen de CVs.
             </div>
           </div>
 
+          <!-- COLUMNA DERECHA: FLUJO EJECUTIVO Y CONCURSOS -->
           <div class="lg:col-span-8 space-y-6">
             <div class="bg-white rounded-xl border border-borderlight p-6 shadow-sm">
               <div class="text-[11px] font-semibold uppercase tracking-widest text-copper">Flujo ejecutivo de punta a punta</div>
-              <h1 class="text-2xl font-semibold text-charcoal mt-1 tracking-tight">Define el cargo, cruza CVs y valida bandas salariales.</h1>
-              <p class="text-sm text-gray-600 mt-1">Una capa de inteligencia orquestada sobre tu área de RR.HH. — las decisiones siempre son humanas.</p>
+              <h1 class="text-2xl font-semibold text-charcoal mt-1 tracking-tight">Define el cargo, filtra decenas de CVs en segundos y valida cuánto pagar.</h1>
+              <p class="text-sm text-gray-600 mt-2 leading-relaxed">Un solo flujo para armar el perfil ideal, auditar candidatos contra requisitos reales (excluyentes y deseables) y chequear bandas salariales de mercado antes de ofertar.</p>
               <div class="flex flex-wrap gap-3 mt-5">
                 <button onclick="showTab('concursos')" class="px-4 py-2 bg-mineral text-white text-xs font-medium rounded-md hover:opacity-90 transition">2. Elegir o crear concurso →</button>
                 <button onclick="showTab('reclutamiento')" class="px-4 py-2 bg-copper text-white text-xs font-medium rounded-md hover:opacity-90 transition">3. Ir a cruce de CVs</button>
@@ -595,16 +615,12 @@
       { name: 'Francisca', role: 'Executive Talent Intelligence', stage: 'Terna final (5 → 3)', desc: 'Matriz comparativa y dossier listo para decisión.' }
     ];
 
-    let contests = JSON.parse(localStorage.getItem('p360_contests_v5')) || defaultContests;
+    let contests = JSON.parse(localStorage.getItem('p360_contests_v6')) || defaultContests;
     let activeContestIdx = 1;
     let editingIdx = null;
     let tempMust = [], tempNice = [];
     let candidates = [], evaluatedList = [];
     let currentDetailIdx = null, currentEmailIdx = null;
-
-    const v = document.getElementById('victoriaVideo');
-    if (v) v.addEventListener('error', () => document.getElementById('videoFallback').classList.remove('hidden'));
-    function loadLocalVictoria(e) { const f = e.target.files[0]; if (!f) return; v.src = URL.createObjectURL(f); document.getElementById('videoFallback').classList.add('hidden'); v.play(); }
 
     function showTab(id) {
       document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
@@ -750,7 +766,7 @@
       if (!title) return;
       const obj = { title, loc: document.getElementById('cm-loc').value.trim() || 'Remoto', grade: document.getElementById('cm-grade').value, desc: document.getElementById('cm-desc').value.trim(), status: 'Personalizado', must: [...tempMust], nice: [...tempNice] };
       if (editingIdx === null) { contests.unshift(obj); activeContestIdx = 0; } else { contests[editingIdx] = obj; activeContestIdx = editingIdx; }
-      localStorage.setItem('p360_contests_v5', JSON.stringify(contests));
+      localStorage.setItem('p360_contests_v6', JSON.stringify(contests));
       renderContests();
       applyActiveContest(activeContestIdx);
       document.getElementById('contestModal').classList.add('hidden');
@@ -788,6 +804,18 @@
     }
 
     function normalizeText(str) { return (str || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+
+    function matchesReq(req, lowNorm, yrs, cefrVal) {
+      const r = normalizeText(req);
+      if (r.includes('ingles') && (r.includes('avanzado') || r.includes('c1') || r.includes('c2') || r.includes('bilingue'))) {
+        return ['C2', 'C1', 'Avanzado (no CEFR)'].includes(cefrVal);
+      }
+      const reqExp = r.match(/(\d{1,2})\+?\s*anos?/);
+      if (r.includes('experiencia') && reqExp) {
+        return yrs >= parseInt(reqExp[1], 10);
+      }
+      return lowNorm.includes(r);
+    }
 
     function syncWeights() {
       const wm = Number(document.getElementById('w-must').value), wn = Number(document.getElementById('w-nice').value), wt = Number(document.getElementById('w-title').value), we = Number(document.getElementById('w-eng').value);
@@ -846,8 +874,6 @@
 
       evaluatedList = candidates.map(c => {
         const lowNorm = normalizeText(c.text);
-        const mustHits = mustKw.filter(k => lowNorm.includes(normalizeText(k))), mustMiss = mustKw.filter(k => !lowNorm.includes(normalizeText(k)));
-        const niceHits = niceKw.filter(k => lowNorm.includes(normalizeText(k))), niceMiss = niceKw.filter(k => !lowNorm.includes(normalizeText(k)));
         const hasTitle = /ingenier|licenciad|titulo|universidad|mba|magister|master|tecnico|profesional/.test(lowNorm);
         const titleStatus = hasTitle ? 'Declarado en CV' : 'Por verificar';
         let cefr = 'Por verificar', engScore = 0;
@@ -858,9 +884,16 @@
         else if (/\ba2\b/.test(lowNorm)) { cefr = 'A2'; engScore = 0.3; }
         else if (/bilingue|nativo|avanzado/.test(lowNorm) && /ingles|english/.test(lowNorm)) { cefr = 'Avanzado (no CEFR)'; engScore = 0.7; }
 
-        const totalScore = Math.round((((mustKw.length?mustHits.length/mustKw.length:1)*wm)+((niceKw.length?niceHits.length/niceKw.length:1)*wn)+((hasTitle?1:0)*wt)+(engScore*we))/sumW*100);
         const expMatch = (c.text || '').match(/(\d{1,2})\s*\+?\s*(años|anos|years)/i);
+        const expYears = expMatch ? parseInt(expMatch[1], 10) : 0;
         const expText = expMatch ? `${expMatch[1]} años` : 'Por verificar';
+
+        const mustHits = mustKw.filter(k => matchesReq(k, lowNorm, expYears, cefr));
+        const mustMiss = mustKw.filter(k => !matchesReq(k, lowNorm, expYears, cefr));
+        const niceHits = niceKw.filter(k => matchesReq(k, lowNorm, expYears, cefr));
+        const niceMiss = niceKw.filter(k => !matchesReq(k, lowNorm, expYears, cefr));
+
+        const totalScore = Math.round((((mustKw.length?mustHits.length/mustKw.length:1)*wm)+((niceKw.length?niceHits.length/niceKw.length:1)*wn)+((hasTitle?1:0)*wt)+(engScore*we))/sumW*100);
         const emailMatch = (c.text || '').match(/[\w.-]+@[\w.-]+\.\w+/), phoneMatch = (c.text || '').match(/(\+?\d[\d\s\-]{7,15}\d)/);
         const alerts = [];
         if ((c.text||'').length < 80) alerts.push('CV muy corto o escaneado');
@@ -958,7 +991,7 @@
       const rows = [['Rank','Candidato','Puntaje','Experiencia','Titulo','Ingles','Estado','Decision','Nota'], ...evaluatedList.map((r,i)=>[i+1,r.name,r.score+'%',r.expText,r.titleStatus,r.cefr,r.status,r.decision,`"${(r.note||'').replace(/"/g,'""')}"`])];
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv;charset=utf-8;'})); a.download = 'people360_reporte.csv'; a.click();
     }
-    function resetDemo() { localStorage.removeItem('p360_contests_v5'); location.reload(); }
+    function resetDemo() { localStorage.removeItem('p360_contests_v6'); location.reload(); }
 
     renderContests();
     applyActiveContest(activeContestIdx);
