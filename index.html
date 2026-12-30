@@ -133,7 +133,7 @@
     <div class="p-4 border-t border-white/10 text-[11px] text-gray-400 space-y-2">
       <div class="flex items-center justify-between">
         <span>Entorno demostrativo</span>
-        <span class="text-copper font-medium">v1.3</span>
+        <span class="text-copper font-medium">v1.5</span>
       </div>
       <button onclick="resetDemo()" class="w-full py-1.5 rounded border border-white/15 hover:bg-white/10 text-gray-200 transition text-xs">
         Reiniciar demo
@@ -284,7 +284,7 @@
             </div>
             <div class="bg-alabaster border border-borderlight rounded-lg p-4 flex flex-col justify-center space-y-1.5 text-xs">
               <div><span class="text-gray-500">Postulaciones:</span> <strong id="stat-total" class="text-charcoal">0</strong> <span id="stat-avg" class="text-gray-400"></span></div>
-              <div><span class="text-gray-500">Grupo A · Cumplen 100%:</span> <strong id="stat-group-a" class="text-mineral">0</strong></div>
+              <div><span class="text-gray-500">Grupo A · Cumplen excl.:</span> <strong id="stat-group-a" class="text-mineral">0</strong></div>
               <div><span class="text-gray-500">Grupo B · Comodín (suple):</span> <strong id="stat-group-b" class="text-indigo-700">0</strong></div>
               <div><span class="text-gray-500">Grupo C · No cumplen:</span> <strong id="stat-group-c" class="text-amber-700">0</strong></div>
               <div id="stat-dup-row" class="hidden text-amber-800 font-medium"><span>Duplicados detectados:</span> <strong id="stat-dups">0</strong></div>
@@ -292,7 +292,7 @@
           </div>
         </div>
 
-        <!-- BANNER 1ER BARRIDO COMPLETADO + BOTÓN AL 2DO BARRIDO -->
+        <!-- BANNER 1ER BARRIDO COMPLETADO -->
         <div id="sweep1Banner" class="hidden bg-white rounded-xl border-l-4 border-mineral border border-borderlight p-5 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="space-y-1 max-w-3xl">
@@ -308,7 +308,7 @@
           </div>
         </div>
 
-        <!-- 2DO BARRIDO: RECOMENDACIÓN EJECUTIVA ALFONSA -->
+        <!-- 2DO BARRIDO: RECOMENDACIÓN EJECUTIVA ALFONSA (LIMPIA) -->
         <div id="executiveSummary" class="hidden bg-white rounded-xl border-l-4 border-copper border border-borderlight p-5 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-borderlight">
             <div class="flex items-center gap-3">
@@ -318,11 +318,19 @@
                 <p class="text-[11px] text-gray-500" id="exec-subtitle">Evaluación de Fit, Seniority & Diferenciador</p>
               </div>
             </div>
-            <span class="text-[10px] px-2.5 py-1 rounded-full bg-alabaster border border-borderlight text-gray-600 font-medium">Decisión final siempre humana</span>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <button onclick="openShareShortlistModal()" class="px-3 py-1.5 rounded-md bg-copper text-white text-[11px] font-semibold hover:opacity-90 transition">
+                Compartir Short List con Jefatura
+              </button>
+              <button onclick="copyTop3Summary()" id="copySummaryBtn" class="px-3 py-1.5 rounded-md bg-mineral text-white text-[11px] font-medium hover:opacity-90 transition">
+                Copiar resumen Top 3
+              </button>
+              <span class="text-[10px] px-2.5 py-1 rounded-full bg-alabaster border border-borderlight text-gray-600 font-medium">Decisión final siempre humana</span>
+            </div>
           </div>
 
           <div id="exec-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-          <div id="exec-missing" class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 text-xs text-amber-900"></div>
+          <div id="exec-missing" class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-3"></div>
         </div>
 
         <!-- BLOQUE GRUPO B: COMODINES DE ALTO POTENCIAL -->
@@ -336,11 +344,11 @@
           <div id="wildcardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
         </div>
 
-        <!-- MATRIZ COMPARATIVA TOP 3 + GUÍA CEFR -->
+        <!-- MATRIZ COMPARATIVA TOP 3 (COMPACTA CON RATIOS) + GUÍA CEFR -->
         <div id="top3MatrixBox" class="hidden bg-white rounded-xl border border-borderlight p-5 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-sm font-semibold text-charcoal">Matriz comparativa · Top 3 candidatos (Grupo A)</h3>
-            <span class="text-[11px] text-gray-400">Sin duplicados · agrupado por criterio</span>
+            <span class="text-[11px] text-gray-400">Vista ejecutiva compacta · clic en "Ver" para detalle completo</span>
           </div>
           <div id="top3Matrix" class="overflow-x-auto"></div>
 
@@ -362,7 +370,7 @@
             <input id="searchTable" type="text" placeholder="Buscar candidato o palabra clave..." oninput="renderTable()" class="border border-borderlight bg-white rounded-md px-3 py-1.5 text-xs w-60" />
             <select id="filterStatus" onchange="renderTable()" class="border border-borderlight bg-white rounded-md px-3 py-1.5 text-xs">
               <option value="ALL">Todos los grupos</option>
-              <option value="Cumple 100%">Grupo A · Cumplen 100%</option>
+              <option value="Cumple excluyentes">Grupo A · Cumplen excluyentes</option>
               <option value="Comodín (suple)">Grupo B · Comodín (suple)</option>
               <option value="No cumple">Grupo C · No cumplen</option>
               <option value="Preseleccionado">Preseleccionados (Humano)</option>
@@ -478,9 +486,9 @@
       <!-- TAB: METODOLOGÍA -->
       <section id="tab-metodologia" class="hidden max-w-4xl w-full mx-auto bg-white rounded-xl border border-borderlight p-6 shadow-sm space-y-4 text-sm text-gray-700 leading-relaxed">
         <h2 class="text-lg font-semibold text-charcoal">Metodología de 2 Barridos · People360</h2>
-        <p><strong>1er Barrido · Parsing Semántico & Knock-out Screening:</strong> Estándar en el <strong>97.4% de las empresas Fortune 500</strong> (Workday, SAP SuccessFactors, Oracle, Greenhouse). Separa rápidamente postulaciones en <strong>Grupo A (Cumplen 100%)</strong>, <strong>Grupo B (Comodín que suple una brecha)</strong> y <strong>Grupo C (No cumplen)</strong>, detectando duplicados.</p>
-        <p><strong>2do Barrido · Evaluación de Fit, Seniority & Diferenciador:</strong> Profundiza en experiencia real, alineamiento contextual, diferenciador pedido por la Gerencia, acreditación documental y nivel de inglés CEFR, entregando un <strong>Scorecard de entrevista estructurada</strong>.</p>
-        <p><strong>Decisión siempre humana (Human-in-the-Loop):</strong> People360 ordena, evidencia y recomienda; las decisiones finales de contratación, oferta y descarte crítico son siempre humanas.</p>
+        <p><strong>1er Barrido · Parsing Semántico & Knock-out Screening:</strong> Estándar en el <strong>97.4% de las empresas Fortune 500</strong> (Workday, SAP SuccessFactors, Oracle, Greenhouse). Separa rápidamente postulaciones en <strong>Grupo A (Cumplen excluyentes)</strong>, <strong>Grupo B (Comodín que suple una brecha)</strong> y <strong>Grupo C (No cumplen)</strong>, detectando duplicados.</p>
+        <p><strong>2do Barrido · Evaluación de Fit, Seniority & Diferenciador:</strong> Profundiza en experiencia real, alineamiento contextual, diferenciador pedido por la Gerencia, acreditación documental y nivel de inglés CEFR, entregando <strong>Pregúntale al CV</strong>, validación manual de <strong>LinkedIn</strong> y un <strong>Scorecard de entrevista estructurada</strong>.</p>
+        <p><strong>Decisión siempre humana (Human-in-the-Loop):</strong> People360 ordena, evidencia y recomienda; el correo para <em>aclarar puntos</em>, compartir la Short List con Jefatura y toda decisión final son siempre humanas.</p>
       </section>
 
     </div>
@@ -547,6 +555,47 @@
         <div class="flex justify-between text-[10px] text-gray-400">
           <span id="so-count">Procesando CVs</span>
           <span id="so-pct">5%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: COMPARTIR SHORT LIST CON JEFATURA -->
+  <div id="shareShortlistModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white rounded-xl max-w-xl w-full p-6 shadow-xl space-y-4">
+      <div class="flex justify-between items-center border-b border-borderlight pb-3">
+        <div>
+          <h3 class="text-sm font-semibold text-charcoal">Compartir Short List con Jefatura</h3>
+          <p class="text-[11px] text-gray-500">Envía la terna priorizada al jefe directo o gerente por correo o WhatsApp.</p>
+        </div>
+        <button onclick="document.getElementById('shareShortlistModal').classList.add('hidden')" class="text-gray-400 hover:text-charcoal text-xl">&times;</button>
+      </div>
+
+      <div class="flex gap-2 text-xs">
+        <button id="sh-btn-email" onclick="setShareMode('email')" class="px-3 py-1.5 rounded-md bg-mineral text-white font-medium">Correo al Jefe Directo</button>
+        <button id="sh-btn-chat" onclick="setShareMode('chat')" class="px-3 py-1.5 rounded-md bg-alabaster border border-borderlight text-gray-700 font-medium">WhatsApp / Slack</button>
+      </div>
+
+      <div id="sh-email-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div>
+          <label class="text-gray-500 text-[11px]">Para (correo Jefatura)</label>
+          <input id="sh-to" type="email" placeholder="gerencia@empresa.com" class="w-full mt-1 border border-borderlight rounded-md px-3 py-1.5" />
+        </div>
+        <div>
+          <label class="text-gray-500 text-[11px]">Asunto</label>
+          <input id="sh-subject" type="text" oninput="buildShareText()" class="w-full mt-1 border border-borderlight rounded-md px-3 py-1.5" />
+        </div>
+      </div>
+
+      <textarea id="sh-body" rows="10" class="w-full border border-borderlight rounded-md p-3 text-xs text-gray-700 leading-relaxed"></textarea>
+
+      <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-borderlight">
+        <button onclick="document.getElementById('shareShortlistModal').classList.add('hidden'); window.print();" class="px-3 py-1.5 rounded-md bg-alabaster border border-borderlight text-xs font-medium text-charcoal hover:bg-gray-100">
+          Imprimir / Guardar PDF
+        </button>
+        <div class="flex gap-2">
+          <button onclick="copyShareText()" id="sh-copy-btn" class="px-3 py-1.5 rounded-md bg-charcoal text-white text-xs font-medium hover:opacity-90">Copiar texto</button>
+          <button onclick="openMailtoShortlist()" id="sh-mailto-btn" class="px-4 py-1.5 rounded-md bg-copper text-white text-xs font-semibold hover:opacity-90">Abrir en mi correo ↗</button>
         </div>
       </div>
     </div>
@@ -674,19 +723,61 @@
     </div>
   </div>
 
-  <!-- MODAL: DETALLE CANDIDATO + SCORECARD DE ENTREVISTA -->
+  <!-- MODAL: DETALLE CANDIDATO + PREGÚNTALE AL CV + LINKEDIN + SCORECARD -->
   <div id="detailModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 no-print">
-    <div class="bg-white rounded-xl max-w-3xl w-full p-6 shadow-xl space-y-4 max-h-[88vh] overflow-y-auto">
+    <div class="bg-white rounded-xl max-w-3xl w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-start border-b border-borderlight pb-3">
-        <div><h3 id="det-name" class="text-base font-semibold text-charcoal">Candidato</h3><p id="det-contact" class="text-xs text-gray-500 mt-0.5"></p></div>
+        <div>
+          <h3 id="det-name" class="text-base font-semibold text-charcoal">Candidato</h3>
+          <p id="det-contact" class="text-xs text-gray-500 mt-0.5"></p>
+        </div>
         <button onclick="document.getElementById('detailModal').classList.add('hidden')" class="text-gray-400 hover:text-charcoal text-xl">&times;</button>
       </div>
+
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
         <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-gray-500">Total</div><div id="det-score" class="text-lg font-semibold text-mineral mt-0.5">0%</div><div id="det-delta" class="text-[10px] text-gray-500"></div></div>
         <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-gray-500">Grupo</div><div id="det-group" class="font-semibold text-charcoal mt-1">-</div></div>
         <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-gray-500">Título</div><div id="det-title" class="font-medium text-charcoal mt-1">-</div></div>
         <div class="p-3 rounded-lg bg-alabaster border border-borderlight"><div class="text-gray-500">Inglés CEFR</div><div id="det-cefr" class="font-medium text-charcoal mt-1">-</div></div>
       </div>
+
+      <!-- VALIDACIÓN MANUAL LINKEDIN -->
+      <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg bg-sky-50/70 border border-sky-200 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 rounded bg-[#0A66C2] text-white font-bold text-[10px] flex items-center justify-center">in</span>
+          <span class="font-medium text-sky-950">Validación de consistencia CV / LinkedIn:</span>
+          <select id="det-li-status" class="border border-sky-200 bg-white rounded px-2 py-1 text-[11px]">
+            <option value="Sin revisar">Sin revisar</option>
+            <option value="Coincide con CV">Coincide con CV</option>
+            <option value="Con diferencias">Con diferencias (revisar)</option>
+            <option value="No encontrado">No encontrado</option>
+          </select>
+        </div>
+        <a id="det-li-link" href="#" target="_blank" rel="noopener" class="px-2.5 py-1 rounded bg-[#0A66C2] text-white text-[11px] font-medium hover:opacity-90">
+          Buscar en LinkedIn ↗
+        </a>
+      </div>
+
+      <!-- PREGÚNTALE AL CV (CANDIDATE INSIGHTS LOCAL) -->
+      <div class="p-4 rounded-xl bg-mineral/5 border border-mineral/20 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between">
+          <div class="font-semibold text-mineral">Pregúntale al CV · Respuesta instantánea (sin abrir el PDF)</div>
+          <span class="text-[10px] text-gray-500">Solo usa texto del CV</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="askCv('estudio')" class="px-2.5 py-1 rounded-full bg-white border border-borderlight hover:border-mineral text-[11px]">¿Dónde estudió?</button>
+          <button type="button" onclick="askCv('postitulo')" class="px-2.5 py-1 rounded-full bg-white border border-borderlight hover:border-mineral text-[11px]">¿Postítulo / MBA?</button>
+          <button type="button" onclick="askCv('ingles')" class="px-2.5 py-1 rounded-full bg-white border border-borderlight hover:border-mineral text-[11px]">Inglés</button>
+          <button type="button" onclick="askCv('experiencia')" class="px-2.5 py-1 rounded-full bg-white border border-borderlight hover:border-mineral text-[11px]">Experiencia</button>
+          <button type="button" onclick="askCv('contacto')" class="px-2.5 py-1 rounded-full bg-white border border-borderlight hover:border-mineral text-[11px]">Contacto</button>
+        </div>
+        <div class="flex gap-2">
+          <input id="askCvInput" type="text" placeholder="Ej. ¿maneja SAP?, ¿dónde trabajó?, ¿tiene licencia?..." class="flex-1 bg-white border border-borderlight rounded-md px-3 py-1.5 text-xs focus:outline-none focus:border-mineral" onkeydown="if(event.key==='Enter'){event.preventDefault();askCv(this.value);}" />
+          <button type="button" onclick="askCv(document.getElementById('askCvInput').value)" class="px-3 py-1.5 bg-mineral text-white rounded-md font-medium">Consultar</button>
+        </div>
+        <div id="askCvAnswer" class="hidden p-2.5 rounded-lg bg-white border border-borderlight text-gray-700 leading-relaxed"></div>
+      </div>
+
       <div id="det-alerts" class="hidden p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900"></div>
       <div class="text-xs space-y-1">
         <div><strong>Coincidencias:</strong> <span id="det-hits" class="text-green-700">-</span></div>
@@ -721,19 +812,20 @@
         </div>
       </div>
 
-      <div class="text-xs"><div class="font-semibold text-charcoal mb-1">Nota humana:</div><textarea id="det-note" rows="2" class="w-full border border-borderlight rounded-md p-2 text-xs"></textarea><div class="flex justify-end mt-2"><button onclick="saveHumanNote()" class="px-3 py-1.5 bg-mineral text-white rounded-md text-xs font-medium">Guardar evaluación y nota</button></div></div>
+      <div class="text-xs"><div class="font-semibold text-charcoal mb-1">Nota humana:</div><textarea id="det-note" rows="2" class="w-full border border-borderlight rounded-md p-2 text-xs"></textarea><div class="flex justify-end gap-2 mt-2"><button onclick="openEmail(currentDetailIdx, 'clarify')" class="px-3 py-1.5 bg-amber-50 border border-amber-300 text-amber-900 rounded-md text-xs font-medium">✉ Aclarar puntos (opcional)</button><button onclick="saveHumanNote()" class="px-3 py-1.5 bg-mineral text-white rounded-md text-xs font-medium">Guardar evaluación y nota</button></div></div>
     </div>
   </div>
 
-  <!-- MODAL: CORREO -->
+  <!-- MODAL: CORREO (INVITAR / ACLARAR PUNTOS OPCIONAL / CERRAR) -->
   <div id="emailModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 no-print">
     <div class="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl space-y-3">
-      <div class="flex justify-between items-center border-b border-borderlight pb-2"><h3 class="text-sm font-semibold text-charcoal">Borrador de correo</h3><button onclick="document.getElementById('emailModal').classList.add('hidden')" class="text-gray-400 hover:text-charcoal text-lg">&times;</button></div>
-      <div class="flex gap-2 text-xs">
+      <div class="flex justify-between items-center border-b border-borderlight pb-2"><h3 class="text-sm font-semibold text-charcoal">Borrador de correo (opcional · decisión humana)</h3><button onclick="document.getElementById('emailModal').classList.add('hidden')" class="text-gray-400 hover:text-charcoal text-lg">&times;</button></div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button onclick="buildEmail('clarify')" class="px-3 py-1 bg-amber-100 border border-amber-300 text-amber-900 rounded-md font-medium">Aclarar puntos (salvar perfil)</button>
         <button onclick="buildEmail('invite')" class="px-3 py-1 bg-mineral text-white rounded-md">Invitación a entrevista</button>
         <button onclick="buildEmail('reject')" class="px-3 py-1 bg-alabaster border border-borderlight text-gray-700 rounded-md">Cierre respetuoso</button>
       </div>
-      <textarea id="emailBody" rows="8" class="w-full border border-borderlight rounded-md p-3 text-xs text-gray-700"></textarea>
+      <textarea id="emailBody" rows="9" class="w-full border border-borderlight rounded-md p-3 text-xs text-gray-700"></textarea>
       <div class="flex justify-end"><button onclick="navigator.clipboard.writeText(document.getElementById('emailBody').value)" class="px-3 py-1.5 bg-copper text-white text-xs rounded-md font-medium">Copiar texto</button></div>
     </div>
   </div>
@@ -798,18 +890,18 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     let currentIndustry = urlParams.get('industria');
-    if (!INDUSTRIES[currentIndustry]) currentIndustry = localStorage.getItem('p360_industry_v13') || 'mineria';
+    if (!INDUSTRIES[currentIndustry]) currentIndustry = localStorage.getItem('p360_industry_v15') || 'mineria';
     let indCfg = INDUSTRIES[currentIndustry];
 
     const specialists = [
-      { name: 'Alfonsa', role: 'Talent Acquisition Intelligence', stage: 'Barrido inicial (100 → 40)', desc: 'Parseo semántico, base de industria + diferenciador y ranking.' },
-      { name: 'Adrián', role: 'Credential & Background Intelligence', stage: 'Acreditación (40 → 15)', desc: 'Auditoría de títulos y alertas de "Por verificar".' },
+      { name: 'Alfonsa', role: 'Talent Acquisition Intelligence', stage: 'Barrido inicial (100 → 40)', desc: 'Parseo semántico, base de industria + diferenciador y Pregúntale al CV.' },
+      { name: 'Adrián', role: 'Credential & Background Intelligence', stage: 'Acreditación (40 → 15)', desc: 'Auditoría de títulos y validación manual CV / LinkedIn.' },
       { name: 'Claudia', role: 'Interview & Competency Intelligence', stage: 'Competencias (15 → 8)', desc: 'Preguntas focalizadas en brechas y scorecard estructurado.' },
       { name: 'Ricardo', role: 'Technical Assessment Intelligence', stage: 'Evaluación técnica (8 → 5)', desc: 'Experiencia sectorial y criterio técnico.' },
-      { name: 'Francisca', role: 'Executive Talent Intelligence', stage: 'Terna final (5 → 3)', desc: 'Matriz comparativa y dossier listo para decisión.' }
+      { name: 'Francisca', role: 'Executive Talent Intelligence', stage: 'Terna final (5 → 3)', desc: 'Matriz comparativa y envío de Short List a Jefatura.' }
     ];
 
-    let contests = JSON.parse(localStorage.getItem('p360_contests_v13_' + currentIndustry)) || indCfg.contests;
+    let contests = JSON.parse(localStorage.getItem('p360_contests_v15_' + currentIndustry)) || indCfg.contests;
     let activeContestIdx = 0;
     let editingIdx = null;
     let tempMust = [], tempNice = [], tempDiff = [];
@@ -817,6 +909,7 @@
     let candidates = [], evaluatedList = [];
     let currentDetailIdx = null, currentEmailIdx = null;
     let screeningTimer = null;
+    let shareMode = 'email';
 
     function applyTheme(key) {
       currentIndustry = key;
@@ -835,9 +928,9 @@
     }
 
     function switchIndustry(key) {
-      localStorage.setItem('p360_industry_v13', key);
+      localStorage.setItem('p360_industry_v15', key);
       applyTheme(key);
-      contests = JSON.parse(localStorage.getItem('p360_contests_v13_' + key)) || INDUSTRIES[key].contests;
+      contests = JSON.parse(localStorage.getItem('p360_contests_v15_' + key)) || INDUSTRIES[key].contests;
       activeContestIdx = 0;
       renderContests();
       applyActiveContest(0);
@@ -1006,7 +1099,7 @@
       if (!title) return;
       const obj = { title, loc: document.getElementById('cm-loc').value.trim() || 'Remoto', grade: document.getElementById('cm-grade').value, desc: document.getElementById('cm-desc').value.trim(), status: 'Personalizado', must: uniqueList(tempMust), nice: uniqueList(tempNice), diff: uniqueList(tempDiff) };
       if (editingIdx === null) { contests.unshift(obj); activeContestIdx = 0; } else { contests[editingIdx] = obj; activeContestIdx = editingIdx; }
-      localStorage.setItem('p360_contests_v13_' + currentIndustry, JSON.stringify(contests));
+      localStorage.setItem('p360_contests_v15_' + currentIndustry, JSON.stringify(contests));
       renderContests();
       applyActiveContest(activeContestIdx);
       document.getElementById('contestModal').classList.add('hidden');
@@ -1076,23 +1169,26 @@
           const res = await mammoth.extractRawText({ arrayBuffer: buf });
           text = res.value;
         }
-        candidates.push({ id: crypto.randomUUID(), name: file.name.replace(/\.[^/.]+$/, ''), source: file.name, text: text.trim(), decision: 'Sin decidir', note: '', scorecard: {} });
+        candidates.push({ id: crypto.randomUUID(), name: file.name.replace(/\.[^/.]+$/, ''), source: file.name, text: text.trim(), decision: 'Sin decidir', note: '', liStatus: 'Sin revisar', scorecard: {} });
       }
       runSweep1();
     }
 
     function loadSynthetic100() {
       const names = ['Camila Rojas','Matías Soto','Javiera Díaz','Sebastián Pérez','Valentina Silva','Tomás Morales','Antonia Herrera','Diego Muñoz','Sofía Vargas','Nicolás Castillo'];
+      const unis = ['Universidad de Chile','Pontificia Universidad Católica','USACH','Universidad Adolfo Ibáñez','Universidad Técnica Federico Santa María'];
       const sampleAll = [...indCfg.quickSkills.slice(0, 8), ...indCfg.quickDiff.slice(0, 2)].join(' ');
       const mustOne = (contests[activeContestIdx]?.must?.[0] || 'gestión');
       const diffOne = (contests[activeContestIdx]?.diff?.[0] || 'autonomía en crisis');
       candidates = Array.from({ length: 100 }, (_, i) => {
-        const hasDegree = i % 3 !== 0, eng = i % 5 === 0 ? 'C1' : (i % 3 === 0 ? 'B2' : 'No especificado'), yrs = 2 + (i % 13);
+        const hasDegree = i % 3 !== 0, hasPost = i % 4 === 0, eng = i % 5 === 0 ? 'C1' : (i % 3 === 0 ? 'B2' : 'No especificado'), yrs = 2 + (i % 13);
         let kw = 'general soporte';
         if (i < 30) kw = `${(contests[activeContestIdx]?.must||[]).join(' ')} ${sampleAll}`;
         else if (i < 42) kw = `${mustOne} ${diffOne} ${(contests[activeContestIdx]?.nice||[]).slice(0,4).join(' ')}`;
         const email = i === 1 ? 'postulante0@correo.cl' : `postulante${i}@correo.cl`;
-        return { id: `demo-${i}`, name: `${names[i%names.length]} #${i+1}`, source: `CV_${i+1}.pdf`, text: `${names[i%names.length]}. ${yrs} años de experiencia en ${kw}. ${hasDegree ? 'Título profesional universitario' : ''} Inglés ${eng}. ${email}`, decision: 'Sin decidir', note: '', scorecard: {} };
+        const edu = hasDegree ? `Estudios: ${unis[i % unis.length]}.` : '';
+        const post = hasPost ? `Postítulo: Diplomado en Gestión y Liderazgo.` : '';
+        return { id: `demo-${i}`, name: `${names[i%names.length]} #${i+1}`, source: `CV_${i+1}.pdf`, text: `${names[i%names.length]}. ${yrs} años de experiencia en ${kw}. ${edu} ${post} Inglés ${eng}. ${email}`, decision: 'Sin decidir', note: '', liStatus: 'Sin revisar', scorecard: {} };
       });
       runSweep1();
     }
@@ -1138,9 +1234,9 @@
         5000,
         () => {
           computeEvaluation();
-          const grA = evaluatedList.filter(r => r.group === 'Cumple 100%').length;
+          const grA = evaluatedList.filter(r => r.group === 'Cumple excluyentes').length;
           const grB = evaluatedList.filter(r => r.group === 'Comodín (suple)').length;
-          document.getElementById('sweep1-text').innerHTML = `Usando la metodología <strong>Parsing Semántico & Knock-out Screening</strong> —estándar en el <strong>97.4% de las empresas Fortune 500</strong> (Workday, SAP SuccessFactors, Oracle, Greenhouse)—, hemos contrastado los <strong>${evaluatedList.length} CVs</strong> con la base de la industria y el diferenciador de la Gerencia: <strong>${grA} cumplen el 100%</strong> y <strong>${grB} son Comodines de Alto Potencial</strong>.`;
+          document.getElementById('sweep1-text').innerHTML = `Usando la metodología <strong>Parsing Semántico & Knock-out Screening</strong> —estándar en el <strong>97.4% de las empresas Fortune 500</strong> (Workday, SAP SuccessFactors, Oracle, Greenhouse)—, hemos contrastado los <strong>${evaluatedList.length} CVs</strong> con la base de la industria y el diferenciador de la Gerencia: <strong>${grA} cumplen excluyentes</strong> y <strong>${grB} son Comodines de Alto Potencial</strong>.`;
           document.getElementById('sweep1Banner').classList.remove('hidden');
           renderTable();
         }
@@ -1157,7 +1253,7 @@
           'Auditando alineamiento con el diferenciador de Gerencia...',
           'Verificando consistencia documental y nivel inglés CEFR...',
           'Construyendo Recomendación Ejecutiva de Alfonsa...',
-          'Generando Matriz Top 3 y Scorecards de entrevista...'
+          'Generando Matriz Top 3 compacta y Scorecards...'
         ],
         5000,
         () => {
@@ -1171,11 +1267,6 @@
       const out = [];
       kwList.forEach(k => { const found = sentences.find(s => normalizeText(s).includes(normalizeText(k))); if (found) out.push(`<strong>${k}:</strong> "${found.trim().slice(0, 140)}..."`); });
       return out;
-    }
-
-    function chipHtml(list, cls) {
-      if (!list.length) return '<span class="text-[10px] text-gray-400">Ninguno</span>';
-      return `<div class="flex flex-wrap gap-1">${list.map(x => `<span class="text-[10px] px-2 py-0.5 rounded-full border ${cls}">${x}</span>`).join('')}</div>`;
     }
 
     function computeEvaluation() {
@@ -1224,7 +1315,7 @@
         if (mustMiss.length > 0) alerts.push(`Falta excluyente: ${mustMiss.join(', ')}`);
 
         let group = 'No cumple';
-        if (mustMiss.length === 0) { group = 'Cumple 100%'; grA++; }
+        if (mustMiss.length === 0) { group = 'Cumple excluyentes'; grA++; }
         else if (mustMiss.length === 1 && (diffHits.length > 0 || niceHits.length >= 2)) { group = 'Comodín (suple)'; grB++; }
         else { grC++; }
 
@@ -1236,7 +1327,7 @@
         if (diffKw.length && !diffHits.length) questions.push(`La jefatura busca "${diffKw[0]}": ¿cómo lo has aplicado en tu experiencia reciente?`);
         else if (niceMiss.length) questions.push(`No se detecta ${niceMiss[0]} en el CV: ¿qué nivel de dominio manejas?`);
 
-        return { ...c, score: totalScore, mustHits, mustMiss, niceHits, niceMiss, diffHits, allHits, allMiss, titleStatus, cefr, expText, email, phone: phoneMatch?phoneMatch[0]:'Por verificar', isDup, alerts, group, evidence, questions };
+        return { ...c, score: totalScore, mustTotal: mustKw.length, diffTotal: diffKw.length, niceTotal: niceAndDiff.length, mustHits, mustMiss, niceHits, niceMiss, diffHits, allHits, allMiss, titleStatus, cefr, expText, email, phone: phoneMatch?phoneMatch[0]:'Por verificar', isDup, alerts, group, evidence, questions };
       }).sort((a,b) => b.score - a.score);
 
       const avg = Math.round(evaluatedList.reduce((acc,r) => acc + r.score, 0) / evaluatedList.length);
@@ -1252,38 +1343,53 @@
     }
 
     function renderSweep2Results() {
-      const groupA = evaluatedList.filter(r => r.group === 'Cumple 100%');
+      const groupA = evaluatedList.filter(r => r.group === 'Cumple excluyentes');
       const groupB = evaluatedList.filter(r => r.group === 'Comodín (suple)');
       const top = groupA[0] || evaluatedList[0];
+      const topIdx = evaluatedList.indexOf(top);
       const last = evaluatedList[evaluatedList.length - 1];
       const avg = Math.round(evaluatedList.reduce((acc,r) => acc + r.score, 0) / evaluatedList.length);
 
+      const topReasons = top.allHits.slice(0, 3).join(', ');
+      const topMissing = uniqueList(top.allMiss).slice(0, 3);
+      const topGapPts = Math.max(0, 100 - top.score);
+      const lastReasons = last.allMiss.slice(0, 3).join(', ');
+
       document.getElementById('exec-subtitle').textContent = `${evaluatedList.length} CVs analizados · Puntaje promedio: ${avg}%`;
       document.getElementById('exec-cards').innerHTML = `
-        <div class="p-4 rounded-xl bg-alabaster border border-borderlight space-y-2.5">
+        <div class="p-5 rounded-xl bg-alabaster border border-borderlight space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] uppercase tracking-wider font-semibold text-mineral">Mejor encaje (#1)</span>
-            <span class="text-xs font-bold text-mineral">${top.score}% (${top.delta>=0?'+':''}${top.delta} pts)</span>
+            <span class="text-[10px] uppercase tracking-wider font-semibold text-mineral">★ Mejor encaje (#1)</span>
+            <span class="text-xs font-bold text-green-700 bg-green-50 border border-green-200 px-2 py-0.5 rounded-full">${top.score}% (${top.delta>=0?'+':''}${top.delta} pts)</span>
           </div>
-          <div class="text-sm font-semibold text-charcoal">${top.name}</div>
-          <div class="text-[11px] text-gray-500">Título: <strong>${top.titleStatus}</strong> · Inglés: <strong>${top.cefr}</strong></div>
-          <div>${chipHtml(top.allHits.slice(0, 8), 'bg-green-50 text-green-800 border-green-200')}</div>
+          <div class="text-base font-bold text-charcoal">${top.name}</div>
+          <p class="text-xs text-gray-700 leading-relaxed">
+            <strong>Se destaca por ${top.delta>=0?'+':''}${top.delta} pts</strong> vs. el promedio porque cumple con <strong>${topReasons || 'la base del cargo'}</strong>${top.cefr==='C2'||top.cefr==='C1' ? ` e inglés <strong>${top.cefr}</strong>` : ''}.
+          </p>
+          <p class="text-[11px] text-indigo-900 bg-indigo-50/60 border border-indigo-200/70 rounded-lg px-2.5 py-1.5 leading-snug">
+            <strong>Diferenciador Gerencia:</strong> cumple <strong>${top.diffHits.length}/${top.diffTotal}</strong> de lo solicitado explícitamente por jefe directo / gerente${top.diffHits.length ? ` (${top.diffHits.join(', ')})` : ''}.
+          </p>
+          ${topGapPts > 0 && topMissing.length ? `
+          <p class="text-[11px] text-amber-800 bg-amber-50/70 border border-amber-200/70 rounded-lg px-2.5 py-1.5 leading-snug">
+            <strong>Pierde ${topGapPts} pts para el 100%</strong> porque no evidencia: <strong>${topMissing.join(', ')}</strong>.
+          </p>` : ''}
         </div>
         ${evaluatedList.length > 1 ? `
-        <div class="p-4 rounded-xl bg-alabaster border border-borderlight space-y-2.5">
+        <div class="p-5 rounded-xl bg-alabaster border border-borderlight space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-[10px] uppercase tracking-wider font-semibold text-gray-500">En contraste (último)</span>
-            <span class="text-xs font-bold text-amber-700">${last.score}% (${last.delta>=0?'+':''}${last.delta} pts)</span>
+            <span class="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">${last.score}% (${last.delta>=0?'+':''}${last.delta} pts)</span>
           </div>
-          <div class="text-sm font-semibold text-charcoal">${last.name}</div>
-          <div class="text-[11px] text-gray-500">Título: <strong>${last.titleStatus}</strong> · Inglés: <strong>${last.cefr}</strong></div>
-          <div>${chipHtml(last.allMiss.slice(0, 8), 'bg-amber-50 text-amber-800 border-amber-200')}</div>
+          <div class="text-base font-bold text-charcoal">${last.name}</div>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            <strong>Queda a ${Math.abs(top.score - last.score)} pts del #1</strong> porque no evidencia <strong>${lastReasons || 'todos los criterios clave'}</strong> en el CV.
+          </p>
         </div>` : ''}
       `;
-      const topMissing = uniqueList(top.allMiss).slice(0, 6);
+
       document.getElementById('exec-missing').innerHTML = topMissing.length
-        ? `<strong>Nota de control:</strong> antes de avanzar con <strong>${top.name}</strong>, confirma en entrevista: <strong>${topMissing.join(', ')}</strong>.`
-        : `<strong>Nota de control:</strong> <strong>${top.name}</strong> cumple con todos los criterios clave evaluados.`;
+        ? `<span><strong>Confirmar con ${top.name}:</strong> ${topMissing.join(' · ')}.</span><button onclick="openEmail(${topIdx}, 'clarify')" class="px-3 py-1 rounded bg-white border border-amber-300 text-amber-900 font-semibold text-[11px] hover:bg-amber-100 transition shrink-0 no-print">✉ Aclarar puntos (opcional)</button>`
+        : `<span><strong>Listo para avanzar:</strong> <strong>${top.name}</strong> cumple con todos los criterios clave evaluados.</span>`;
       document.getElementById('executiveSummary').classList.remove('hidden');
 
       const wb = document.getElementById('wildcardsBox');
@@ -1298,7 +1404,10 @@
             </div>
             <div class="text-[10px] text-amber-800">Falta: <strong>${w.mustMiss.join(', ')}</strong></div>
             <div class="text-[10px] text-indigo-900">Compensa con: <strong>${(w.diffHits.length ? w.diffHits : w.niceHits.slice(0,2)).join(', ')}</strong></div>
-            <button onclick="openDetail(${idx})" class="text-[11px] font-semibold text-indigo-800 hover:underline">Ver Scorecard y evidencia →</button>
+            <div class="flex items-center justify-between pt-1">
+              <button onclick="openDetail(${idx})" class="text-[11px] font-semibold text-indigo-800 hover:underline">Ver detalle →</button>
+              <button onclick="openEmail(${idx}, 'clarify')" class="text-[10px] px-2 py-0.5 rounded bg-white border border-indigo-200 text-indigo-900 hover:bg-indigo-100">✉ Salvar</button>
+            </div>
           </div>`;
         }).join('');
       } else wb.classList.add('hidden');
@@ -1307,17 +1416,113 @@
       document.getElementById('top3Matrix').innerHTML = `
         <table class="w-full text-xs border border-borderlight">
           <thead class="bg-alabaster text-gray-600">
-            <tr><th class="p-3 text-left border-b border-r w-36">Dimensión</th>${top3.map((c,i)=>`<th class="p-3 text-left border-b border-r font-semibold text-charcoal">#${i+1} ${c.name}</th>`).join('')}</tr>
+            <tr><th class="p-3 text-left border-b border-r w-44">Dimensión</th>${top3.map((c,i)=>`<th class="p-3 text-left border-b border-r font-semibold text-charcoal">#${i+1} ${c.name}</th>`).join('')}</tr>
           </thead>
           <tbody class="divide-y divide-borderlight">
             <tr><td class="p-3 font-medium bg-alabaster/50 border-r">Puntaje</td>${top3.map(c=>`<td class="p-3 border-r font-semibold text-mineral">${c.score}% <span class="text-gray-400 font-normal">(${c.delta>=0?'+':''}${c.delta})</span></td>`).join('')}</tr>
-            <tr><td class="p-3 font-medium bg-alabaster/50 border-r">DEBEN tener (brechas)</td>${top3.map(c=>`<td class="p-3 border-r align-top">${c.mustMiss.length===0?'<span class="text-[11px] px-2 py-0.5 rounded-full bg-green-100 text-green-800 font-medium">Cumple todos ✓</span>':chipHtml(c.mustMiss, 'bg-amber-50 text-amber-800 border-amber-200')}</td>`).join('')}</tr>
-            <tr><td class="p-3 font-medium bg-indigo-50/40 border-r text-indigo-900">★ Diferenciador Gerencia</td>${top3.map(c=>`<td class="p-3 border-r align-top">${c.diffHits.length?chipHtml(c.diffHits, 'bg-indigo-50 text-indigo-900 border-indigo-200'):'<span class="text-[10px] text-gray-400">No detectado en CV</span>'}</td>`).join('')}</tr>
+            <tr><td class="p-3 font-medium bg-alabaster/50 border-r">Base Industria (Excl.)</td>${top3.map(c=>`<td class="p-3 border-r"><strong>${c.mustHits.length} / ${c.mustTotal}</strong> ${c.mustMiss.length===0?'<span class="text-green-700 font-medium">· Cumple</span>':`<span class="text-amber-700">· Faltan ${c.mustMiss.length}</span>`}</td>`).join('')}</tr>
+            <tr><td class="p-3 font-medium bg-indigo-50/40 border-r text-indigo-900">★ Diferenciador Gerencia</td>${top3.map(c=>`<td class="p-3 border-r"><strong>${c.diffHits.length} / ${c.diffTotal}</strong> ${c.diffHits.length?`<span class="text-indigo-800 text-[11px]">(${c.diffHits[0]})</span>`:'<span class="text-gray-400 text-[11px]">· Sin evidencia</span>'}</td>`).join('')}</tr>
             <tr><td class="p-3 font-medium bg-alabaster/50 border-r">Título / Inglés CEFR</td>${top3.map(c=>`<td class="p-3 border-r">${c.titleStatus} · <span class="px-1.5 py-0.5 rounded ${c.cefr==='Por verificar'||c.cefr==='Avanzado (no CEFR)'?'bg-amber-100 text-amber-800':'bg-blue-100 text-blue-800'} font-semibold text-[11px]">${c.cefr}</span></td>`).join('')}</tr>
-            <tr><td class="p-3 font-medium bg-alabaster/50 border-r">Coincidencias</td>${top3.map(c=>`<td class="p-3 border-r align-top">${chipHtml(c.allHits, 'bg-alabaster text-mineral border-borderlight')}</td>`).join('')}</tr>
+            <tr><td class="p-3 font-medium bg-alabaster/50 border-r">Coincidencias totales</td>${top3.map(c=>{
+              const total = c.mustTotal + c.niceTotal;
+              const idx = evaluatedList.indexOf(c);
+              return `<td class="p-3 border-r"><strong>${c.allHits.length} de ${total}</strong> <button onclick="openDetail(${idx})" class="ml-1.5 text-[11px] text-mineral hover:underline font-medium no-print">Ver lista →</button></td>`;
+            }).join('')}</tr>
           </tbody>
         </table>`;
       document.getElementById('top3MatrixBox').classList.remove('hidden');
+    }
+
+    function getShortlistText(mode) {
+      const c = contests[activeContestIdx] || contests[0];
+      const top3 = (evaluatedList.filter(r=>r.group==='Cumple excluyentes').length >= 3 ? evaluatedList.filter(r=>r.group==='Cumple excluyentes') : evaluatedList).slice(0, 3);
+      const wildcard = evaluatedList.find(r => r.group === 'Comodín (suple)');
+      if (mode === 'chat') {
+        let txt = `*Short List People360 · ${c.title} (${c.grade})*\n${evaluatedList.length} CVs evaluados:\n\n`;
+        top3.forEach((p, i) => { txt += `${i+1}. *${p.name}* — ${p.score}% (${p.delta>=0?'+':''}${p.delta} pts) | Gerencia: ${p.diffHits.length}/${p.diffTotal} | Inglés: ${p.cefr}\n`; });
+        if (wildcard) txt += `\n★ *Comodín:* ${wildcard.name} (${wildcard.score}%) — falta ${wildcard.mustMiss.join(', ')}, compensa con ${wildcard.diffHits[0] || wildcard.niceHits[0] || 'deseables'}.`;
+        txt += `\n\n¿Avanzamos a entrevista con los 3?`;
+        return txt;
+      }
+      let txt = `Hola,\n\nComparto la Short List preliminar generada en People360 para el cargo ${c.title} (${c.grade} · ${indCfg.name}), sobre ${evaluatedList.length} postulaciones revisadas:\n\n`;
+      top3.forEach((p, i) => { txt += `${i+1}. ${p.name} — ${p.score}% (${p.delta>=0?'+':''}${p.delta} pts vs. prom.) | Diferenciador Gerencia: ${p.diffHits.length}/${p.diffTotal} | Inglés: ${p.cefr}\n`; });
+      if (wildcard) txt += `\nComodín a considerar: ${wildcard.name} (${wildcard.score}%) — falta ${wildcard.mustMiss.join(', ')}, pero compensa con ${wildcard.diffHits[0] || wildcard.niceHits[0] || 'deseables'}.\n`;
+      txt += `\n¿Te parece si avanzamos a entrevista con esta terna o quieres revisar algún perfil adicional?\n\nSaludos,\nSelección · ${indCfg.name}`;
+      return txt;
+    }
+
+    function openShareShortlistModal() {
+      if (!evaluatedList.length) return;
+      const c = contests[activeContestIdx] || contests[0];
+      document.getElementById('sh-subject').value = `Short List · ${c.title} (${c.grade}) · ${indCfg.name}`;
+      setShareMode('email');
+      document.getElementById('shareShortlistModal').classList.remove('hidden');
+    }
+
+    function setShareMode(mode) {
+      shareMode = mode;
+      document.getElementById('sh-btn-email').className = mode === 'email' ? 'px-3 py-1.5 rounded-md bg-mineral text-white font-medium' : 'px-3 py-1.5 rounded-md bg-alabaster border border-borderlight text-gray-700 font-medium';
+      document.getElementById('sh-btn-chat').className = mode === 'chat' ? 'px-3 py-1.5 rounded-md bg-mineral text-white font-medium' : 'px-3 py-1.5 rounded-md bg-alabaster border border-borderlight text-gray-700 font-medium';
+      document.getElementById('sh-email-fields').classList.toggle('hidden', mode !== 'email');
+      document.getElementById('sh-mailto-btn').classList.toggle('hidden', mode !== 'email');
+      buildShareText();
+    }
+
+    function buildShareText() {
+      document.getElementById('sh-body').value = getShortlistText(shareMode);
+    }
+
+    function copyShareText() {
+      navigator.clipboard.writeText(document.getElementById('sh-body').value);
+      const btn = document.getElementById('sh-copy-btn');
+      const old = btn.textContent;
+      btn.textContent = '✓ Copiado';
+      setTimeout(() => btn.textContent = old, 2000);
+    }
+
+    function openMailtoShortlist() {
+      const to = encodeURIComponent(document.getElementById('sh-to').value.trim());
+      const subject = encodeURIComponent(document.getElementById('sh-subject').value.trim());
+      const body = encodeURIComponent(document.getElementById('sh-body').value);
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    }
+
+    function copyTop3Summary() {
+      if (!evaluatedList.length) return;
+      navigator.clipboard.writeText(getShortlistText('chat'));
+      const btn = document.getElementById('copySummaryBtn');
+      const old = btn.textContent;
+      btn.textContent = '✓ ¡Copiado!';
+      setTimeout(() => btn.textContent = old, 2000);
+    }
+
+    function askCv(queryRaw) {
+      if (currentDetailIdx === null) return;
+      const r = evaluatedList[currentDetailIdx];
+      const q = normalizeText(queryRaw || '');
+      const box = document.getElementById('askCvAnswer');
+      box.classList.remove('hidden');
+      if (!q) { box.innerHTML = 'Escribe una pregunta o usa uno de los botones rápidos.'; return; }
+
+      const sentences = (r.text || '').split(/(?<=[.\n;])\s+/).map(s => s.trim()).filter(Boolean);
+      let ans = '';
+      if (q.includes('estudio') || q.includes('universidad') || q.includes('donde')) {
+        const found = sentences.filter(s => /universidad|estudio|institut|ingenier|licenciad|colegio|egresad|titul/.test(normalizeText(s)));
+        ans = found.length ? `<strong>Estudios detectados:</strong> ${found.slice(0,2).join(' · ')}` : 'No se detecta institución de estudios explícita en el CV (<strong>Por verificar</strong>).';
+      } else if (q.includes('postitulo') || q.includes('mba') || q.includes('magister') || q.includes('diplomado')) {
+        const found = sentences.filter(s => /postitulo|diplomado|magister|master|mba|posgrado|especializacion/.test(normalizeText(s)));
+        ans = found.length ? `<strong>Postítulo / Posgrado:</strong> ${found.slice(0,2).join(' · ')}` : 'No se detecta postítulo, diplomado ni MBA en el CV (<strong>Por verificar</strong>).';
+      } else if (q.includes('ingles') || q.includes('idioma')) {
+        ans = `<strong>Inglés detectado:</strong> ${r.cefr}.`;
+      } else if (q.includes('experiencia') || q.includes('anos')) {
+        ans = `<strong>Experiencia estimada:</strong> ${r.expText}.`;
+      } else if (q.includes('contacto') || q.includes('correo') || q.includes('telefono')) {
+        ans = `<strong>Contacto:</strong> Email: ${r.email} · Tel: ${r.phone}.`;
+      } else {
+        const hits = sentences.filter(s => normalizeText(s).includes(q));
+        ans = hits.length ? `<strong>Encontrado en el CV:</strong> "${hits[0].slice(0, 180)}..."` : `No se encontró mención a "<strong>${queryRaw}</strong>" en este CV.`;
+      }
+      box.innerHTML = ans;
     }
 
     function renderTable() {
@@ -1325,7 +1530,7 @@
       const filtered = evaluatedList.filter(r => (!q || normalizeText(r.name).includes(q) || normalizeText(r.allHits.join(' ')).includes(q)) && (st==='ALL' || r.group===st || r.decision===st));
       document.getElementById('cv-table-body').innerHTML = filtered.slice(0, 60).map(r => {
         const origIdx = evaluatedList.indexOf(r);
-        const badgeCls = r.group==='Cumple 100%'?'text-mineral font-semibold':(r.group==='Comodín (suple)'?'text-indigo-700 font-semibold':'text-amber-700 font-medium');
+        const badgeCls = r.group==='Cumple excluyentes'?'text-mineral font-semibold':(r.group==='Comodín (suple)'?'text-indigo-700 font-semibold':'text-amber-700 font-medium');
         const dupBadge = r.isDup ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-bold">DUP</span>` : '';
         return `<tr class="hover:bg-alabaster">
           <td class="px-3 py-2.5 text-gray-400 font-medium">#${origIdx+1}</td>
@@ -1336,7 +1541,7 @@
           <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded text-[10px] ${r.cefr==='Por verificar'||r.cefr==='Avanzado (no CEFR)'?'bg-amber-100 text-amber-800':'bg-blue-100 text-blue-800'}">${r.cefr}</span></td>
           <td class="px-3 py-2.5 ${badgeCls}">${r.group}</td>
           <td class="px-3 py-2.5 no-print"><select onchange="setDecision(${origIdx},this.value)" class="border border-borderlight rounded px-1.5 py-1 text-[11px] bg-white"><option value="Sin decidir" ${r.decision==='Sin decidir'?'selected':''}>Sin decidir</option><option value="Preseleccionado" ${r.decision==='Preseleccionado'?'selected':''}>Preseleccionado</option><option value="Descartado" ${r.decision==='Descartado'?'selected':''}>Descartado</option></select></td>
-          <td class="px-3 py-2.5 text-right whitespace-nowrap no-print space-x-2"><button onclick="openEmail(${origIdx})" class="text-gray-500 hover:text-charcoal">✉</button><button onclick="openDetail(${origIdx})" class="text-mineral hover:underline font-medium">Ver →</button></td>
+          <td class="px-3 py-2.5 text-right whitespace-nowrap no-print space-x-2"><button onclick="openEmail(${origIdx}, 'clarify')" title="Aclarar puntos (opcional)" class="text-gray-500 hover:text-charcoal">✉</button><button onclick="openDetail(${origIdx})" class="text-mineral hover:underline font-medium">Ver →</button></td>
         </tr>`;
       }).join('') || '<tr><td colspan="9" class="px-4 py-6 text-center text-gray-400">Sin resultados.</td></tr>';
     }
@@ -1354,6 +1559,10 @@
       document.getElementById('det-cefr').textContent = r.cefr;
       document.getElementById('det-hits').textContent = r.allHits.join(', ') || 'Ninguna';
       document.getElementById('det-misses').textContent = r.allMiss.join(', ') || 'Ninguna';
+      document.getElementById('det-li-status').value = r.liStatus || 'Sin revisar';
+      document.getElementById('det-li-link').href = `https://www.google.com/search?q=site:linkedin.com/in+${encodeURIComponent(r.name)}`;
+      document.getElementById('askCvAnswer').classList.add('hidden');
+      document.getElementById('askCvInput').value = '';
       const al = document.getElementById('det-alerts');
       if (r.alerts.length) { al.classList.remove('hidden'); al.innerHTML = `<strong>Alertas:</strong> ${r.alerts.join(' · ')}`; } else al.classList.add('hidden');
       document.getElementById('det-evidence').innerHTML = r.evidence.length ? r.evidence.map(e => `<li>${e}</li>`).join('') : '<li class="text-gray-400">Sin fragmentos detectados.</li>';
@@ -1370,6 +1579,7 @@
       if (currentDetailIdx === null) return;
       const r = evaluatedList[currentDetailIdx];
       r.note = document.getElementById('det-note').value;
+      r.liStatus = document.getElementById('det-li-status').value;
       r.scorecard = {
         ind: document.getElementById('sc-ind').value,
         diff: document.getElementById('sc-diff').value,
@@ -1379,22 +1589,29 @@
       document.getElementById('detailModal').classList.add('hidden');
     }
 
-    function openEmail(idx) { currentEmailIdx = idx; buildEmail('invite'); document.getElementById('emailModal').classList.remove('hidden'); }
+    function openEmail(idx, type = 'clarify') { currentEmailIdx = idx; buildEmail(type); document.getElementById('emailModal').classList.remove('hidden'); }
     function buildEmail(type) {
       const r = evaluatedList[currentEmailIdx]; if (!r) return;
-      document.getElementById('emailBody').value = type === 'invite'
-        ? `Asunto: Invitación a entrevista · People360\n\nHola ${r.name},\n\nGracias por postular. Nos gustaría invitarte a una entrevista para profundizar en tu experiencia.\n\nSaludos,\nSelección · People360`
-        : `Asunto: Actualización de postulación · People360\n\nHola ${r.name},\n\nAgradecemos tu interés. En esta ocasión avanzaremos con perfiles más alineados a los requisitos excluyentes del cargo.\n\nSaludos,\nSelección · People360`;
+      const c = contests[activeContestIdx] || contests[0];
+      const missing = uniqueList(r.allMiss).slice(0, 3);
+      if (type === 'clarify') {
+        const list = missing.length ? missing.map((m, i) => `${i+1}. Experiencia o nivel de manejo en ${m}.`).join('\n') : '1. Confirmar disponibilidad y pretensiones de renta.';
+        document.getElementById('emailBody').value = `Asunto: Seguimiento postulación – ${c.title} (${c.grade})\n\nHola ${r.name},\n\nGracias por tu postulación al cargo de ${c.title} en ${indCfg.name}. Tu perfil tuvo una muy buena evaluación inicial y, antes de cerrar esta etapa, queremos confirmar estos puntos que no aparecen detallados en tu CV:\n\n${list}\n\nSi cuentas con experiencia en alguno de ellos, cuéntanos brevemente respondiendo a este correo para considerarlo en tu evaluación.\n\nSaludos,\nEquipo de Selección · ${indCfg.name}`;
+      } else if (type === 'invite') {
+        document.getElementById('emailBody').value = `Asunto: Invitación a entrevista · ${c.title}\n\nHola ${r.name},\n\nGracias por postular. Nos gustaría invitarte a una entrevista para profundizar en tu experiencia.\n\nSaludos,\nSelección · ${indCfg.name}`;
+      } else {
+        document.getElementById('emailBody').value = `Asunto: Actualización de postulación · ${c.title}\n\nHola ${r.name},\n\nAgradecemos tu interés. En esta ocasión avanzaremos con perfiles más alineados a los requisitos excluyentes del cargo.\n\nSaludos,\nSelección · ${indCfg.name}`;
+      }
     }
 
     function exportCSV() {
       if (!evaluatedList.length) return;
-      const rows = [['Rank','Candidato','Puntaje','Grupo','Duplicado','Experiencia','Titulo','Ingles','Decision','Nota'], ...evaluatedList.map((r,i)=>[i+1,r.name,r.score+'%',r.group,r.isDup?'SI':'NO',r.expText,r.titleStatus,r.cefr,r.decision,`"${(r.note||'').replace(/"/g,'""')}"`])];
+      const rows = [['Rank','Candidato','Puntaje','Grupo','Duplicado','Experiencia','Titulo','Ingles','LinkedIn','Decision','Nota'], ...evaluatedList.map((r,i)=>[i+1,r.name,r.score+'%',r.group,r.isDup?'SI':'NO',r.expText,r.titleStatus,r.cefr,r.liStatus,r.decision,`"${(r.note||'').replace(/"/g,'""')}"`])];
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv;charset=utf-8;'})); a.download = 'people360_reporte.csv'; a.click();
     }
 
     function resetDemo() {
-      localStorage.removeItem('p360_contests_v13_' + currentIndustry);
+      localStorage.removeItem('p360_contests_v15_' + currentIndustry);
       location.reload();
     }
 
